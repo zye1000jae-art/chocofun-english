@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#eef7ff">
+<meta name="theme-color" content="#eaf6ff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -853,6 +853,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
 .listen-box.revealed .lrev{display:flex;animation:revPop .46s cubic-bezier(.34,1.7,.5,1)}
 @keyframes revPop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.05);opacity:1}100%{transform:scale(1);opacity:1}}
 .lrev-emo{font-size:clamp(74px,18vh,136px);line-height:1;filter:drop-shadow(0 9px 13px rgba(120,150,200,.24))}
+.lrev-emo-img{display:block;width:clamp(92px,19vh,142px);height:clamp(92px,19vh,142px);object-fit:contain;border-radius:24px;background:#fff;box-shadow:0 6px 14px rgba(120,150,200,.14)}
 .lrev-word{font-size:clamp(26px,6.4vh,44px);font-weight:900;color:#3d5180;letter-spacing:-.6px;line-height:1.05;margin-top:2px}
 .lrev-line{
   margin-top:5px;font-size:clamp(11px,2.6vh,15px);font-weight:900;color:#8b6fc4;letter-spacing:-.2px;
@@ -901,6 +902,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
 }
 .tpop.show .tpop-card{transform:scale(1)}
 .tpop-emo{font-size:clamp(84px,20vh,150px);line-height:1;filter:drop-shadow(0 10px 14px rgba(120,150,200,.26));animation:cheer 2.4s ease-in-out infinite}
+.tpop-emo-img{display:block;width:clamp(96px,21vh,158px);height:clamp(96px,21vh,158px);object-fit:contain;border-radius:26px;background:#fff;box-shadow:0 7px 16px rgba(120,150,200,.18)}
 .tpop-word{font-size:clamp(30px,7.4vh,50px);font-weight:900;color:#3d5180;letter-spacing:-.6px;line-height:1.05}
 .tpop-line{font-style:normal;margin-top:4px;font-size:12px;font-weight:900;color:#8b6fc4;letter-spacing:-.2px;
   padding:3px 13px;border-radius:99px;background:#f2eeff}
@@ -1248,6 +1250,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
   .match-opts{gap:12px}
   .match-opt{min-height:130px;border-radius:26px;font-size:clamp(52px,10vh,84px)}
   .lrev-emo{font-size:clamp(120px,24vh,190px)}
+  .lrev-emo-img{width:clamp(128px,25vh,200px);height:clamp(128px,25vh,200px)}
   .lrev-word{font-size:clamp(34px,7vh,54px)}
   .opt{border-radius:22px}
   .rw-btns button,.trace-done{height:50px}
@@ -1634,10 +1637,18 @@ function shuffle(a){
   return a;
 }
 function pickN(a, n){ return shuffle(a).slice(0, n); }
+/* 단어 그림(픽사베이 일러스트) — 없으면 이모지로 대신한다 */
+function wordPicHtml(it, cls){
+  var src = (WORDPIC && WORDPIC[it.w]) ? WORDPIC[it.w] : "";
+  if(!src) return esc(it.e);
+  return '<img class="' + cls + '-img" src="' + src + '" alt="" decoding="async">';
+}
 
 var NOTICES = [{"date": "2026-11-30", "source": "선생님 카톡", "title": "등원 준비물", "items": ["원 비치용 여벌옷 보내기", "전용 가방 제작 중 → 개인 가방에 필통(연필·지우개)과 파닉스 교재(첫날 배부)를 매번 챙기기", "화요일 첫 등원 시 아파트 출입카드 수령 (퇴원 시 반납)"]}, {"date": "2026-11-30", "source": "선생님 카톡", "title": "수업 & 복습 일정", "items": ["~12월 둘째 주: 알파벳 음가송을 수시로 들으며 음가 익히기", "12월 셋째 주~: 본격 교재 진도 시작", "숙제(다음 주 주말까지): Class5에서 A ~ I 알파벳 음가 익히기"]}, {"date": "2026-11-30", "source": "선생님 카톡", "title": "클래스5 숙제 진행 요일", "items": ["화요일 수업 이후 수요일 ~ 일요일 진행", "매일 짧게라도 음가송 듣고 소리 내어 연습하기"]}];
 var SYLLABUS = {"month": "2026-12", "title": "12월 수업 계획", "bookLabel": "이달의 스토리북", "book": "Who Stole the Cookies from the Cookie Jar?", "weeks": [{"week": 1, "focus": "동물 이름 익히기", "lines": ["Mouse · Rabbit · Dog · Cat · Pig", "\"What animal is it?\" / \"It's a mouse!\""]}, {"week": 2, "focus": "누가 쿠키를 가져갔을까?", "lines": ["\"Who stole the cookies?\"", "\"I did!\" / \"Not me!\""]}, {"week": 3, "focus": "문장으로 묻고 답하기", "lines": ["\"Who stole the cookies from the cookie jar?\"", "\"OO stole the cookies!\" / \"Not me!\" / \"Then who?\""]}, {"week": 4, "focus": "너니? 나니? 주고받기", "lines": ["\"Is it you?\" / \"No, it's not me.\"", "\"Is it me?\" / \"Yes, it is!\""]}, {"week": 5, "focus": "🍕 Special Cooking Class · Let's Make a Pizza!", "lines": ["\"What do you want?\" / \"I want cheese.\"", "\"Put it on!\" / \"Let's make a pizza!\""], "cook": true}]};
 var TRACKS = [{"name": "phonics_AsaysAA_1", "mime": "audio/mpeg", "url": "./audio/phonics_1.mp3?v=10b"}];
+
+var WORDPIC = {"apple": "./images/words/apple.webp?v=11", "ant": "./images/words/ant.webp?v=11", "alligator": "./images/words/alligator.webp?v=11", "airplane": "./images/words/airplane.webp?v=11", "avocado": "./images/words/avocado.webp?v=11", "bear": "./images/words/bear.webp?v=11", "banana": "./images/words/banana.webp?v=11", "ball": "./images/words/ball.webp?v=11", "bus": "./images/words/bus.webp?v=11", "butterfly": "./images/words/butterfly.webp?v=11", "cat": "./images/words/cat.webp?v=11", "cookie": "./images/words/cookie.webp?v=11", "cake": "./images/words/cake.webp?v=11", "car": "./images/words/car.webp?v=11", "cow": "./images/words/cow.webp?v=11", "dog": "./images/words/dog.webp?v=11", "duck": "./images/words/duck.webp?v=11", "dinosaur": "./images/words/dinosaur.webp?v=11", "donut": "./images/words/donut.webp?v=11", "drum": "./images/words/drum.webp?v=11", "elephant": "./images/words/elephant.webp?v=11", "egg": "./images/words/egg.webp?v=11", "eye": "./images/words/eye.webp?v=11", "ear": "./images/words/ear.webp?v=11", "eagle": "./images/words/eagle.webp?v=11", "fish": "./images/words/fish.webp?v=11", "frog": "./images/words/frog.webp?v=11", "flower": "./images/words/flower.webp?v=11", "fire": "./images/words/fire.webp?v=11", "fork": "./images/words/fork.webp?v=11", "goat": "./images/words/goat.webp?v=11", "grapes": "./images/words/grapes.webp?v=11", "giraffe": "./images/words/giraffe.webp?v=11", "guitar": "./images/words/guitar.webp?v=11", "gift": "./images/words/gift.webp?v=11", "hat": "./images/words/hat.webp?v=11", "horse": "./images/words/horse.webp?v=11", "house": "./images/words/house.webp?v=11", "hand": "./images/words/hand.webp?v=11", "heart": "./images/words/heart.webp?v=11", "igloo": "./images/words/igloo.webp?v=11", "insect": "./images/words/insect.webp?v=11", "ice": "./images/words/ice.webp?v=11", "island": "./images/words/island.webp?v=11", "iguana": "./images/words/iguana.webp?v=11", "juice": "./images/words/juice.webp?v=11", "jellyfish": "./images/words/jellyfish.webp?v=11", "jacket": "./images/words/jacket.webp?v=11", "jet": "./images/words/jet.webp?v=11", "jelly": "./images/words/jelly.webp?v=11", "key": "./images/words/key.webp?v=11", "kite": "./images/words/kite.webp?v=11", "kangaroo": "./images/words/kangaroo.webp?v=11", "king": "./images/words/king.webp?v=11", "koala": "./images/words/koala.webp?v=11", "lion": "./images/words/lion.webp?v=11", "lemon": "./images/words/lemon.webp?v=11", "leaf": "./images/words/leaf.webp?v=11", "lamp": "./images/words/lamp.webp?v=11", "ladybug": "./images/words/ladybug.webp?v=11", "mouse": "./images/words/mouse.webp?v=11", "milk": "./images/words/milk.webp?v=11", "moon": "./images/words/moon.webp?v=11", "monkey": "./images/words/monkey.webp?v=11", "mushroom": "./images/words/mushroom.webp?v=11", "nose": "./images/words/nose.webp?v=11", "nest": "./images/words/nest.webp?v=11", "net": "./images/words/net.webp?v=11", "nut": "./images/words/nut.webp?v=11", "nail": "./images/words/nail.webp?v=11", "octopus": "./images/words/octopus.webp?v=11", "orange": "./images/words/orange.webp?v=11", "owl": "./images/words/owl.webp?v=11", "onion": "./images/words/onion.webp?v=11", "ox": "./images/words/ox.webp?v=11", "pig": "./images/words/pig.webp?v=11", "pizza": "./images/words/pizza.webp?v=11", "pencil": "./images/words/pencil.webp?v=11", "panda": "./images/words/panda.webp?v=11", "pear": "./images/words/pear.webp?v=11", "queen": "./images/words/queen.webp?v=11", "question": "./images/words/question.webp?v=11", "quilt": "./images/words/quilt.webp?v=11", "quack": "./images/words/quack.webp?v=11", "quarter": "./images/words/quarter.webp?v=11", "rabbit": "./images/words/rabbit.webp?v=11", "robot": "./images/words/robot.webp?v=11", "rainbow": "./images/words/rainbow.webp?v=11", "ring": "./images/words/ring.webp?v=11", "rocket": "./images/words/rocket.webp?v=11", "sun": "./images/words/sun.webp?v=11", "star": "./images/words/star.webp?v=11", "snake": "./images/words/snake.webp?v=11", "sock": "./images/words/sock.webp?v=11", "spoon": "./images/words/spoon.webp?v=11", "tiger": "./images/words/tiger.webp?v=11", "turtle": "./images/words/turtle.webp?v=11", "train": "./images/words/train.webp?v=11", "tree": "./images/words/tree.webp?v=11", "tomato": "./images/words/tomato.webp?v=11", "umbrella": "./images/words/umbrella.webp?v=11", "unicorn": "./images/words/unicorn.webp?v=11", "up": "./images/words/up.webp?v=11", "under": "./images/words/under.webp?v=11", "uncle": "./images/words/uncle.webp?v=11", "van": "./images/words/van.webp?v=11", "violin": "./images/words/violin.webp?v=11", "volcano": "./images/words/volcano.webp?v=11", "vase": "./images/words/vase.webp?v=11", "vet": "./images/words/vet.webp?v=11", "whale": "./images/words/whale.webp?v=11", "water": "./images/words/water.webp?v=11", "window": "./images/words/window.webp?v=11", "wolf": "./images/words/wolf.webp?v=11", "watch": "./images/words/watch.webp?v=11", "x-ray": "./images/words/x-ray.webp?v=11", "box": "./images/words/box.webp?v=11", "fox": "./images/words/fox.webp?v=11", "six": "./images/words/six.webp?v=11", "axe": "./images/words/axe.webp?v=11", "yo-yo": "./images/words/yo-yo.webp?v=11", "yellow": "./images/words/yellow.webp?v=11", "yarn": "./images/words/yarn.webp?v=11", "yogurt": "./images/words/yogurt.webp?v=11", "yak": "./images/words/yak.webp?v=11", "zebra": "./images/words/zebra.webp?v=11", "zero": "./images/words/zero.webp?v=11", "zipper": "./images/words/zipper.webp?v=11", "zucchini": "./images/words/zucchini.webp?v=11", "zoo": "./images/words/zoo.webp?v=11"};
 
 /* 엘사 · 안나 · 올라프 · 스벤 · 브루니 */
 var CHARS = {
@@ -2343,7 +2354,7 @@ function startListen(){
 function revealWord(it){
   var box = $("#lbox");
   if(!box) return;
-  $("#lrevEmo").textContent = it.e;
+  $("#lrevEmo").innerHTML = wordPicHtml(it, "lrev-emo");
   $("#lrevWord").textContent = it.w.charAt(0).toUpperCase() + it.w.slice(1);
   $("#lrevLine").textContent = sent(it);
   $("#lrevSpk").onclick = function(){ if(G && !G.done) say("ph_" + it.w); };
@@ -2794,7 +2805,7 @@ function showTracePop(it, done){
   var p = $("#tpop");
   if(!p) return;
   var up = it.w.charAt(0).toUpperCase() + it.w.slice(1);
-  $("#tpopEmo").textContent = it.e;
+  $("#tpopEmo").innerHTML = wordPicHtml(it, "tpop-emo");
   $("#tpopWord").textContent = up;
   $("#tpopLine").textContent = sent(it);
   p.classList.add("show");
@@ -3400,7 +3411,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v10",
+  openBook: openBook, award: award, audio: audioEl, version: "v11",
   get audioError(){ return window.__audioErr || null; },
   get trackBlob(){ return {ready: !!trackBlobs[trackIdx], src: audioEl.currentSrc || audioEl.src}; },
   get audioState(){ return {src:audioEl.currentSrc || audioEl.src, paused:audioEl.paused,
