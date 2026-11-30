@@ -1758,17 +1758,24 @@ elTrackList.addEventListener("click", function(e){
 });
 
 /* ================= Class5 ================= */
-/* 기본은 모든 기기에서 누르는 즉시 https://play.class5.co.kr/main 이 새 탭으로 열린다.
-   다만 안드로이드는 기본 브라우저가 삼성 인터넷일 수 있어, 크롬 패키지를 지정한
-   intent:// 로 바꿔 크롬에서 바로 열리게 한다 (크롬이 없으면 browser_fallback_url 로 이동). */
-var C5_INTENT = "intent://play.class5.co.kr/main#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fplay.class5.co.kr%2Fmain;end";
+/* 아이패드·아이폰·데스크톱은 누르는 즉시 https://play.class5.co.kr/main 이 새 탭으로 열린다.
+   안드로이드는 '삼성 인터넷 / Chrome' 선택 팝업이 뜨지 않도록 크롬 전용 주소 스킴
+   (googlechrome://navigate)으로 같은 창에서 열고, 1.2초 뒤에도 화면이 그대로면
+   (!document.hidden) 크롬이 없거나 스킴이 막힌 것으로 보고 https 주소로 폴백한다. */
+var C5_CHROME = "googlechrome://navigate?url=https://play.class5.co.kr/main";
+var C5_WEB = "https://play.class5.co.kr/main";
 (function(){
   var c5 = document.getElementById("class5Btn");
   if(!c5) return;
   if(!/Android/i.test(navigator.userAgent)) return;
-  c5.setAttribute("href", C5_INTENT);
+  c5.setAttribute("href", C5_CHROME);
   c5.setAttribute("target", "_self");
   c5.removeAttribute("rel");
+  c5.addEventListener("click", function(){
+    setTimeout(function(){
+      if(!document.hidden) location.href = C5_WEB;
+    }, 1200);
+  });
 })();
 
 /* ================= 놀이 목록 ================= */
