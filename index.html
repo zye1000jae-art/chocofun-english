@@ -1254,87 +1254,130 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
 .tile.wide .tile-sub{margin-top:0}
 .tile:nth-child(5) .tile-art{animation-delay:-2.9s}
 
-/* ---------- 5) 따라 말하기 (쉐도잉) ---------- */
-.shadow-card{
-  position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:3px;
-  border-radius:26px;border:2.5px solid #fff;padding:8px 10px 10px;overflow:hidden;
-  background:
-    radial-gradient(320px 220px at 50% 16%, rgba(255,255,255,.98) 0%, rgba(255,255,255,0) 70%),
-    radial-gradient(300px 220px at 86% 96%, rgba(222,255,242,.9) 0%, rgba(222,255,242,0) 70%),
-    linear-gradient(168deg,#f6fffb 0%,#eaf9ff 56%,#f6f1ff 100%);
-  box-shadow:0 5px 0 #dfeaf7, 0 12px 22px rgba(90,125,180,.14), inset 0 2px 0 #fff;
-  transition:box-shadow .18s ease;
+/* ---------- 5) 따라 말하기 (쉐도잉) ----------
+   위에는 문장 카드 하나만 콤팩트하게, 화면의 주인공은 아래 큰 마이크 버튼. */
+.sp-card{
+  flex:none;display:flex;align-items:center;gap:10px;padding:7px 9px 7px 8px;
+  border-radius:22px;border:2.5px solid #fff;
+  background:linear-gradient(168deg,#ffffff,#f2fbff 62%,#f8f2ff);
+  box-shadow:0 4px 0 #e5eefb, 0 9px 18px rgba(90,125,180,.13), inset 0 2px 0 #fff;
 }
-.shadow-card.rec{box-shadow:0 5px 0 #f7c9da, 0 0 0 3px rgba(255,150,190,.5), 0 12px 22px rgba(180,110,150,.18), inset 0 2px 0 #fff}
-.sh-emo{
-  font-size:clamp(86px,22.5vh,178px);line-height:1;
-  filter:drop-shadow(0 8px 12px rgba(120,150,200,.24));
-  animation:cheer 2.6s ease-in-out infinite;
+.sp-pic{
+  flex:none;width:clamp(46px,7.6vh,66px);aspect-ratio:1;border-radius:16px;
+  display:grid;place-items:center;font-size:clamp(26px,4.6vh,40px);line-height:1;
+  background:radial-gradient(circle at 40% 34%,#ffffff,#eef8ff 62%,#f6f0ff);
+  box-shadow:inset 0 0 0 1.5px #eaf4ff, 0 3px 0 #e6eefb;
 }
-.sh-en{
-  font-size:clamp(22px,6.2vh,44px);font-weight:900;color:#3d5180;letter-spacing:-.4px;
-  text-align:center;line-height:1.14;word-break:keep-all;
+.sp-txt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.sp-en{
+  font-size:clamp(16px,3.4vh,26px);font-weight:900;color:#3d5180;letter-spacing:-.4px;
+  line-height:1.12;word-break:keep-all;
 }
-.sh-en.pop{animation:shPop .44s cubic-bezier(.34,1.7,.5,1)}
-@keyframes shPop{0%{transform:scale(.86)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
-.sh-ko{
-  font-style:normal;font-size:clamp(12px,2.7vh,15px);font-weight:800;color:#8b6fc4;letter-spacing:-.2px;
-  padding:2px 12px 3px;border-radius:99px;background:rgba(255,255,255,.92);
-  box-shadow:0 2px 0 rgba(255,255,255,.9), 0 4px 10px rgba(120,150,195,.14);
+.sp-en.pop{animation:shPop .44s cubic-bezier(.34,1.7,.5,1)}
+@keyframes shPop{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.sp-ko{
+  font-style:normal;font-size:clamp(9.5px,1.9vh,12.5px);font-weight:800;color:#8b6fc4;
+  letter-spacing:-.2px;padding:1px 9px 2px;border-radius:99px;background:#f4f0ff;
 }
-.sh-hear{
-  margin-top:4px;height:34px;padding:0 15px;border-radius:99px;
-  font-size:11.5px;font-weight:900;color:#4f8fc0;letter-spacing:-.2px;
-  background:#eef8ff;box-shadow:inset 0 0 0 1.6px #d9edfb, 0 2px 0 #e2eefb;
-}
-.sh-hear:active{transform:translateY(2px)}
-.sh-wave{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:40px;margin-top:2px}
-.sh-wave[hidden]{display:none}
-.sh-wave i{
-  display:block;width:7px;height:11px;border-radius:99px;
-  background:linear-gradient(180deg,#ffb0cd,#7cc4f0);
-  animation:shWave .9s ease-in-out infinite;
-}
-.sh-wave i:nth-child(2){animation-delay:-.12s}
-.sh-wave i:nth-child(3){animation-delay:-.26s}
-.sh-wave i:nth-child(4){animation-delay:-.4s}
-.sh-wave i:nth-child(5){animation-delay:-.54s}
-.sh-wave i:nth-child(6){animation-delay:-.68s}
-.sh-wave i:nth-child(7){animation-delay:-.8s}
-@keyframes shWave{0%,100%{height:10px;opacity:.55}50%{height:36px;opacity:1}}
-.sh-tip{
-  margin:2px 0 0;font-size:10.5px;font-weight:800;color:#93a3c1;letter-spacing:-.2px;
-  text-align:center;word-break:keep-all;line-height:1.3;
-}
-.sh-tip.warn{color:#c4677f}
-.sh-btn{
-  flex:1;height:52px;border-radius:18px;font-size:15px;font-weight:900;letter-spacing:-.3px;color:#fff;
-  background:linear-gradient(160deg,#b9f1da,#63d6ae 62%,#43c396);
-  box-shadow:0 4px 0 #34ab82, 0 8px 16px rgba(60,180,140,.26), inset 0 2px 0 rgba(255,255,255,.6);
-}
-.sh-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #34ab82}
-.sh-btn.stop{
-  background:linear-gradient(160deg,#ffd2df,#ff8fb4 62%,#f06e99);
-  box-shadow:0 4px 0 #d95a83, 0 8px 16px rgba(230,120,160,.28), inset 0 2px 0 rgba(255,255,255,.6);
-  animation:recGlow 1.5s ease-in-out infinite;
-}
-/* 버튼 모양은 그대로 두고 빛만 살짝 밝아진다 (녹음 중 표시) */
-@keyframes recGlow{
-  0%,100%{box-shadow:0 4px 0 #d95a83, 0 8px 16px rgba(230,120,160,.28), inset 0 2px 0 rgba(255,255,255,.6)}
-  50%{box-shadow:0 4px 0 #d95a83, 0 8px 24px rgba(245,140,180,.6), inset 0 2px 0 rgba(255,255,255,.85)}
-}
-.sh-mini{
-  flex:1;height:48px;border-radius:16px;font-size:11.5px;font-weight:900;letter-spacing:-.3px;color:#4f8fc0;
+.sp-hear{
+  flex:none;width:clamp(38px,6.2vh,50px);aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;font-size:clamp(16px,2.7vh,21px);
   background:#eef8ff;box-shadow:inset 0 0 0 1.6px #d9edfb, 0 3px 0 #e2eefb;
 }
-.sh-mini:active{transform:translateY(2px)}
-.sh-next{
-  flex:1.1;height:48px;border-radius:16px;font-size:12.5px;font-weight:900;letter-spacing:-.3px;color:#fff;
+.sp-hear:active{transform:translateY(2px)}
+
+/* 큰 버튼 영역 */
+.sp-stage{
+  flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:clamp(6px,1.4vh,14px);
+}
+.sp-bigwrap{
+  display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.5vh,14px);
+  background:transparent;border:0;padding:0;
+}
+.sp-big{
+  position:relative;display:grid;place-items:center;
+  width:clamp(146px,28vh,232px);aspect-ratio:1;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 32%, #ffffff 0%, #eafaff 46%, #d3f0ff 100%);
+  box-shadow:0 9px 0 #b9e0f2, 0 18px 32px rgba(90,150,190,.26), inset 0 5px 0 #fff;
+  animation:spBigFloat 3s ease-in-out infinite;
+}
+@keyframes spBigFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.sp-big::after{
+  content:"";position:absolute;inset:-9px;border-radius:50%;pointer-events:none;
+  border:3px dashed rgba(255,255,255,.85);
+  box-shadow:0 0 0 6px rgba(190,235,255,.35);
+}
+.sp-big img{width:60%;height:60%;object-fit:contain;filter:drop-shadow(0 7px 11px rgba(90,140,190,.3))}
+.sp-bigwrap:active .sp-big{transform:translateY(6px) scale(.97);box-shadow:0 3px 0 #b9e0f2, 0 8px 14px rgba(90,150,190,.2)}
+.sp-lab{
+  display:inline-flex;align-items:center;gap:6px;padding:clamp(6px,1.2vh,10px) clamp(16px,4.6vw,26px);
+  border-radius:99px;font-size:clamp(14px,2.5vh,19px);font-weight:900;letter-spacing:-.4px;color:#fff;
+  background:linear-gradient(160deg,#a9def9,#6cb9ee 58%,#4f9ed2);
+  box-shadow:0 4px 0 #3f8bc0, 0 8px 16px rgba(70,145,205,.3), inset 0 2px 0 rgba(255,255,255,.6);
+}
+/* 녹음 중: 큰 정지 버튼 + 파형 */
+.sp-big.rec{
+  background:radial-gradient(circle at 50% 30%, #ffffff 0%, #ffeaf3 46%, #ffd0e2 100%);
+  box-shadow:0 9px 0 #f0b7cd, 0 18px 32px rgba(220,120,160,.3), inset 0 5px 0 #fff;
+  animation:spBigPulse 1.5s ease-in-out infinite;
+}
+@keyframes spBigPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.sp-big.rec::after{border-color:rgba(255,255,255,.9);box-shadow:0 0 0 8px rgba(255,190,215,.45)}
+.sp-lab.stop{
+  background:linear-gradient(160deg,#ffd2df,#ff8fb4 62%,#f06e99);
+  box-shadow:0 4px 0 #d95a83, 0 8px 16px rgba(230,120,160,.3), inset 0 2px 0 rgba(255,255,255,.6);
+}
+.sp-wave{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:38%}
+.sp-wave i{
+  display:block;width:8px;height:12px;border-radius:99px;
+  background:linear-gradient(180deg,#ff9ec4,#8fd2f5);
+  animation:spWave .9s ease-in-out infinite;
+}
+.sp-wave i:nth-child(2){animation-delay:-.12s}
+.sp-wave i:nth-child(3){animation-delay:-.26s}
+.sp-wave i:nth-child(4){animation-delay:-.4s}
+.sp-wave i:nth-child(5){animation-delay:-.54s}
+@keyframes spWave{0%,100%{height:14px;opacity:.6}50%{height:44px;opacity:1}}
+.sp-tip{
+  margin:0;font-size:clamp(10px,1.9vh,13px);font-weight:800;color:#93a3c1;
+  letter-spacing:-.2px;text-align:center;word-break:keep-all;line-height:1.3;
+}
+.sp-tip.warn{color:#c4677f}
+/* 녹음 뒤: 큰 듣기 버튼 두 개 */
+.sp-two{
+  width:100%;max-width:440px;display:flex;gap:clamp(8px,2.4vw,14px);
+}
+.sp-tile{
+  flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(6px,1.2vh,10px);padding:clamp(14px,2.8vh,24px) 6px;border-radius:28px;
+  transition:transform .11s cubic-bezier(.34,1.6,.5,1), box-shadow .11s ease;
+}
+.sp-tile .sp-ico{
+  display:grid;place-items:center;width:clamp(58px,9.4vh,80px);aspect-ratio:1;border-radius:50%;
+  font-size:clamp(28px,4.8vh,40px);line-height:1;background:#fff;
+  box-shadow:0 4px 0 rgba(255,255,255,.9), 0 8px 14px rgba(110,145,195,.18), inset 0 -3px 7px rgba(186,208,236,.24);
+}
+.sp-tile .sp-tlab{font-size:clamp(12.5px,2.2vh,16px);font-weight:900;letter-spacing:-.35px}
+.sp-tile.native{
+  background:linear-gradient(168deg,#f1fbff 0%,#d7eefe 60%,#eef7ff 100%);
+  box-shadow:0 6px 0 #b7dcf5, 0 12px 22px rgba(90,140,190,.2), inset 0 2px 0 #fff;
+  color:#2c78a6;
+}
+.sp-tile.mine{
+  background:linear-gradient(168deg,#fff5fa 0%,#ffdcea 60%,#fff3f8 100%);
+  box-shadow:0 6px 0 #f3bcd3, 0 12px 22px rgba(200,120,160,.2), inset 0 2px 0 #fff;
+  color:#b8577f;
+}
+.sp-tile:active{transform:translateY(5px) scale(.97);box-shadow:0 1px 0 rgba(150,180,215,.5)}
+.sp-next{
+  width:100%;height:clamp(46px,7.4vh,58px);border-radius:18px;
+  font-size:clamp(14px,2.5vh,17px);font-weight:900;letter-spacing:-.35px;color:#fff;
   background:linear-gradient(160deg,#ffe08a,#ffbf3f 62%,#ffab1f);
   box-shadow:0 4px 0 #e2981e, 0 8px 16px rgba(230,160,60,.3), inset 0 2px 0 rgba(255,255,255,.6);
 }
-.sh-next:active{transform:translateY(3px);box-shadow:0 1px 0 #e2981e}
+.sp-next:active{transform:translateY(3px);box-shadow:0 1px 0 #e2981e}
 
 /* 아이패드 가로: 놀이 5개를 2×2+1로, 따라 말하기는 더 크게 */
 @media (min-width:760px) and (orientation:landscape){
@@ -1345,16 +1388,18 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
   .tile.wide .tile-art{width:112px}
   .tile.wide .tile-name{font-size:20px}
   .tile.wide .tile-sub{font-size:11px}
-  .sh-emo{font-size:clamp(110px,22vh,180px)}
-  .sh-en{font-size:clamp(30px,6.6vh,52px)}
-  .sh-ko{font-size:15px}
-  .sh-hear{height:40px;padding:0 20px;font-size:13px}
-  .sh-wave{height:44px;gap:6px}
-  .sh-wave i{width:8px}
-  @keyframes shWave{0%,100%{height:12px;opacity:.55}50%{height:38px;opacity:1}}
-  .sh-tip{font-size:12.5px}
-  .sh-btn{height:58px;font-size:17px}
-  .sh-mini,.sh-next{height:54px;font-size:14px}
+  .sp-card{padding:10px 14px;border-radius:26px;gap:16px}
+  .sp-pic{width:84px;border-radius:22px;font-size:44px}
+  .sp-en{font-size:30px}
+  .sp-ko{font-size:15px}
+  .sp-hear{width:56px;font-size:24px}
+  .sp-big{width:clamp(220px,36vh,320px)}
+  .sp-lab{font-size:22px;padding:12px 34px}
+  .sp-tip{font-size:14px}
+  .sp-tile{border-radius:30px}
+  .sp-tile .sp-ico{width:92px;font-size:44px}
+  .sp-tile .sp-tlab{font-size:18px}
+  .sp-next{height:64px;font-size:19px;border-radius:22px}
 }
 </style>
 </head>
@@ -1964,7 +2009,7 @@ var GAMES = [
   {k:"match",   name:"짝꿍 찾기", sub:"A ↔ a",      tone:"t-sky",    hint:"대문자와 짝꿍인 소문자를 찾아요"},
   {k:"listen",  name:"소리 찾기", sub:"음가 듣기",   tone:"t-purple", hint:"첫 소리를 듣고 알파벳을 골라요"},
   {k:"balloon", name:"풍선 톡톡", sub:"톡! 터뜨리기", tone:"t-pink",   hint:"같은 알파벳 풍선을 톡톡!"},
-  {k:"trace",   name:"따라 쓰기", sub:"손가락으로",   tone:"t-gold",   hint:"점선 단어를 따라 써 봐요"},
+  {k:"trace",   name:"따라 쓰기", sub:"손가락으로",   tone:"t-gold",   hint:"연한 글씨 위를 따라 써 봐요"},
   {k:"speak",   name:"따라 말하기", sub:"듣고 말해요", tone:"t-mint",   hint:"원어민 소리를 듣고 따라 말해요"}
 ];
 function renderGrid(){
@@ -2517,7 +2562,7 @@ function startTrace(){
     + '  <div class="trace-head">'
     + '    <span class="trace-tag" id="ttag">apple</span>'
     + '    <button class="trace-say" id="tsay" type="button" aria-label="단어 듣기">🔊</button>'
-    + '    <span class="trace-hint">점선을 따라 써 보세요</span>'
+    + '    <span class="trace-hint">연한 글씨 위를 따라 써 보세요</span>'
     + '  </div>'
     + '  <div class="trace-cv" id="tcv"><canvas id="tc"></canvas></div>'
     + '</div>'
@@ -2573,7 +2618,7 @@ function traceClear(){
   var w = G.cw, h = G.ch;
   var word = G.items[G.idx].w;
   traceCtx.clearRect(0, 0, w, h);
-  var font = function(s){ return "900 " + s + "px 'Arial Rounded MT Bold','Trebuchet MS',Verdana,Arial,'DejaVu Sans',sans-serif"; };
+  var font = function(s){ return "900 " + s + "px 'Arial Rounded MT Bold','Trebuchet MS','Helvetica Neue',Helvetica,'Segoe UI',Roboto,'Noto Sans','DejaVu Sans',Verdana,Arial,sans-serif"; };
   var pad = Math.max(10, w * 0.055);
   var maxW = w - pad * 2, maxH = h * 0.62;
   var size = Math.min(maxH, 300);
@@ -2591,15 +2636,12 @@ function traceClear(){
   traceCtx.textAlign = "left";
   traceCtx.textBaseline = "middle";
   traceCtx.font = font(size);
-  traceCtx.fillStyle = "#f4f9ff";
-  traceCtx.setLineDash([Math.max(5, size * 0.05), Math.max(7, size * 0.07)]);
-  traceCtx.lineWidth = Math.max(2, size * 0.026);
-  traceCtx.strokeStyle = "#bcd2ec";
+  /* 점선 대신 두껍고 연한 회색 글씨: 그 위를 크레용으로 바로 덧그리면 된다 */
+  traceCtx.fillStyle = "#e2e8f0";
   var x = (w - tw) / 2, y = h * 0.53, tr = size * 0.03;
   for(var i = 0; i < word.length; i++){
     var ch = word.charAt(i);
     traceCtx.fillText(ch, x, y);
-    traceCtx.strokeText(ch, x, y);
     x += traceCtx.measureText(ch).width + tr;
   }
   traceCtx.restore();
@@ -2723,12 +2765,6 @@ function speakPlayMine(done){
     if(p && p.then) p.then(null, function(){ speakMine.removeEventListener("ended", fin); if(done) done(); });
   }catch(e){ if(done) done(); }
 }
-function speakNoMic(msg){
-  if(!G) return;
-  if(G.status === "rec"){ G.status = "idle"; renderSpeakFoot(); renderSpeakWave(false); }
-  var t = $("#shTip");
-  if(t){ t.textContent = msg; t.classList.add("warn"); }
-}
 
 function startSpeak(){
   G.qid = 0; G.idx = 0; G.items = []; G.status = "idle";
@@ -2741,65 +2777,86 @@ function startSpeak(){
   G.total = G.items.length || 1;
   G.progTotal = G.total; G.progDone = 0;
   renderProg();
+  /* 위에는 문장 카드만 콤팩트하게, 화면의 주인공은 아래 큰 마이크 버튼 */
   stBody.innerHTML =
-      '<div class="shadow-card" id="shCard">'
-    + '  <span class="sh-emo" id="shEmo">🌞</span>'
-    + '  <b class="sh-en" id="shEn">Good morning!</b>'
-    + '  <i class="sh-ko" id="shKo">좋은 아침!</i>'
-    + '  <button class="sh-hear" id="shHear" type="button">🔊 다시 듣기</button>'
-    + '  <div class="sh-wave" id="shWave" hidden aria-hidden="true">'
-    + '    <i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'
-    + '  <p class="sh-tip" id="shTip">마이크를 누르고 따라 말해 봐요!</p>'
-    + '</div>';
-  stFoot.innerHTML = "";
-  $("#shHear").addEventListener("click", function(){
-    if(!G || !G.items[G.idx] || G.status === "rec") return;
-    say("sh_" + G.items[G.idx].id);
-    blip(true);
-  });
+      '<div class="sp-card">'
+    + '  <span class="sp-pic" id="shEmo">🌞</span>'
+    + '  <div class="sp-txt">'
+    + '    <b class="sp-en" id="shEn">Hi!</b>'
+    + '    <i class="sp-ko" id="shKo">안녕!</i>'
+    + '  </div>'
+    + '  <button class="sp-hear" id="shHear" type="button" aria-label="원어민 목소리 다시 듣기">🔊</button>'
+    + '</div>'
+    + '<div class="sp-stage" id="shStage"></div>';
+  $("#shHear").addEventListener("click", function(){ speakHearNative(); });
   showSpeak();
 }
 function showSpeak(){
   if(!G || !G.items || !G.items[G.idx]) return;
   var it = G.items[G.idx];
   G.status = "idle";
-  var e = $("#shEmo"), en = $("#shEn"), ko = $("#shKo"), tip = $("#shTip");
+  var e = $("#shEmo"), en = $("#shEn"), ko = $("#shKo");
   if(e) e.textContent = it.e;
   if(en){
     en.textContent = it.en;
     en.classList.remove("pop"); void en.offsetWidth; en.classList.add("pop");
   }
   if(ko) ko.textContent = it.ko;
-  if(tip){ tip.textContent = "마이크를 누르고 따라 말해 봐요!"; tip.classList.remove("warn"); }
-  renderSpeakWave(false);
-  renderSpeakFoot();
+  renderSpeakStage();
   say("sh_" + it.id);
 }
-function renderSpeakWave(on){
-  var w = $("#shWave"), c = $("#shCard");
-  if(w) w.hidden = !on;
-  if(c) c.classList.toggle("rec", !!on);
-  var tip = $("#shTip");
-  if(on && tip){ tip.textContent = "귀 기울여 듣고 있어요… 🎧"; tip.classList.remove("warn"); }
-}
-function renderSpeakFoot(){
+/* 아래 큰 버튼 영역: 녹음 전(큰 마이크) / 녹음 중(큰 정지) / 녹음 뒤(두 개의 큰 듣기 버튼) */
+function renderSpeakStage(){
   if(!G) return;
-  var s = G.status, f = "";
+  var box = $("#shStage");
+  if(!box) return;
+  var s = G.status, html = "";
   if(s === "rec"){
-    f = '<button class="sh-btn stop" id="shStop" type="button">⏹️ 다 말했어요!</button>';
+    html =
+        '<button class="sp-bigwrap" id="shStop" type="button" aria-label="다 말했어요">'
+      + '  <span class="sp-big rec" aria-hidden="true"><span class="sp-wave">'
+      + '    <i></i><i></i><i></i><i></i><i></i></span></span>'
+      + '  <span class="sp-lab stop">⏹️ 다 말했어요!</span>'
+      + '</button>'
+      + '<p class="sp-tip" id="shTip">귀 기울여 듣고 있어요… 🎧</p>';
   }else if(s === "done" || s === "cmp"){
-    f = '<button class="sh-mini" id="shMine" type="button">▶️ 내 목소리</button>'
-      + '<button class="sh-mini" id="shCmp" type="button">🔁 비교 듣기</button>'
-      + '<button class="sh-next" id="shNext" type="button">다음으로! →</button>';
+    html =
+        '<div class="sp-two">'
+      + '  <button class="sp-tile native" id="shHear2" type="button">'
+      + '    <span class="sp-ico">🔊</span><span class="sp-tlab">다시 듣기</span></button>'
+      + '  <button class="sp-tile mine" id="shMine" type="button">'
+      + '    <span class="sp-ico">▶️</span><span class="sp-tlab">내 목소리</span></button>'
+      + '</div>'
+      + '<p class="sp-tip" id="shTip">내 목소리도 들어 봐요!</p>';
   }else{
-    f = '<button class="sh-btn rec" id="shRec" type="button">🎙️ 따라 말하기</button>';
+    html =
+        '<button class="sp-bigwrap" id="shRec" type="button" aria-label="따라 말하기 녹음">'
+      + '  <span class="sp-big" aria-hidden="true"><img src="' + ICON.speak + '" alt=""></span>'
+      + '  <span class="sp-lab">🎙️ 따라 말하기</span>'
+      + '</button>'
+      + '<p class="sp-tip" id="shTip">마이크를 누르고 따라 말해 봐요!</p>';
   }
-  stFoot.innerHTML = f;
-  var r = $("#shRec"); if(r) r.addEventListener("click", function(){ blip(true); speakRecStart(); });
+  box.innerHTML = html;
+  stFoot.innerHTML = (s === "done" || s === "cmp")
+    ? '<button class="sp-next" id="shNext" type="button">다음으로! →</button>' : "";
+  var r = $("#shRec");  if(r)  r.addEventListener("click", function(){ blip(true); speakRecStart(); });
   var st = $("#shStop"); if(st) st.addEventListener("click", function(){ speakRecStop(); blip(false); });
+  var h2 = $("#shHear2"); if(h2) h2.addEventListener("click", function(){ speakHearNative(); });
   var mn = $("#shMine"); if(mn) mn.addEventListener("click", function(){ speakPlayMine(); });
-  var cp = $("#shCmp"); if(cp) cp.addEventListener("click", speakCompare);
   var nx = $("#shNext"); if(nx) nx.addEventListener("click", speakNext);
+}
+function speakHearNative(){
+  if(!G || !G.items[G.idx] || G.status === "rec") return;
+  if(speakMine){ try{ speakMine.pause(); speakMine.currentTime = 0; }catch(e){} }  /* 내 목소리와 겹치지 않게 */
+  say("sh_" + G.items[G.idx].id);
+  blip(true);
+}
+function speakNoMic(msg){
+  if(!G) return;
+  if(G.status === "rec") G.status = "idle";
+  renderSpeakStage();
+  var t = $("#shTip");
+  if(t){ t.textContent = msg; t.classList.add("warn"); }
 }
 function speakRecStart(){
   if(!G || G.done || G.status === "rec") return;
@@ -2842,10 +2899,7 @@ function speakRecStart(){
       var type = mr.mimeType || mime || "audio/webm";
       speakSetMine(new Blob(chunks, {type:type}));
       G.status = "done";
-      renderSpeakWave(false);
-      var tip0 = $("#shTip");
-      if(tip0){ tip0.textContent = "녹음 완료! ▶️ 내 목소리를 들어 봐요"; tip0.classList.remove("warn"); }
-      renderSpeakFoot();
+      renderSpeakStage();
       chime(); buzz(18);
       toast("내 목소리 녹음 완료! ▶️ 들어 봐요");
     };
@@ -2854,8 +2908,7 @@ function speakRecStart(){
     G.qid++;
     try{ mr.start(); }
     catch(e){ speakNoMic("녹음을 시작할 수 없어요 😢 다시 해 볼까요?"); speakStopMic(); return; }
-    renderSpeakWave(true);
-    renderSpeakFoot();
+    renderSpeakStage();
     if(!G || !G.mic) return;
     G.mic.timer = setTimeout(speakRecStop, 6000);     /* 6초 뒤 자동 종료 */
   }).catch(function(err){
@@ -2873,29 +2926,6 @@ function speakRecStop(){
   if(!G || !G.mic) return;
   clearTimeout(G.mic.timer);
   try{ if(G.mic.rec && G.mic.rec.state === "recording") G.mic.rec.stop(); }catch(e){}
-}
-/* 원어민 → 0.45초 텀 → 내 목소리 순서로 들려준다 */
-function speakCompare(){
-  if(!G || !G.items[G.idx] || !speakMine) return;
-  var it = G.items[G.idx];
-  if(speakMine){ try{ speakMine.pause(); speakMine.currentTime = 0; }catch(e){} }  /* 내 목소리가 남아 있으면 먼저 멈춘다 */
-  var qid = ++G.qid;
-  G.status = "cmp";
-  renderSpeakFoot();
-  speakStopMic();
-  var tip = $("#shTip");
-  if(tip){ tip.textContent = "원어민 목소리… 그리고 내 목소리! 🎧"; tip.classList.remove("warn"); }
-  say("sh_" + it.id, function(){
-    setTimeout(function(){
-      if(!G || G.qid !== qid) return;
-      speakPlayMine(function(){
-        if(!G || G.qid !== qid) return;
-        G.status = "done";
-        renderSpeakFoot();
-        blip(true);
-      });
-    }, 450);
-  });
 }
 function speakNext(){
   if(!G || G.done) return;
