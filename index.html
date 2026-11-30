@@ -1752,6 +1752,8 @@ function afterVoice(name, gap, fn){
 }
 function preloadScope(){
   var names = [];
+  /* 놀이 카드를 누르면 바로 나와야 하는 놀이 이름 소리 */
+  GAMES.forEach(function(g){ names.push("mode_" + g.k); });
   pool().forEach(function(x){ names.push("nm_"+x.l); });
   if(scope === "ai"){
     /* 이번 주(A~I) 45단어는 미리 받아 두고, A~Z 130단어는 고를 때 받아요 */
