@@ -1,6 +1,6 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN). */
-var CACHE = "chocofun-english-v2";
+var CACHE = "chocofun-english-v3";
 var ASSETS = ["./", "./index.html", "./manifest.webmanifest",
               "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 
@@ -19,6 +19,8 @@ self.addEventListener("activate", function(e){
 self.addEventListener("fetch", function(e){
   var req = e.request;
   if (req.method !== "GET") return;
+  /* 오디오 구간(Range) 요청은 브라우저에 그대로 맡긴다 */
+  if (req.headers.get("range")) return;
   if (req.mode === "navigate") {
     e.respondWith(fetch(req).then(function(res){
       var copy = res.clone();
