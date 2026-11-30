@@ -2132,7 +2132,11 @@ function finishGame(){
   };
 }
 $("#rwAgain").addEventListener("click", function(){ if(!G) rewardOv.classList.remove("show"); });
-rewardOv.addEventListener("click", function(e){ if(e.target === rewardOv) rewardOv.classList.remove("show"); });
+rewardOv.addEventListener("click", function(e){
+  if(e.target !== rewardOv) return;
+  rewardOv.classList.remove("show");
+  closeStage();          /* 바깥을 누르면 놀이 목록으로 돌아가요 */
+});
 
 /* ================= 도감 ================= */
 function renderBook(){
@@ -2267,7 +2271,7 @@ planOv.addEventListener("click", function(e){ if(e.target === planOv) closePlan(
 
 document.addEventListener("keydown", function(e){
   if(e.key !== "Escape") return;
-  if(rewardOv.classList.contains("show")) rewardOv.classList.remove("show");
+  if(rewardOv.classList.contains("show")){ rewardOv.classList.remove("show"); closeStage(); }
   else if(bookOv.classList.contains("show")) closeBook();
   else if(noticeOv.classList.contains("show")) closeNotice();
   else if(planOv.classList.contains("show")) closePlan();
