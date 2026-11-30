@@ -1412,14 +1412,21 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
     radial-gradient(circle at 50% 32%, #ffffff 0%, #eafaff 46%, #d3f0ff 100%);
   box-shadow:0 9px 0 #b9e0f2, 0 18px 32px rgba(90,150,190,.26), inset 0 5px 0 #fff;
   animation:spBigFloat 3s ease-in-out infinite;
+  will-change:transform;            /* iPad: 한 겹으로 올려 transform 만 움직인다 */
 }
 @keyframes spBigFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+/* 마이크 그림자: filter:drop-shadow 대신 가벼운 그라데이션 판(부모가 움직여도 다시 안 그립니다) */
+.sp-big::before{
+  content:"";position:absolute;left:50%;top:64%;width:58%;height:13%;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(90,140,190,.3), rgba(90,140,190,0) 72%);
+}
 .sp-big::after{
   content:"";position:absolute;inset:-9px;border-radius:50%;pointer-events:none;
   border:3px dashed rgba(255,255,255,.85);
   box-shadow:0 0 0 6px rgba(190,235,255,.35);
 }
-.sp-big img{width:60%;height:60%;object-fit:contain;filter:drop-shadow(0 7px 11px rgba(90,140,190,.3))}
+.sp-big img{width:60%;height:60%;object-fit:contain;position:relative}
 .sp-bigwrap:active .sp-big{transform:translateY(6px) scale(.97);box-shadow:0 3px 0 #b9e0f2, 0 8px 14px rgba(90,150,190,.2)}
 .sp-lab{
   display:inline-flex;align-items:center;gap:6px;padding:clamp(6px,1.2vh,10px) clamp(16px,4.6vw,26px);
@@ -1439,17 +1446,17 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
   background:linear-gradient(160deg,#ffd2df,#ff8fb4 62%,#f06e99);
   box-shadow:0 4px 0 #d95a83, 0 8px 16px rgba(230,120,160,.3), inset 0 2px 0 rgba(255,255,255,.6);
 }
-.sp-wave{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:38%}
+.sp-wave{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:38%;position:relative;z-index:1}
 .sp-wave i{
-  display:block;width:8px;height:12px;border-radius:99px;
+  display:block;width:8px;height:clamp(28px,7vh,48px);border-radius:99px;transform-origin:50% 100%;
   background:linear-gradient(180deg,#ff9ec4,#8fd2f5);
-  animation:spWave .9s ease-in-out infinite;
+  animation:spWave .9s ease-in-out infinite;will-change:transform;   /* 높이 대신 scaleY — 레이아웃 없이 합성만 */
 }
 .sp-wave i:nth-child(2){animation-delay:-.12s}
 .sp-wave i:nth-child(3){animation-delay:-.26s}
 .sp-wave i:nth-child(4){animation-delay:-.4s}
 .sp-wave i:nth-child(5){animation-delay:-.54s}
-@keyframes spWave{0%,100%{height:14px;opacity:.6}50%{height:44px;opacity:1}}
+@keyframes spWave{0%,100%{transform:scaleY(.3);opacity:.6}50%{transform:scaleY(1);opacity:1}}
 .sp-tip{
   margin:0;font-size:clamp(10px,1.9vh,13px);font-weight:800;color:#93a3c1;
   letter-spacing:-.2px;text-align:center;word-break:keep-all;line-height:1.3;
@@ -1503,6 +1510,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
   padding:8px 9px 9px;border-radius:20px;border:2px solid #fff;
   background:linear-gradient(168deg,#ffffff,#f6fbff 62%,#fbf6ff);
   box-shadow:0 3px 0 #e8f0fb, 0 6px 13px rgba(90,125,180,.1), inset 0 2px 0 #fff;
+  content-visibility:auto;contain-intrinsic-size:auto 104px;   /* 화면 밖 카드는 그리지 않는다 (iPad 스크롤) */
 }
 .spk-row.has{
   background:linear-gradient(168deg,#fffdf6,#fff8e6 60%,#fffaf0);
@@ -1824,9 +1832,9 @@ function wordPicHtml(it, cls){
 
 /* 따라 말하기 문장 카드: 단어 그림(픽사베이)이 있으면 그림, 없으면 이모지.
    그림·이모지 왼쪽 아래에는 그 문장의 알파벳 배지(Aa)를 붙인다. */
-function sentPicHtml(it){
+function sentPicHtml(it, lazy){
   var src = (it.pic && WORDPIC && WORDPIC[it.pic]) ? WORDPIC[it.pic] : "";
-  var body = src ? '<img src="' + src + '" alt="" decoding="async">' : '<span class="sp-emo">' + (it.e || "⭐") + '</span>';
+  var body = src ? '<img src="' + src + '" alt="" decoding="async"' + (lazy ? ' loading="lazy"' : '') + '>' : '<span class="sp-emo">' + (it.e || "⭐") + '</span>';
   var ab = it.l ? '<i class="sp-ab" aria-hidden="true">' + it.l.toUpperCase() + it.l + '</i>' : "";
   return body + ab;
 }
@@ -2085,15 +2093,26 @@ function afterVoice(name, gap, fn){
 }
 function preloadScope(){
   var names = [];
-  /* 놀이 카드를 누르면 바로 나와야 하는 놀이 이름 소리와 칭찬 소리 */
+  /* 놀이 카드를 누르면 바로 나와야 하는 놀이 이름 소리와 칭찬 소리 · 알파벳 이름 (작음) */
   GAMES.forEach(function(g){ names.push("mode_" + g.k); });
   for(var pi = 1; pi <= 4; pi++) names.push("praise_" + pi);
   pool().forEach(function(x){ names.push("nm_"+x.l); });
-  if(scope === "ai"){
-    /* 이번 주(A~I) 45단어는 미리 받아 두고, A~Z 130단어는 고를 때 받아요 */
-    poolWords().forEach(function(x){ names.push("wd_"+x.w); });
-  }
   names.forEach(clipEl);
+  wordPreloadOn = false;      /* 범위가 바뀌면 단어 소리는 그 놀이를 열 때 다시 준비 */
+}
+/* 단어 소리(45~130개)는 첫 화면에서 한꺼번에 만들지 않고,
+   그 단어 놀이를 열었을 때 5개씩 조금씩 받아 둔다 (iPad 메모리·네트워크 부담 줄이기) */
+var wordPreloadOn = false;
+function preloadWords(){
+  if(wordPreloadOn) return;
+  wordPreloadOn = true;
+  var names = poolWords().map(function(x){ return "wd_" + x.w; });
+  var i = 0;
+  (function batch(){
+    if(i >= names.length) return;
+    for(var k = 0; k < 5 && i < names.length; k++, i++) clipEl(names[i]);
+    if(i < names.length) setTimeout(batch, 240);
+  })();
 }
 
 /* ================= 토스트 · 반짝이 · 폭죽 ================= */
@@ -2447,6 +2466,7 @@ function openGame(key){
   /* 놀이 이름을 먼저 읊어 주고, 그 소리가 끝난 뒤(350ms) 첫 문제 소리가 나온다.
      놀이 화면은 바로 그려지고, 그리는 동안 나가려던 첫 문제 소리만 잠시 잡아 둔다. */
   sayHold = {};
+  if(key !== "speak") preloadWords();     /* 단어 놀이만: 그 범위의 단어 소리를 미리 준비 */
   startGame(key);
   var held = sayHold ? sayHold.pending : null;
   sayHold = null;
@@ -3377,7 +3397,7 @@ function spkRowsHTML(){
     html +=
         '<div class="spk-row' + (has ? " has" : "") + (rec ? " recing" : "") + '" data-key="' + key + '" data-i="' + i + '">'
       +   '<div class="spk-top">'
-      +     '<span class="spk-pic">' + sentPicHtml(it) + '</span>'
+      +     '<span class="spk-pic">' + sentPicHtml(it, true) + '</span>'
       +     '<span class="spk-txt"><b>' + esc(it.en) + '</b><i>' + esc(it.ko) + '</i></span>'
       +     (has ? '<span class="spk-done">✅ 녹음됨</span>' : '')
       +   '</div>'
