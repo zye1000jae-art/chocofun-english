@@ -545,6 +545,13 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
 @media (min-width:900px) and (orientation:landscape){
   .brand{font-size:24px}
 }
+@media (max-height:620px) and (orientation:portrait){
+  .tile-go{display:none}
+  .tile{gap:3px;padding:6px 5px 7px}
+  .tile-name{font-size:clamp(12px,3.9vw,16px);padding:2px 9px 3px}
+  .p-art{width:88px;height:106px}
+  .player{padding:9px 11px}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
