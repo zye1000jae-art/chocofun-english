@@ -2078,7 +2078,8 @@ function startBalloon(){
   });
   $("#sky").addEventListener("click", onBalloonTap);
   spawnBalloon(true);
-  G.spawn = setInterval(spawnBalloon, 1150);
+  spawnBalloon(true);
+  G.spawn = setInterval(spawnBalloon, 900);
   G.timers.push(G.spawn);
 }
 function renderStars(){
@@ -2129,7 +2130,7 @@ function spawnBalloon(forceTarget){
   if(!G || G.done) return;
   var sky = $("#sky");
   if(!sky) return;
-  if(sky.childElementCount >= 7) return;
+  if(sky.childElementCount >= 8) return;
   var H = sky.clientHeight || 380, W = sky.clientWidth || 340;
   var t = G.target || pickOne(pool());
   /* 목표 알파벳 풍선이 화면에 없으면 반드시 목표를, 있으면 절반 넘게 목표를 내려보낸다 */
