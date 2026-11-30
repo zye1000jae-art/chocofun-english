@@ -1210,6 +1210,32 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
 }
 .book-reset.confirm{background:#ffdcd6;color:#b4553f}
 
+/* ---------- 도감 카드 → 캐릭터 소개 팝업 ---------- */
+.stk{border:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stk:active{transform:translateY(2px)}
+.sh-dex{
+  max-width:330px;padding:0 0 18px;text-align:center;overflow:visible;
+}
+.sh-dex .dex-x{position:absolute;right:10px;top:10px;z-index:2}
+.dex-art{
+  position:relative;height:clamp(118px,21vh,160px);margin:14px 14px 0;border-radius:22px;overflow:hidden;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 36%,#ffffff,#eef9ff 58%,#f7efff);
+  box-shadow:inset 0 0 0 2px #eaf4ff, 0 4px 0 #e7effb;
+}
+.dex-art img{position:absolute;left:8%;top:7%;width:84%;height:86%;object-fit:contain}
+.dex-art .em{font-size:clamp(56px,10vh,74px);line-height:1}
+.dex-name{margin:10px 14px 0;font-size:clamp(17px,3vh,21px);font-weight:900;color:#42578a;letter-spacing:-.4px}
+.dex-name small{font-size:.72em;font-weight:900;color:#93a4c6;letter-spacing:0}
+.dex-line{margin:5px 18px 0;font-size:clamp(11px,2vh,13px);font-weight:800;color:#7d6bb4;line-height:1.5;word-break:keep-all;letter-spacing:-.2px}
+.dex-say{
+  display:block;margin:12px auto 0;height:44px;padding:0 22px;border-radius:15px;
+  font-size:13.5px;font-weight:900;letter-spacing:-.3px;color:#fff;
+  background:linear-gradient(160deg,#a9def9,#6cb9ee 60%,#5aa9e6);
+  box-shadow:0 4px 0 #4f9ed2, 0 8px 16px rgba(90,150,200,.28), inset 0 2px 0 rgba(255,255,255,.6);
+}
+.dex-say:active{transform:translateY(3px);box-shadow:0 1px 0 #4f9ed2}
+
 /* ---------- 커리큘럼 안내(파닉스 카드 아래) ---------- */
 .scope-note{
   flex:none;text-align:center;font-size:9.5px;font-weight:800;color:#a9b6cd;letter-spacing:-.2px;
@@ -1631,6 +1657,17 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
   </div>
 </div>
 
+<!-- ============ 도감 카드 → 캐릭터 소개 ============ -->
+<div class="overlay" id="dexOv" role="dialog" aria-modal="true" aria-labelledby="dexName">
+  <div class="sheet sh-dex">
+    <button class="sh-close dex-x" id="dexX" type="button" aria-label="닫기">✕</button>
+    <div class="dex-art" id="dexArt" aria-hidden="true"></div>
+    <h2 class="dex-name" id="dexName">엘사</h2>
+    <p class="dex-line" id="dexLine"></p>
+    <button class="dex-say" id="dexSay" type="button">🔊 이름 듣기</button>
+  </div>
+</div>
+
 <!-- ============ 🔤 알파벳 표 ============ -->
 <div class="overlay" id="abcOverlay" role="dialog" aria-modal="true" aria-labelledby="abcTitle">
   <div class="sheet sh-abc">
@@ -1771,6 +1808,22 @@ var STICKERS = [
   {id:"snow",   nm:"눈송이", em:"❄️"},
   {id:"star",   nm:"별",     em:"⭐"}
 ];
+
+/* 도감 카드를 누르면 뜨는 소개 — 영어 이름(음성)과 5세가 좋아할 다정한 한 줄 */
+var DEXINFO = {
+  elsa:    {en:"Elsa",      line:"얼음과 눈 마법을 부리는 멋진 언니 공주예요! ❄️"},
+  anna:    {en:"Anna",      line:"언니와 친구들을 사랑하는 씩씩한 동생 공주예요! 🌸"},
+  olaf:    {en:"Olaf",      line:"따뜻한 포옹을 좋아하는 장난꾸러기 눈사람이에요! ☃️"},
+  sven:    {en:"Sven",      line:"장난을 좋아하는 순록 친구예요. 썰매를 신나게 끌어요! 🦌"},
+  bruni:   {en:"Bruni",     line:"작고 귀여운 불의 정령이에요. 반짝반짝 불꽃을 내뿜어요! 🔥"},
+  rabbit:  {en:"Rabbit",    line:"당근을 좋아하는 폴짝폴짝 토끼예요! 🥕"},
+  bear:    {en:"Bear",      line:"꿀을 좋아하는 포근포근 곰돌이예요! 🍯"},
+  penguin: {en:"Penguin",   line:"미끄럼 타기가 제일 신나는 귀여운 펭귄이에요! 🧊"},
+  fox:     {en:"Fox",       line:"살금살금 걸어 다니는 꾀 많은 여우예요! 🍂"},
+  unicorn: {en:"Unicorn",   line:"하얀 뿔이 반짝반짝 빛나는 마법 유니콘이에요! 🌈"},
+  snow:    {en:"Snowflake", line:"하늘에서 사르르 내려오는 예쁜 눈송이예요! ❄️"},
+  star:    {en:"Star",      line:"밤하늘에서 반짝반짝 빛나는 작은 별이에요! ⭐"}
+};
 
 var RW = load(KEY_RW, null);
 if(!RW || typeof RW !== "object" || typeof RW.cookies !== "number" || !Array.isArray(RW.stickers)){
@@ -3258,14 +3311,52 @@ function renderBook(){
     var im = s.img
       ? '<img src="' + CHARS[s.img].img + '" alt="' + s.nm + '">'
       : s.em;
-    html += '<div class="stk ' + (on ? "on" : "lock") + '">'
+    /* 모은 카드는 눌러서 소개를 볼 수 있어요 */
+    html += '<button type="button" class="stk ' + (on ? "on" : "lock") + '" data-stk="' + s.id + '">'
           + (on ? '' : '<span class="lk">🔒</span>')
           + '<span class="im">' + im + '</span>'
           + '<span class="nm">' + (on ? s.nm : ((i+1)*3) + "개") + '</span>'
-          + '</div>';
+          + '</button>';
   });
   $("#stkGrid").innerHTML = html;
 }
+/* ---------- 도감 카드 → 캐릭터 소개 팝업 ---------- */
+var dexOv = $("#dexOv"), dexCur = "";
+function openDex(id){
+  var s = null;
+  STICKERS.forEach(function(x){ if(x.id === id) s = x; });
+  if(!s) return;
+  var info = DEXINFO[id] || {en: "", line: ""};
+  dexCur = id;
+  $("#dexArt").innerHTML = s.img
+    ? '<img src="' + CHARS[s.img].img + '" alt="">'
+    : '<span class="em">' + s.em + '</span>';
+  $("#dexName").innerHTML = esc(s.nm) + (info.en ? ' <small>(' + esc(info.en) + ')</small>' : '');
+  $("#dexLine").textContent = info.line || "";
+  dexOv.classList.add("show");
+  hOpenLayer("dex");
+  say("ch_" + id);            /* 이름을 또렷하게 읽어 준다 */
+}
+function closeDex(){
+  dexOv.classList.remove("show");
+  stopSay();
+  dexCur = "";
+}
+$("#stkGrid").addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".stk") : null;
+  if(!b) return;
+  var id = b.getAttribute("data-stk");
+  if(b.classList.contains("lock")){
+    blip(false);
+    toast("쿠키 3개를 모으면 만날 수 있어요!");
+    return;
+  }
+  blip(true);
+  openDex(id);
+});
+$("#dexX").addEventListener("click", function(){ hCloseLayer("dex"); });
+$("#dexSay").addEventListener("click", function(){ if(dexCur) say("ch_" + dexCur); });
+dexOv.addEventListener("click", function(e){ if(e.target === dexOv) hCloseLayer("dex"); });
 function openBook(){
   renderBook();
   bookOv.classList.add("show");
@@ -3444,6 +3535,7 @@ function hBackStep(next){
 function closeNow(name){
   if(name === "reward"){ rewardOv.classList.remove("show"); return; }
   if(name === "book"){ closeBook(); return; }
+  if(name === "dex"){ closeDex(); return; }
   if(name === "notice"){ closeNotice(); return; }
   if(name === "plan"){ closePlan(); return; }
   if(name === "abc"){ closeAbc(); return; }
@@ -3517,7 +3609,8 @@ window.__chocofun = {
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
   openBook: openBook, award: award, audio: audioEl, version: "v12",
-  openAbc: openAbc, closeAbc: closeAbc,
+  openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
+  get dex(){ return dexCur; },
   get audioError(){ return window.__audioErr || null; },
   get trackBlob(){ return {ready: !!trackBlobs[trackIdx], src: audioEl.currentSrc || audioEl.src}; },
   get audioState(){ return {src:audioEl.currentSrc || audioEl.src, paused:audioEl.paused,
