@@ -1637,7 +1637,7 @@ function pickN(a, n){ return shuffle(a).slice(0, n); }
 
 var NOTICES = [{"date": "2026-11-30", "source": "선생님 카톡", "title": "등원 준비물", "items": ["원 비치용 여벌옷 보내기", "전용 가방 제작 중 → 개인 가방에 필통(연필·지우개)과 파닉스 교재(첫날 배부)를 매번 챙기기", "화요일 첫 등원 시 아파트 출입카드 수령 (퇴원 시 반납)"]}, {"date": "2026-11-30", "source": "선생님 카톡", "title": "수업 & 복습 일정", "items": ["~12월 둘째 주: 알파벳 음가송을 수시로 들으며 음가 익히기", "12월 셋째 주~: 본격 교재 진도 시작", "숙제(다음 주 주말까지): Class5에서 A ~ I 알파벳 음가 익히기"]}, {"date": "2026-11-30", "source": "선생님 카톡", "title": "클래스5 숙제 진행 요일", "items": ["화요일 수업 이후 수요일 ~ 일요일 진행", "매일 짧게라도 음가송 듣고 소리 내어 연습하기"]}];
 var SYLLABUS = {"month": "2026-12", "title": "12월 수업 계획", "bookLabel": "이달의 스토리북", "book": "Who Stole the Cookies from the Cookie Jar?", "weeks": [{"week": 1, "focus": "동물 이름 익히기", "lines": ["Mouse · Rabbit · Dog · Cat · Pig", "\"What animal is it?\" / \"It's a mouse!\""]}, {"week": 2, "focus": "누가 쿠키를 가져갔을까?", "lines": ["\"Who stole the cookies?\"", "\"I did!\" / \"Not me!\""]}, {"week": 3, "focus": "문장으로 묻고 답하기", "lines": ["\"Who stole the cookies from the cookie jar?\"", "\"OO stole the cookies!\" / \"Not me!\" / \"Then who?\""]}, {"week": 4, "focus": "너니? 나니? 주고받기", "lines": ["\"Is it you?\" / \"No, it's not me.\"", "\"Is it me?\" / \"Yes, it is!\""]}, {"week": 5, "focus": "🍕 Special Cooking Class · Let's Make a Pizza!", "lines": ["\"What do you want?\" / \"I want cheese.\"", "\"Put it on!\" / \"Let's make a pizza!\""], "cook": true}]};
-var TRACKS = [{"name": "phonics_AsaysAA_1", "mime": "audio/mpeg", "url": "./audio/phonics_1.mp3"}];
+var TRACKS = [{"name": "phonics_AsaysAA_1", "mime": "audio/mpeg", "url": "./audio/phonics_1.mp3?v=10"}];
 
 /* 엘사 · 안나 · 올라프 · 스벤 · 브루니 */
 var CHARS = {
@@ -1978,11 +1978,10 @@ function loadTrack(i, autoplay){
       url = t.url ? t.url : URL.createObjectURL(b64ToBlob(t.b64, t.mime || "audio/mpeg"));
       trackUrls[trackIdx] = url;
     }
-    audioEl.src = url;
+    audioEl.src = url;   /* src를 지정하면 브라우저가 알아서 불러온다 (load()를 부르지 않는다) */
   }catch(e){
     if(t.b64) audioEl.src = "data:" + (t.mime || "audio/mpeg") + ";base64," + t.b64;
   }
-  audioEl.load();
   elFill.style.width = "0%"; elCur.textContent = "0:00";
   renderTrackUI();
   if(wasPlaying || autoplay){
@@ -2004,13 +2003,24 @@ function setPlayingUI(on){
 function togglePlay(){
   unlockAudio();
   elPlay.classList.remove("hint");
-  if(!audioReady) loadTrack(trackIdx);
+  if(!audioReady) loadTrack(trackIdx);      /* 페이지를 열 때 이미 src를 잡아 두었다 */
   if(audioEl.paused){
+    /* iOS Safari: 탭 안에서 곧바로 play() — 그 앞에 load()를 부르면 스트림이 리셋된다 */
     var p = audioEl.play();
-    if(p && p.catch) p.catch(function(){ toast("음성을 재생할 수 없어요 😢"); });
+    if(p && p.catch) p.catch(function(err){ audioFail(err); });
   }else{
     audioEl.pause();
   }
+}
+/* 재생이 막혔을 때: 화면에는 짧게, 콘솔·__chocofun.audioError에는 자세히 남긴다 */
+function audioFail(err){
+  var code = audioEl.error ? audioEl.error.code : 0;
+  var name = (err && err.name) || (code ? "MediaError" : "Error");
+  var msg = (err && err.message) || (audioEl.error ? (audioEl.error.message || "") : "");
+  window.__audioErr = {name:name, code:code, message:msg,
+                       src:audioEl.currentSrc || audioEl.src, at:Date.now()};
+  console.warn("[chocofun audio]", name, code, msg, window.__audioErr.src);
+  toast("음성 재생 실패: " + name + (code ? " (" + code + ")" : ""));
 }
 audioEl.addEventListener("play", function(){ setPlayingUI(true); });
 audioEl.addEventListener("pause", function(){ setPlayingUI(false); });
@@ -2021,6 +2031,12 @@ audioEl.addEventListener("ended", function(){
   chime(); buzz(24);
   sparkleBurst(elPlay, 10);
   toast("파닉스 음성 끝까지 들었어요! 👏");
+});
+audioEl.addEventListener("error", function(){
+  var e = audioEl.error;
+  window.__audioErr = {name:"error-event", code:e?e.code:0, message:e?(e.message||""):"",
+                       src:audioEl.currentSrc || audioEl.src, at:Date.now()};
+  console.warn("[chocofun audio] error event", window.__audioErr);
 });
 audioEl.addEventListener("loadedmetadata", function(){
   if(isFinite(audioEl.duration)) elDur.textContent = fmt(audioEl.duration);
@@ -3364,6 +3380,10 @@ window.__chocofun = {
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
   openBook: openBook, award: award, audio: audioEl, version: "v10",
+  get audioError(){ return window.__audioErr || null; },
+  get audioState(){ return {src:audioEl.currentSrc || audioEl.src, paused:audioEl.paused,
+    readyState:audioEl.readyState, networkState:audioEl.networkState,
+    error:audioEl.error?{code:audioEl.error.code,message:audioEl.error.message}:null}; },
   get layers(){ return HS.slice(); },
   get shadow(){ return (G && G.key === "speak") ? {
       idx: G.idx, status: G.status, total: G.total, score: G.score,
@@ -3383,8 +3403,17 @@ window.__chocofun = {
 <script>
 /* PWA: 홈 화면에 설치 + 오프라인 실행 (GitHub Pages 상대 경로) */
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  var hadController = !!navigator.serviceWorker.controller;
+  var swReloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function(){
+    /* 예전 버전을 쓰고 있던 기기는 새 버전이 잡히는 순간 한 번 새로 고친다 */
+    if(!hadController || swReloaded) return;
+    swReloaded = true; location.reload();
+  });
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("./sw.js").catch(function(){});
+    navigator.serviceWorker.register("./sw.js").then(function(reg){
+      try{ reg.update(); }catch(e){}     /* 열 때마다 새 버전 확인 */
+    }).catch(function(){});
   });
 }
 </script>

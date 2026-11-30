@@ -21,6 +21,10 @@ self.addEventListener("fetch", function(e){
   if (req.method !== "GET") return;
   /* 오디오 구간(Range) 요청은 브라우저에 그대로 맡긴다 */
   if (req.headers.get("range")) return;
+  /* mp3는 서비스워커가 절대 가로채지 않는다.
+     iPadOS Safari는 Cache Storage에서 꺼낸 오디오(특히 200 OK)를 재생하지 않는 경우가 많고,
+     206 Partial Content로 네트워크에서 직접 받아야 한다. */
+  if (/\.mp3(\?|$)/i.test(req.url)) return;
   if (req.mode === "navigate") {
     e.respondWith(fetch(req).then(function(res){
       var copy = res.clone();
