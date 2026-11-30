@@ -1713,6 +1713,10 @@ function clipEl(name){
       a = new Audio(AURL + name + ".mp3?v=" + AV);
       a.preload = "auto";
       a.setAttribute("playsinline", "");
+      /* 일시적으로 못 받은 소리(네트워크 503 등)는 지워서 다음에 새로 받는다 */
+      a.addEventListener("error", function(){
+        if(clips[name] === a) delete clips[name];
+      });
       clips[name] = a;
     }catch(e){ return null; }
   }
