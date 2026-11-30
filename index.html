@@ -1835,6 +1835,9 @@ function buzz(ms){ if(navigator.vibrate){ try{ navigator.vibrate(ms); }catch(e){
 /* ---- 영어 음성 (사전 녹음 mp3) ---- */
 var AURL = "./audio/en/";
 var AV = "9";
+/* 단독 HTML(파일 하나로 여는 사본)에서는 알파벳 이름 소리를 base64로 함께 담는다.
+   라이브 앱에서는 비어 있어 늘 ./audio/en/ 파일을 받는다. */
+var AUDIO_B64 = {};
 var clips = {};
 /* 놀이 이름을 읊는 동안에는 첫 문제 소리를 잠시 잡아 둔다 (소리 겹침 방지) */
 var sayHold = null;
@@ -1842,7 +1845,7 @@ function clipEl(name){
   var a = clips[name];
   if(!a){
     try{
-      a = new Audio(AURL + name + ".mp3?v=" + AV);
+      a = new Audio((AUDIO_B64 && AUDIO_B64[name]) ? AUDIO_B64[name] : (AURL + name + ".mp3?v=" + AV));
       a.preload = "auto";
       a.setAttribute("playsinline", "");
       /* 일시적으로 못 받은 소리(네트워크 503 등)는 지워서 다음에 새로 받는다 */
