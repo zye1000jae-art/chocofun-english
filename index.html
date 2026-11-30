@@ -387,16 +387,16 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
 }
 .abc-t b{font-size:clamp(21px,4.6vh,27px);font-weight:900;line-height:1;color:#3d5180;letter-spacing:-.6px}
 .abc-t i{font-style:normal;margin-top:1px;font-size:clamp(11px,2.4vh,13px);font-weight:900;color:#9aaac6;letter-spacing:-.2px}
-.abc-t.c1{background:linear-gradient(165deg,#fff8fc,#ffe9f3);box-shadow:0 3px 0 #ffd9e8, 0 5px 11px rgba(230,150,185,.16)}
-.abc-t.c1 i{color:#d98cae}
-.abc-t.c2{background:linear-gradient(165deg,#f7fdff,#e3f4ff);box-shadow:0 3px 0 #d3ebfb, 0 5px 11px rgba(110,170,215,.16)}
-.abc-t.c2 i{color:#83b3d6}
-.abc-t.c3{background:linear-gradient(165deg,#fbfaf0,#f3f8d8);box-shadow:0 3px 0 #e7eec0, 0 5px 11px rgba(170,185,110,.16)}
-.abc-t.c3 i{color:#a8b46a}
-.abc-t.c4{background:linear-gradient(165deg,#f7fdfa,#e0f5ea);box-shadow:0 3px 0 #cfeede, 0 5px 11px rgba(110,190,150,.16)}
-.abc-t.c4 i{color:#7fb99b}
-.abc-t.c5{background:linear-gradient(165deg,#faf8ff,#ece4ff);box-shadow:0 3px 0 #e0d6fb, 0 5px 11px rgba(150,130,215,.16)}
-.abc-t.c5 i{color:#a292d4}
+.abc-t.ac1{background:linear-gradient(165deg,#fff8fc,#ffe9f3);box-shadow:0 3px 0 #ffd9e8, 0 5px 11px rgba(230,150,185,.16)}
+.abc-t.ac1 i{color:#d98cae}
+.abc-t.ac2{background:linear-gradient(165deg,#f7fdff,#e3f4ff);box-shadow:0 3px 0 #d3ebfb, 0 5px 11px rgba(110,170,215,.16)}
+.abc-t.ac2 i{color:#83b3d6}
+.abc-t.ac3{background:linear-gradient(165deg,#fbfaf0,#f3f8d8);box-shadow:0 3px 0 #e7eec0, 0 5px 11px rgba(170,185,110,.16)}
+.abc-t.ac3 i{color:#a8b46a}
+.abc-t.ac4{background:linear-gradient(165deg,#f7fdfa,#e0f5ea);box-shadow:0 3px 0 #cfeede, 0 5px 11px rgba(110,190,150,.16)}
+.abc-t.ac4 i{color:#7fb99b}
+.abc-t.ac5{background:linear-gradient(165deg,#faf8ff,#ece4ff);box-shadow:0 3px 0 #e0d6fb, 0 5px 11px rgba(150,130,215,.16)}
+.abc-t.ac5 i{color:#a292d4}
 .abc-t:active{transform:translateY(2px) scale(.97);box-shadow:0 0 0 #e6eefb, 0 2px 5px rgba(110,145,195,.12)}
 .abc-t.pop{animation:abcPop .42s cubic-bezier(.34,1.7,.5,1)}
 @keyframes abcPop{0%{transform:scale(1)}45%{transform:scale(1.14) rotate(-2deg)}100%{transform:scale(1)}}
@@ -3356,7 +3356,7 @@ function buildAbc(){
   var html = "";
   for(var i = 0; i < 26; i++){
     var up = String.fromCharCode(65 + i), lo = up.toLowerCase();
-    html += '<button class="abc-t c' + (i % 5 + 1) + '" type="button" data-l="' + lo + '" aria-label="' + up + '">'
+    html += '<button class="abc-t ac' + (i % 5 + 1) + '" type="button" data-l="' + lo + '" aria-label="' + up + '">'
          +  '<b>' + up + '</b><i>' + lo + '</i></button>';
   }
   $("#abcGrid").innerHTML = html;
