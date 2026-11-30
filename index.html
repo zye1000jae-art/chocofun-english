@@ -97,6 +97,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
 .pill:active{transform:translateY(3px) scale(.97);box-shadow:0 0 0 #e5eef9, 0 2px 5px rgba(90,130,190,.12)}
 .pill-notice{background:linear-gradient(165deg,#fff7fb,#ffe6f1);color:#c4568a;box-shadow:0 3px 0 #ffd3e6, 0 5px 11px rgba(230,140,180,.18)}
 .pill-plan{background:linear-gradient(165deg,#f6fcff,#e2f3ff);color:#3b86c2;box-shadow:0 3px 0 #cfe8fb, 0 5px 11px rgba(100,160,210,.18)}
+.pill-abc{background:linear-gradient(165deg,#f8f4ff,#ebe3ff);color:#6b58b8;box-shadow:0 3px 0 #ddd3fb, 0 5px 11px rgba(140,120,210,.18)}
 .pill-gear{width:30px;padding:0;justify-content:center;font-size:13px}
 .pill .n{
   position:absolute;top:-5px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;
@@ -372,6 +373,38 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
   transition:transform .1s ease, box-shadow .1s ease;
 }
 .sh-foot .ok:active{transform:translateY(3px);box-shadow:0 1px 0 #4f9ed2}
+
+
+/* ---------- 🔤 알파벳 표 (Aa~Zz 26개 한눈에) ---------- */
+.sh-abc{max-width:min(96vw,620px)}
+.abc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:2px 0 4px}
+.abc-t{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  min-height:56px;padding:5px 0 4px;border-radius:16px;
+  background:linear-gradient(165deg,#ffffff,#f2f8ff);
+  box-shadow:0 3px 0 #e6eefb, 0 5px 11px rgba(110,145,195,.13);
+  transition:transform .09s cubic-bezier(.34,1.6,.5,1), box-shadow .09s ease;
+}
+.abc-t b{font-size:clamp(21px,4.6vh,27px);font-weight:900;line-height:1;color:#3d5180;letter-spacing:-.6px}
+.abc-t i{font-style:normal;margin-top:1px;font-size:clamp(11px,2.4vh,13px);font-weight:900;color:#9aaac6;letter-spacing:-.2px}
+.abc-t.c1{background:linear-gradient(165deg,#fff8fc,#ffe9f3);box-shadow:0 3px 0 #ffd9e8, 0 5px 11px rgba(230,150,185,.16)}
+.abc-t.c1 i{color:#d98cae}
+.abc-t.c2{background:linear-gradient(165deg,#f7fdff,#e3f4ff);box-shadow:0 3px 0 #d3ebfb, 0 5px 11px rgba(110,170,215,.16)}
+.abc-t.c2 i{color:#83b3d6}
+.abc-t.c3{background:linear-gradient(165deg,#fbfaf0,#f3f8d8);box-shadow:0 3px 0 #e7eec0, 0 5px 11px rgba(170,185,110,.16)}
+.abc-t.c3 i{color:#a8b46a}
+.abc-t.c4{background:linear-gradient(165deg,#f7fdfa,#e0f5ea);box-shadow:0 3px 0 #cfeede, 0 5px 11px rgba(110,190,150,.16)}
+.abc-t.c4 i{color:#7fb99b}
+.abc-t.c5{background:linear-gradient(165deg,#faf8ff,#ece4ff);box-shadow:0 3px 0 #e0d6fb, 0 5px 11px rgba(150,130,215,.16)}
+.abc-t.c5 i{color:#a292d4}
+.abc-t:active{transform:translateY(2px) scale(.97);box-shadow:0 0 0 #e6eefb, 0 2px 5px rgba(110,145,195,.12)}
+.abc-t.pop{animation:abcPop .42s cubic-bezier(.34,1.7,.5,1)}
+@keyframes abcPop{0%{transform:scale(1)}45%{transform:scale(1.14) rotate(-2deg)}100%{transform:scale(1)}}
+.abc-t .sp{position:absolute;top:2px;right:4px;font-size:11px;color:#ffc94d}
+@media(min-width:760px){
+  .abc-grid{grid-template-columns:repeat(7,1fr);gap:9px}
+  .abc-t{min-height:64px;border-radius:18px}
+}
 
 /* 공지 */
 .nt-item{
@@ -1456,6 +1489,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
       <nav class="topbtns" aria-label="메뉴">
         <button class="pill pill-notice" id="noticeBtn" type="button">📢 <b>공지</b><i class="n" id="noticeCount" hidden>0</i></button>
         <button class="pill pill-plan" id="planBtn" type="button">📅 <b>계획</b></button>
+        <button class="pill pill-abc" id="abcBtn" type="button" aria-label="알파벳 표 열기">🔤 <b>알파벳</b></button>
         <button class="pill pill-cookie" id="cookieBtn" type="button" aria-label="쿠키와 스티커 도감">🍪 <b>쿠키</b><i class="n" id="cookieCount">0</i></button>
       </nav>
     </div>
@@ -1585,6 +1619,19 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
     <div class="sh-foot book-foot">
       <button class="sh-foot ok" id="bookOk" type="button" style="width:100%;height:46px;border-radius:15px">닫기</button>
     </div>
+  </div>
+</div>
+
+<!-- ============ 🔤 알파벳 표 ============ -->
+<div class="overlay" id="abcOverlay" role="dialog" aria-modal="true" aria-labelledby="abcTitle">
+  <div class="sheet sh-abc">
+    <div class="sh-head">
+      <span class="ic" aria-hidden="true">🔤</span>
+      <div class="sh-tt"><h2 id="abcTitle">알파벳 표</h2><small>A a 부터 Z z 까지 — 눌러서 소리를 들어요</small></div>
+      <button class="sh-close" id="abcX" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sh-body"><div class="abc-grid" id="abcGrid"></div></div>
+    <div class="sh-foot"><button class="ok" id="abcOk" type="button">다 봤어요 ❄</button></div>
   </div>
 </div>
 
@@ -3299,6 +3346,35 @@ $("#planX").addEventListener("click", function(){ hCloseLayer("plan"); });
 $("#planOk").addEventListener("click", function(){ hCloseLayer("plan"); });
 planOv.addEventListener("click", function(e){ if(e.target === planOv) hCloseLayer("plan"); });
 
+/* ---------- 🔤 알파벳 표 (Aa~Zz) ---------- */
+var abcOv = $("#abcOverlay"), abcBuilt = false;
+function buildAbc(){
+  if(abcBuilt) return;
+  var html = "";
+  for(var i = 0; i < 26; i++){
+    var up = String.fromCharCode(65 + i), lo = up.toLowerCase();
+    html += '<button class="abc-t c' + (i % 5 + 1) + '" type="button" data-l="' + lo + '" aria-label="' + up + '">'
+         +  '<b>' + up + '</b><i>' + lo + '</i></button>';
+  }
+  $("#abcGrid").innerHTML = html;
+  abcBuilt = true;
+}
+function openAbc(){ buildAbc(); abcOv.classList.add("show"); hOpenLayer("abc"); }
+function closeAbc(){ abcOv.classList.remove("show"); }
+$("#abcBtn").addEventListener("click", function(){ openAbc(); blip(true); });
+$("#abcX").addEventListener("click", function(){ hCloseLayer("abc"); });
+$("#abcOk").addEventListener("click", function(){ hCloseLayer("abc"); });
+abcOv.addEventListener("click", function(e){ if(e.target === abcOv) hCloseLayer("abc"); });
+$("#abcGrid").addEventListener("click", function(e){
+  var b = e.target.closest(".abc-t");
+  if(!b) return;
+  var l = b.getAttribute("data-l");
+  say("nm_" + l);                    /* 알파벳 이름 소리 (A, B, C ...) */
+  blip(true);
+  if(typeof sparkleBurst === "function") sparkleBurst(b, 10);
+  b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+});
+
 document.addEventListener("keydown", function(e){
   if(e.key !== "Escape") return;
   hCloseTop();          /* Esc = 맨 위 화면 하나 닫기 (뒤로가기와 같게) */
@@ -3342,6 +3418,7 @@ function closeNow(name){
   if(name === "book"){ closeBook(); return; }
   if(name === "notice"){ closeNotice(); return; }
   if(name === "plan"){ closePlan(); return; }
+  if(name === "abc"){ closeAbc(); return; }
   if(name === "tpop"){
     if(tpopClose){ var f = tpopClose; tpopClose = null; f(); }
     else { var tp = $("#tpop"); if(tp) tp.classList.remove("show"); }
@@ -3412,6 +3489,7 @@ window.__chocofun = {
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
   openBook: openBook, award: award, audio: audioEl, version: "v11",
+  openAbc: openAbc, closeAbc: closeAbc,
   get audioError(){ return window.__audioErr || null; },
   get trackBlob(){ return {ready: !!trackBlobs[trackIdx], src: audioEl.currentSrc || audioEl.src}; },
   get audioState(){ return {src:audioEl.currentSrc || audioEl.src, paused:audioEl.paused,
