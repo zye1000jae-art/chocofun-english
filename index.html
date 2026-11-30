@@ -2173,6 +2173,8 @@ function onBalloonTap(e){
   popSound();
   setTimeout(function(){ el.remove(); }, 330);
   if(G.target && l === G.target.l){
+    /* 이미 3개를 채운 라운드: 남은 목표 풍선을 더 톡톡해도 점수 없이 넘어간다 */
+    if(G.hits >= G.need){ blip(false); return; }
     sparkleBurst(el, 12);
     chime(); buzz(12);
     G.hits++;
