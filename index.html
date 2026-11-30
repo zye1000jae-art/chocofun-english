@@ -752,14 +752,24 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
 }
 .st-back:active{transform:translateY(2px)}
 .st-head{flex:1;min-width:0}
-.st-head h2{margin:0;font-size:15.5px;font-weight:900;letter-spacing:-.5px;color:#2b3760;line-height:1.1}
-.st-head p{margin:1px 0 0;font-size:10.5px;font-weight:800;color:#93a3c1;letter-spacing:-.2px}
+.st-head h2{margin:0;font-size:15.5px;font-weight:900;letter-spacing:-.5px;color:#2b3760;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-head p{margin:1px 0 0;font-size:10.5px;font-weight:800;color:#93a3c1;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-prog{flex:none;display:flex;gap:4px;align-items:center}
 .st-prog s{
   width:9px;height:9px;border-radius:50%;background:#dfeaf7;text-decoration:none;
   box-shadow:inset 0 1px 2px rgba(120,160,200,.25);transition:background .2s ease, transform .2s ease;
 }
 .st-prog s.on{background:linear-gradient(160deg,#ffe39a,#ffbf3f);box-shadow:0 1px 0 #e0a63c;transform:scale(1.08)}
+/* 따라 말하기 상단의 문장 목록 버튼 (다른 놀이에서는 숨김) */
+.st-list{
+  flex:none;display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 11px;
+  border-radius:99px;font-size:11px;font-weight:900;letter-spacing:-.4px;color:#fff;white-space:nowrap;
+  background:linear-gradient(160deg,#ffe08a,#ffbf3f 62%,#ffab1f);
+  box-shadow:0 3px 0 #e2981e, 0 6px 12px rgba(230,160,60,.28), inset 0 2px 0 rgba(255,255,255,.6);
+  transition:transform .1s ease, box-shadow .1s ease;
+}
+.st-list[hidden]{display:none}
+.st-list:active{transform:translateY(2px);box-shadow:0 1px 0 #e2981e}
 
 .st-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px;position:relative}
 .st-foot{flex:none;display:flex;gap:7px;align-items:center}
@@ -1479,6 +1489,67 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
 }
 .sp-next:active{transform:translateY(3px);box-shadow:0 1px 0 #e2981e}
 
+/* ---------- 📋 따라 말하기 문장 목록 ----------
+   교재 순서(A→Z) 26문장. 문장마다 🔊 듣기 · 🎙️ 말하기/🔄 다시 녹음 · ▶️ 내 목소리. */
+.sh-spk{max-width:min(96vw,860px)}
+.spk-note{
+  margin:0 0 9px;font-size:11px;font-weight:800;color:#93a3c1;letter-spacing:-.2px;
+  text-align:center;word-break:keep-all;line-height:1.35;
+}
+.spk-note.warn{color:#c4677f}
+.spk-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.spk-row{
+  position:relative;display:flex;flex-direction:column;gap:7px;margin:0;
+  padding:8px 9px 9px;border-radius:20px;border:2px solid #fff;
+  background:linear-gradient(168deg,#ffffff,#f6fbff 62%,#fbf6ff);
+  box-shadow:0 3px 0 #e8f0fb, 0 6px 13px rgba(90,125,180,.1), inset 0 2px 0 #fff;
+}
+.spk-row.has{
+  background:linear-gradient(168deg,#fffdf6,#fff8e6 60%,#fffaf0);
+  box-shadow:0 3px 0 #f6e6bd, 0 6px 13px rgba(200,160,90,.12), inset 0 2px 0 #fff;
+}
+.spk-row.recing{
+  border-color:#ffd3e3;box-shadow:0 3px 0 #ffd3e3, 0 0 0 3px rgba(255,190,215,.38);
+}
+.spk-top{display:flex;align-items:center;gap:8px}
+.spk-pic{
+  position:relative;flex:none;width:40px;height:40px;border-radius:13px;overflow:hidden;
+  display:grid;place-items:center;font-size:23px;line-height:1;
+  background:radial-gradient(circle at 40% 34%,#ffffff,#eef8ff 62%,#f6f0ff);
+  box-shadow:inset 0 0 0 1.5px #eaf4ff, 0 2px 0 #e6eefb;
+}
+.spk-pic img{width:100%;height:100%;object-fit:contain;display:block}
+.spk-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.spk-txt b{font-size:13px;font-weight:900;color:#3d5180;letter-spacing:-.3px;line-height:1.16;word-break:keep-all}
+.spk-txt i{font-style:normal;font-size:10.5px;font-weight:800;color:#8b6fc4;letter-spacing:-.2px}
+.spk-done{
+  flex:none;font-size:9.5px;font-weight:900;color:#a5781f;background:#fff3cf;
+  border-radius:99px;padding:2px 7px;white-space:nowrap;box-shadow:inset 0 0 0 1px #ffe6a8;
+}
+.spk-btns{display:flex;gap:6px}
+.spk-b{
+  flex:1;min-width:0;height:34px;border-radius:13px;font-size:11.5px;font-weight:900;
+  letter-spacing:-.3px;display:inline-flex;align-items:center;justify-content:center;gap:2px;
+  white-space:nowrap;transition:transform .1s ease, box-shadow .1s ease;
+}
+.spk-b.hear{color:#2c78a6;background:linear-gradient(168deg,#f1fbff,#d7eefe);box-shadow:0 3px 0 #b7dcf5, inset 0 2px 0 #fff}
+.spk-b.rec{color:#b8577f;background:linear-gradient(168deg,#fff5fa,#ffdcea);box-shadow:0 3px 0 #f3bcd3, inset 0 2px 0 #fff}
+.spk-b.mine{color:#6f5aa8;background:linear-gradient(168deg,#f8f3ff,#e9dcff);box-shadow:0 3px 0 #d8c9f2, inset 0 2px 0 #fff}
+.spk-b.mine.playing{color:#fff;background:linear-gradient(168deg,#bda6f0,#8f72d8);box-shadow:0 3px 0 #7659c0, inset 0 2px 0 rgba(255,255,255,.5)}
+.spk-b:disabled{opacity:.45;filter:saturate(.4);background:#eef2f9;color:#9aa8c4;box-shadow:none}
+.spk-b:active{transform:translateY(2px)}
+.spk-empty{
+  padding:26px 12px;text-align:center;font-size:12px;font-weight:800;color:#93a3c1;line-height:1.5;
+}
+@media (min-width:700px){
+  .spk-grid{grid-template-columns:repeat(3,1fr);gap:10px}
+  .spk-txt b{font-size:14px}
+  .spk-txt i{font-size:11.5px}
+  .spk-pic{width:46px;height:46px;border-radius:15px;font-size:26px}
+  .spk-b{height:36px;font-size:12px}
+  .spk-note{font-size:12.5px}
+}
+
 /* 아이패드 가로: 놀이 5개를 2×2+1로, 따라 말하기는 더 크게 */
 @media (min-width:760px) and (orientation:landscape){
   .grid.five{grid-template-rows:repeat(2,minmax(0,1fr)) auto;gap:12px}
@@ -1595,6 +1666,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
     <div class="st-top">
       <button class="st-back" id="stBack" type="button" aria-label="놀이 목록으로">←</button>
       <div class="st-head"><h2 id="stTitle">놀이</h2><p id="stHint">신나게 놀아 봐요!</p></div>
+      <button class="st-list" id="stList" type="button" aria-label="문장 목록 열기" hidden>📋 문장 목록</button>
       <div class="st-prog" id="stProg" aria-hidden="true"></div>
     </div>
     <div class="st-body" id="stBody"></div>
@@ -1665,6 +1737,19 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
     <h2 class="dex-name" id="dexName">엘사</h2>
     <p class="dex-line" id="dexLine"></p>
     <button class="dex-say" id="dexSay" type="button">🔊 이름 듣기</button>
+  </div>
+</div>
+
+<!-- ============ 📋 따라 말하기 문장 목록 ============ -->
+<div class="overlay" id="spkOv" role="dialog" aria-modal="true" aria-labelledby="spkTitle">
+  <div class="sheet sh-spk">
+    <div class="sh-head">
+      <span class="ic" aria-hidden="true">📋</span>
+      <div class="sh-tt"><h2 id="spkTitle">문장 목록</h2><small id="spkMeta">교재 순서 A→Z · 26문장</small></div>
+      <button class="sh-close" id="spkX" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sh-body" id="spkList"></div>
+    <div class="sh-foot"><button class="ok" id="spkGame" type="button">🎮 새 5문장 연습</button></div>
   </div>
 </div>
 
@@ -2299,7 +2384,7 @@ $("#scopeChips").addEventListener("click", function(e){
 
 /* ================= 놀이 공통 ================= */
 var stage=$("#stage"), stTitle=$("#stTitle"), stHint=$("#stHint"),
-    stBody=$("#stBody"), stFoot=$("#stFoot"), stProg=$("#stProg");
+    stBody=$("#stBody"), stFoot=$("#stFoot"), stProg=$("#stProg"), stList=$("#stList");
 var G = null;
 
 function stageOpen(){
@@ -2307,6 +2392,7 @@ function stageOpen(){
 }
 function stopGame(){
   speakCleanup();            /* 녹음 중이면 마이크 끄고, 내 목소리 재생도 멈춘다 */
+  if($("#spkOv") && $("#spkOv").classList.contains("show")) spkClose();   /* 문장 목록도 함께 닫는다 */
   if(G){
     (G.timers || []).forEach(function(t){ clearTimeout(t); clearInterval(t); });
     if(G.raf) cancelAnimationFrame(G.raf);
@@ -2352,9 +2438,10 @@ function openGame(key){
   stopGame();
   G = {key:key, name:g.name, score:0, total:1, timers:[], done:false};
   stTitle.textContent = g.name;
-  stHint.textContent = g.hint;
+  stHint.textContent = (key === "speak") ? "원어민 소리 듣고 따라 말해요" : g.hint;
   stProg.innerHTML = "";
   stProg.style.display = "";   /* 풍선 톡톡에서 숨긴 점 줄을 다른 놀이에서는 다시 보이게 */
+  if(stList) stList.hidden = (key !== "speak");   /* 📋 문장 목록은 따라 말하기에서만 */
   stageOpen();
   hOpenLayer("stage");      /* 뒤로가기 한 칸: 놀이 화면 → 첫 화면 */
   /* 놀이 이름을 먼저 읊어 주고, 그 소리가 끝난 뒤(350ms) 첫 문제 소리가 나온다.
@@ -3130,6 +3217,7 @@ function speakRecStart(){
       try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
       return;
     }
+    var sentItem = (G.items && G.items[G.idx]) || null;   /* 지금 문장 — 녹음을 저장할 키 */
     var mime = "";
     try{
       var cands = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
@@ -3155,7 +3243,9 @@ function speakRecStart(){
       speakStopMic();                 /* 마이크는 녹음이 끝나자마자 끈다 */
       if(!ok || !G) return;
       var type = mr.mimeType || mime || "audio/webm";
-      speakSetMine(new Blob(chunks, {type:type}));
+      var mineBlob = new Blob(chunks, {type:type});
+      speakSetMine(mineBlob);
+      if(sentItem) recSave("sh_" + sentItem.id, mineBlob);   /* 📋 문장 목록과 같은 보관함에 저장·덮어쓰기 */
       G.status = "done";
       renderSpeakStage();
       chime(); buzz(18);
@@ -3198,6 +3288,288 @@ function speakNext(){
   if(G.idx >= G.items.length) return;
   showSpeak();
 }
+
+/* ================= 📋 녹음 보관함 (IndexedDB) =================
+   따라 말하기에서 녹음한 내 목소리를 문장마다 하나씩 보관한다.
+   문장 ID("sh_apple")를 키로 Blob 을 넣고, 다시 녹음하면 덮어쓴다.
+   localStorage 는 오디오를 담기엔 너무 작아 IndexedDB 를 쓴다.
+   IndexedDB 를 못 쓰는 곳(일부 file:// 등)에서는 이번에 켠 동안만 메모리에 둔다. */
+var RDB_NAME = "chocofun_recordings", RDB_STORE = "recs";
+var RDB = {db:null, ok:false, tried:false, ready:null};
+var RECS = {};                    /* sh_apple → Blob (화면에서 바로 쓰는 사본) */
+function recOpen(){
+  if(RDB.ready) return RDB.ready;
+  RDB.ready = new Promise(function(resolve){
+    var idb = null;
+    try{ idb = window.indexedDB; }catch(e){}
+    if(!idb){ RDB.ok = false; resolve(false); return; }
+    var req;
+    try{ req = idb.open(RDB_NAME, 1); }catch(e){ RDB.ok = false; resolve(false); return; }
+    req.onupgradeneeded = function(){
+      try{
+        var db = req.result;
+        if(!db.objectStoreNames.contains(RDB_STORE)) db.createObjectStore(RDB_STORE);
+      }catch(e){}
+    };
+    req.onsuccess = function(){ RDB.db = req.result; RDB.ok = true; resolve(true); };
+    req.onerror = function(){ RDB.ok = false; resolve(false); };
+    req.onblocked = function(){ RDB.ok = false; resolve(false); };
+  });
+  return RDB.ready;
+}
+/* 보관함에 있는 녹음을 전부 RECS 로 읽어 온다 (앱을 켤 때 · 목록을 열 때) */
+function recAll(){
+  RDB.tried = true;
+  return recOpen().then(function(ok){
+    if(!ok) return 0;
+    return new Promise(function(resolve){
+      var n = 0;
+      try{
+        var tx = RDB.db.transaction(RDB_STORE, "readonly");
+        var req = tx.objectStore(RDB_STORE).openCursor();
+        req.onsuccess = function(){
+          var c = req.result;
+          if(!c){ resolve(n); return; }
+          if(c.value && typeof c.value.size === "number" && c.value.size > 0){ RECS[c.key] = c.value; n++; }
+          c.continue();
+        };
+        req.onerror = function(){ resolve(n); };
+      }catch(e){ resolve(n); }
+    });
+  });
+}
+function recSave(key, blob){
+  if(!key || !blob || !blob.size) return Promise.resolve(false);
+  RECS[key] = blob;
+  return recOpen().then(function(ok){
+    if(!ok) return false;
+    return new Promise(function(resolve){
+      try{
+        var tx = RDB.db.transaction(RDB_STORE, "readwrite");
+        tx.objectStore(RDB_STORE).put(blob, key);
+        tx.oncomplete = function(){ resolve(true); };
+        tx.onerror = function(){ resolve(false); };
+        tx.onabort = function(){ resolve(false); };
+      }catch(e){ resolve(false); }
+    });
+  });
+}
+
+/* ================= 📋 따라 말하기 문장 목록 =================
+   교재 순서(A→Z) 26문장을 한눈에. 줄마다 🔊 원어민 듣기 · 🎙️ 말하기(녹음이 있으면 🔄 다시 녹음) · ▶️ 내 목소리.
+   여기서 녹음한 것도 놀이 화면에서 녹음한 것과 같은 보관함(RECS/IndexedDB)을 쓴다. */
+var spkOv = $("#spkOv"), spkListEl = $("#spkList"), spkMetaEl = $("#spkMeta");
+var spkRecording = "";         /* 지금 녹음 중인 문장 키 */
+var spkMIC = null;             /* {stream, rec, timer} */
+var spkAudio = null, spkAudioUrl = "", spkAudioTimer = 0, spkAudioKey = "";
+
+function spkCount(){
+  var n = 0;
+  SHADOWS.forEach(function(it){ if(RECS["sh_" + it.id]) n++; });
+  return n;
+}
+function spkRowsHTML(){
+  var html = "";
+  SHADOWS.forEach(function(it, i){
+    var key = "sh_" + it.id;
+    var has = !!RECS[key];
+    var rec = (spkRecording === key);
+    html +=
+        '<div class="spk-row' + (has ? " has" : "") + (rec ? " recing" : "") + '" data-key="' + key + '" data-i="' + i + '">'
+      +   '<div class="spk-top">'
+      +     '<span class="spk-pic">' + sentPicHtml(it) + '</span>'
+      +     '<span class="spk-txt"><b>' + esc(it.en) + '</b><i>' + esc(it.ko) + '</i></span>'
+      +     (has ? '<span class="spk-done">✅ 녹음됨</span>' : '')
+      +   '</div>'
+      +   '<div class="spk-btns">'
+      +     '<button class="spk-b hear" type="button" data-act="hear">🔊 듣기</button>'
+      +     '<button class="spk-b rec' + (has ? ' again' : '') + '" type="button" data-act="rec">'
+      +       (rec ? '⏹️ 그만' : (has ? '🔄 다시 녹음' : '🎙️ 말하기')) + '</button>'
+      +     '<button class="spk-b mine" type="button" data-act="mine"' + (has && !rec ? '' : ' disabled') + '>▶️ 내 목소리</button>'
+      +   '</div>'
+      + '</div>';
+  });
+  return html;
+}
+function spkPaint(){
+  if(spkMetaEl) spkMetaEl.textContent = "교재 순서 A→Z · " + SHADOWS.length + "문장 · 녹음 " + spkCount() + "개";
+  if(!spkListEl) return;
+  var sc = spkListEl.scrollTop;
+  var note = '<p class="spk-note">🔊 로 듣고, 🎙️ 로 따라 말해요. 녹음은 이 기기에 저장돼요.</p>';
+  if(RDB.tried && !RDB.ok) note += '<p class="spk-note warn">이 브라우저에는 녹음 보관함이 없어서, 앱으로 열면 녹음이 저장돼요.</p>';
+  spkListEl.innerHTML = note + '<div class="spk-grid">' + spkRowsHTML() + '</div>';
+  spkListEl.scrollTop = sc;
+}
+function spkOpen(){
+  if(G && G.status === "rec") speakRecStop();       /* 놀이에서 녹음 중이면 먼저 멈춘다 */
+  stopSay();
+  if(speakMine){ try{ speakMine.pause(); }catch(e){} }
+  spkOv.classList.add("show");
+  hOpenLayer("spklist");
+  spkPaint();                                       /* 먼저 그리고, 보관함을 읽어 ✅ 를 채운다 */
+  recAll().then(spkPaint);
+  blip(true);
+}
+function spkClose(){
+  spkStopMic();                                     /* 녹음 중이면 멈추고 저장한다 */
+  spkStopAudio();
+  spkOv.classList.remove("show");
+}
+/* 원어민 목소리 — 200ms 여유를 두고 재생 (앞소리 잘림 방지) */
+function spkHear(i){
+  var it = SHADOWS[i];
+  if(!it) return;
+  spkStopAudio();
+  sayLater("sh_" + it.id, 200);
+  blip(true);
+}
+function spkMarkMine(key){
+  spkAudioKey = key || "";
+  if(!spkListEl) return;
+  var rows = spkListEl.querySelectorAll(".spk-row");
+  for(var i = 0; i < rows.length; i++){
+    var b = rows[i].querySelector(".spk-b.mine");
+    if(!b) continue;
+    var on = !!key && rows[i].getAttribute("data-key") === key;
+    b.classList.toggle("playing", on);
+    b.textContent = on ? "⏸️ 재생 중" : "▶️ 내 목소리";
+  }
+}
+function spkStopAudio(){
+  clearTimeout(spkAudioTimer);
+  if(spkAudio){ try{ spkAudio.pause(); }catch(e){} }
+  spkMarkMine("");
+}
+function spkPlayMine(key){
+  var blob = RECS[key];
+  if(!blob){ toast("아직 녹음이 없어요. 🎙️ 로 먼저 따라 말해 봐요!"); return; }
+  if(spkAudio && !spkAudio.paused && spkAudioKey === key){ spkStopAudio(); return; }
+  spkStopAudio();
+  stopSay();
+  if(spkAudioUrl){ try{ URL.revokeObjectURL(spkAudioUrl); }catch(e){} }
+  spkAudioUrl = ""; spkAudio = null;
+  try{
+    spkAudioUrl = URL.createObjectURL(blob);
+    spkAudio = new Audio(spkAudioUrl);
+    spkAudio.preload = "auto";
+    spkAudio.setAttribute("playsinline", "");
+  }catch(e){ spkAudio = null; }
+  if(!spkAudio){ toast("녹음을 들을 수 없어요 😢"); return; }
+  var el = spkAudio;
+  el.addEventListener("ended", function(){ if(spkAudioKey === key) spkMarkMine(""); });
+  /* 마이크를 쓰고 돌아와 스피커가 잠들어 있다. 탭 안에서 무음으로 깨운 뒤 200ms 쉬었다 재생 */
+  wakeAudioSession(el);
+  spkMarkMine(key);
+  clearTimeout(spkAudioTimer);
+  spkAudioTimer = setTimeout(function(){
+    try{
+      el.currentTime = 0;
+      var p = el.play();
+      if(p && p.then) p.then(null, function(){ spkMarkMine(""); });
+    }catch(e){ spkMarkMine(""); }
+  }, 200);
+  blip(true);
+}
+function spkStopMic(){
+  var m = spkMIC;
+  spkMIC = null;
+  spkRecording = "";
+  if(!m) return;
+  clearTimeout(m.timer);
+  try{ if(m.rec && m.rec.state === "recording") m.rec.stop(); }catch(e){}
+  if(m.stream && m.stream.getTracks){
+    m.stream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} });
+  }
+}
+function spkRecStart(key){
+  var md = navigator.mediaDevices;
+  if(!md || !md.getUserMedia || !window.MediaRecorder){
+    toast("이 브라우저에서는 녹음이 안 돼요. 엄마·아빠 폰 크롬에서 해 봐요!");
+    return;
+  }
+  spkStopAudio(); stopSay();
+  md.getUserMedia({audio:true}).then(function(stream){
+    if(!spkOv.classList.contains("show")){
+      try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+      return;
+    }
+    var mime = "";
+    try{
+      var cands = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+      if(window.MediaRecorder && MediaRecorder.isTypeSupported){
+        for(var i = 0; i < cands.length; i++){
+          if(MediaRecorder.isTypeSupported(cands[i])){ mime = cands[i]; break; }
+        }
+      }
+    }catch(e){}
+    var mr;
+    try{
+      mr = mime ? new MediaRecorder(stream, {mimeType:mime}) : new MediaRecorder(stream);
+    }catch(e){
+      try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(err){}
+      toast("녹음을 시작할 수 없어요 😢 다시 해 볼까요?");
+      return;
+    }
+    var chunks = [];
+    mr.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+    mr.onerror = function(){ spkStopMic(); toast("녹음이 중간에 멈췄어요. 다시 해 볼까요?"); };
+    mr.onstop = function(){
+      var type = mr.mimeType || mime || "audio/webm";
+      var blob = new Blob(chunks, {type:type});
+      spkMIC = null; spkRecording = "";
+      if(!blob.size){ spkPaint(); return; }
+      recSave(key, blob).then(function(saved){
+        spkPaint();
+        chime(); buzz(18);
+        toast(saved ? "내 목소리 저장 완료! ▶️ 언제든 들어 봐요" : "녹음했어요! (이 브라우저에는 저장되지 않아요)");
+      });
+    };
+    spkMIC = {stream:stream, rec:mr, timer:0};
+    spkRecording = key;
+    try{ mr.start(); }
+    catch(e){
+      toast("녹음을 시작할 수 없어요 😢 다시 해 볼까요?");
+      spkStopMic(); spkPaint();
+      return;
+    }
+    spkPaint();
+    if(!spkMIC) return;
+    spkMIC.timer = setTimeout(spkStopMic, 6000);     /* 6초 뒤 자동 종료 */
+  }).catch(function(err){
+    var nm = (err && err.name) || "";
+    if(nm === "NotAllowedError" || nm === "SecurityError"){
+      toast("마이크를 허락해 주세요! 주소창 옆 🔒 → 마이크 [허용]");
+    }else if(nm === "NotFoundError" || nm === "DevicesNotFoundError"){
+      toast("마이크를 찾을 수 없어요. 이어폰 마이크를 꽂아 봐 주세요!");
+    }else{
+      toast("마이크를 켤 수 없어요. 잠시 뒤 다시 해 볼까요?");
+    }
+  });
+}
+$("#stList").addEventListener("click", function(){ if(G && G.key === "speak") spkOpen(); });
+if(spkListEl) spkListEl.addEventListener("click", function(e){
+  var b = e.target.closest(".spk-b");
+  if(!b) return;
+  var row = b.closest(".spk-row");
+  if(!row) return;
+  var key = row.getAttribute("data-key") || "";
+  var i = parseInt(row.getAttribute("data-i"), 10) || 0;
+  var act = b.getAttribute("data-act");
+  if(act === "hear"){ spkHear(i); return; }
+  if(act === "mine"){ spkPlayMine(key); return; }
+  if(act === "rec"){
+    if(spkRecording){ spkStopMic(); return; }     /* 녹음 중이면 먼저 멈춘다 */
+    spkRecStart(key);
+  }
+});
+if(spkOv) spkOv.addEventListener("click", function(e){ if(e.target === spkOv){ blip(false); hCloseLayer("spklist"); } });
+$("#spkX").addEventListener("click", function(){ blip(false); hCloseLayer("spklist"); });
+$("#spkGame").addEventListener("click", function(){
+  spkStopAudio();
+  hCloseLayer("spklist");
+  setTimeout(function(){ if(G && G.key === "speak") startSpeak(); }, 480);
+  blip(true);
+});
 
 /* ================= 보상 ================= */
 var rewardOv = $("#rewardOv"), bookOv = $("#bookOv");
@@ -3539,6 +3911,7 @@ function closeNow(name){
   if(name === "notice"){ closeNotice(); return; }
   if(name === "plan"){ closePlan(); return; }
   if(name === "abc"){ closeAbc(); return; }
+  if(name === "spklist"){ spkClose(); return; }
   if(name === "tpop"){
     if(tpopClose){ var f = tpopClose; tpopClose = null; f(); }
     else { var tp = $("#tpop"); if(tp) tp.classList.remove("show"); }
@@ -3593,6 +3966,7 @@ renderPlan();
 loadTrack(0);
 prefetchTrack(0);            /* 노래는 통째로 미리 받아 둔다 */
 preloadScope();
+recAll();                    /* 녹음 보관함(IndexedDB)을 미리 읽어 둔다 */
 
 /* 1초 오프닝: 스르르 나타났다 사라진다 */
 (function(){
@@ -3608,8 +3982,12 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v12",
+  openBook: openBook, award: award, audio: audioEl, version: "v13",
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
+  openSpkList: spkOpen, closeSpkList: spkClose,
+  get recKeys(){ return Object.keys(RECS); },
+  get recSize(){ var n = 0; for(var k in RECS){ if(RECS[k]) n += RECS[k].size; } return n; },
+  get recDB(){ return {ok: RDB.ok, tried: RDB.tried}; },
   get dex(){ return dexCur; },
   get audioError(){ return window.__audioErr || null; },
   get trackBlob(){ return {ready: !!trackBlobs[trackIdx], src: audioEl.currentSrc || audioEl.src}; },
