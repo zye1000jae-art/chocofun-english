@@ -1333,6 +1333,15 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
   background:radial-gradient(circle at 40% 34%,#ffffff,#eef8ff 62%,#f6f0ff);
   box-shadow:inset 0 0 0 1.5px #eaf4ff, 0 3px 0 #e6eefb;
 }
+.sp-pic{position:relative;overflow:hidden}
+.sp-pic img{width:100%;height:100%;object-fit:contain;display:block}
+.sp-pic .sp-emo{line-height:1}
+.sp-ab{
+  position:absolute;left:1px;bottom:1px;font-style:normal;
+  font-size:clamp(8px,1.45vh,10.5px);font-weight:900;letter-spacing:-.2px;line-height:1.3;
+  color:#7d6bb4;background:rgba(255,255,255,.94);border-radius:8px;padding:0 3px;
+  box-shadow:0 1px 0 #e8eefb, inset 0 0 0 1px #eef3ff;
+}
 .sp-txt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .sp-en{
   font-size:clamp(16px,3.4vh,26px);font-weight:900;color:#3d5180;letter-spacing:-.4px;
@@ -1691,6 +1700,20 @@ function wordPicHtml(it, cls){
   return '<img class="' + cls + '-img" src="' + src + '" alt="" decoding="async">';
 }
 
+/* 따라 말하기 문장 카드: 단어 그림(픽사베이)이 있으면 그림, 없으면 이모지.
+   그림·이모지 왼쪽 아래에는 그 문장의 알파벳 배지(Aa)를 붙인다. */
+function sentPicHtml(it){
+  var src = (it.pic && WORDPIC && WORDPIC[it.pic]) ? WORDPIC[it.pic] : "";
+  var body = src ? '<img src="' + src + '" alt="" decoding="async">' : '<span class="sp-emo">' + (it.e || "⭐") + '</span>';
+  var ab = it.l ? '<i class="sp-ab" aria-hidden="true">' + it.l.toUpperCase() + it.l + '</i>' : "";
+  return body + ab;
+}
+/* 홈 화면의 알파벳 범위(A~I 이번 주 / A~Z 전체)에 맞는 문장만 주머니에 담는다 */
+function speakPool(){
+  var week = "abcdefghi";
+  return SHADOWS.filter(function(s){ return scope === "az" || week.indexOf(s.l || "") >= 0; });
+}
+
 var NOTICES = [{"date": "2026-11-30", "source": "선생님 카톡", "title": "등원 준비물", "items": ["원 비치용 여벌옷 보내기", "전용 가방 제작 중 → 개인 가방에 필통(연필·지우개)과 파닉스 교재(첫날 배부)를 매번 챙기기", "화요일 첫 등원 시 아파트 출입카드 수령 (퇴원 시 반납)"]}, {"date": "2026-11-30", "source": "선생님 카톡", "title": "수업 & 복습 일정", "items": ["~12월 둘째 주: 알파벳 음가송을 수시로 들으며 음가 익히기", "12월 셋째 주~: 본격 교재 진도 시작", "숙제(다음 주 주말까지): Class5에서 A ~ I 알파벳 음가 익히기"]}, {"date": "2026-11-30", "source": "선생님 카톡", "title": "클래스5 숙제 진행 요일", "items": ["화요일 수업 이후 수요일 ~ 일요일 진행", "매일 짧게라도 음가송 듣고 소리 내어 연습하기"]}];
 var SYLLABUS = {"month": "2026-12", "title": "12월 수업 계획", "bookLabel": "이달의 스토리북", "book": "Who Stole the Cookies from the Cookie Jar?", "weeks": [{"week": 1, "focus": "동물 이름 익히기", "lines": ["Mouse · Rabbit · Dog · Cat · Pig", "\"What animal is it?\" / \"It's a mouse!\""]}, {"week": 2, "focus": "누가 쿠키를 가져갔을까?", "lines": ["\"Who stole the cookies?\"", "\"I did!\" / \"Not me!\""]}, {"week": 3, "focus": "문장으로 묻고 답하기", "lines": ["\"Who stole the cookies from the cookie jar?\"", "\"OO stole the cookies!\" / \"Not me!\" / \"Then who?\""]}, {"week": 4, "focus": "너니? 나니? 주고받기", "lines": ["\"Is it you?\" / \"No, it's not me.\"", "\"Is it me?\" / \"Yes, it is!\""]}, {"week": 5, "focus": "🍕 Special Cooking Class · Let's Make a Pizza!", "lines": ["\"What do you want?\" / \"I want cheese.\"", "\"Put it on!\" / \"Let's make a pizza!\""], "cook": true}]};
 var TRACKS = [{"name": "phonics_AsaysAA_1", "mime": "audio/mpeg", "url": "./audio/phonics_1.mp3?v=10b"}];
@@ -1834,7 +1857,7 @@ function buzz(ms){ if(navigator.vibrate){ try{ navigator.vibrate(ms); }catch(e){
 
 /* ---- 영어 음성 (사전 녹음 mp3) ---- */
 var AURL = "./audio/en/";
-var AV = "9";
+var AV = "12";
 /* 단독 HTML(파일 하나로 여는 사본)에서는 알파벳 이름 소리를 base64로 함께 담는다.
    라이브 앱에서는 비어 있어 늘 ./audio/en/ 파일을 받는다. */
 var AUDIO_B64 = {};
@@ -2897,8 +2920,9 @@ function traceDone(){
 
 /* ================= 5) 따라 말하기 (쉐도잉) =================
    원어민 목소리 → 마이크로 따라 말하기(녹음) → 내 목소리 / 원어민·내 목소리 비교 듣기.
-   한 판에 5문장, 문장은 sentences.json(20개)에서 주머니처럼 하나씩 꺼낸다. */
-var SHADOWS = [{"id": "hi", "en": "Hi!", "ko": "안녕!", "e": "😀"}, {"id": "hello", "en": "Hello!", "ko": "안녕하세요!", "e": "👋"}, {"id": "good_morning", "en": "Good morning!", "ko": "좋은 아침!", "e": "🌞"}, {"id": "thank_you", "en": "Thank you!", "ko": "고마워요!", "e": "🙏"}, {"id": "im_happy", "en": "I'm happy!", "ko": "나는 행복해!", "e": "😄"}, {"id": "like_apples", "en": "I like apples!", "ko": "사과가 좋아!", "e": "🍎"}, {"id": "look_at_me", "en": "Look at me!", "ko": "나를 봐!", "e": "🙋"}, {"id": "good_job", "en": "Good job!", "ko": "잘했어!", "e": "👍"}, {"id": "yes_please", "en": "Yes, please!", "ko": "네, 좋아요!", "e": "🙆"}, {"id": "lets_play", "en": "Let's play!", "ko": "같이 놀자!", "e": "🎈"}, {"id": "cookie_please", "en": "Cookie, please!", "ko": "쿠키 주세요!", "e": "🍪"}, {"id": "yummy_cookie", "en": "Yummy cookie!", "ko": "맛있는 쿠키!", "e": "😋"}, {"id": "its_a_cat", "en": "It's a cat!", "ko": "고양이야!", "e": "🐱"}, {"id": "its_a_dog", "en": "It's a dog!", "ko": "강아지야!", "e": "🐶"}, {"id": "i_love_you", "en": "I love you!", "ko": "사랑해!", "e": "💖"}, {"id": "see_you", "en": "See you!", "ko": "또 봐!", "e": "✋"}, {"id": "good_night", "en": "Good night!", "ko": "잘 자!", "e": "🌙"}, {"id": "i_can_do_it", "en": "I can do it!", "ko": "나는 할 수 있어!", "e": "💪"}, {"id": "lets_go", "en": "Let's go!", "ko": "가자!", "e": "🚀"}, {"id": "im_sorry", "en": "I'm sorry!", "ko": "미안해!", "e": "🥺"}];
+   한 판에 5문장, 문장은 sentences.json(26문장 — Best Phonics 1 스타일)에서 주머니처럼 하나씩 꺼낸다.
+   그림(images/words)이 있으면 그림, 없으면 이모지 + 글자 배지(Aa)로 보여 준다. */
+var SHADOWS = [{"id": "apple", "l": "a", "en": "It is an apple.", "ko": "이건 사과예요!", "e": "🍎", "pic": "apple"}, {"id": "ant", "l": "a", "en": "I see an ant.", "ko": "개미가 보여요!", "e": "🐜", "pic": "ant"}, {"id": "bear", "l": "b", "en": "Look at the bear.", "ko": "곰을 봐요!", "e": "🐻", "pic": "bear"}, {"id": "ball", "l": "b", "en": "I have a ball.", "ko": "공이 있어요!", "e": "⚽", "pic": "ball"}, {"id": "cat", "l": "c", "en": "It is a cat.", "ko": "고양이예요!", "e": "🐱", "pic": "cat"}, {"id": "cup", "l": "c", "en": "I see a cup.", "ko": "컵이 보여요!", "e": "☕", "pic": ""}, {"id": "dog", "l": "d", "en": "I like the dog.", "ko": "강아지가 좋아요!", "e": "🐶", "pic": "dog"}, {"id": "duck", "l": "d", "en": "Look at the duck.", "ko": "오리를 봐요!", "e": "🦆", "pic": "duck"}, {"id": "egg", "l": "e", "en": "It is an egg.", "ko": "달걀이에요!", "e": "🥚", "pic": "egg"}, {"id": "elephant", "l": "e", "en": "I see an elephant.", "ko": "코끼리가 보여요!", "e": "🐘", "pic": "elephant"}, {"id": "fish", "l": "f", "en": "Look at the fish.", "ko": "물고기를 봐요!", "e": "🐟", "pic": "fish"}, {"id": "fork", "l": "f", "en": "It is a fork.", "ko": "포크예요!", "e": "🍴", "pic": "fork"}, {"id": "goat", "l": "g", "en": "I see a goat.", "ko": "염소가 보여요!", "e": "🐐", "pic": "goat"}, {"id": "grapes", "l": "g", "en": "I like grapes.", "ko": "포도가 좋아요!", "e": "🍇", "pic": "grapes"}, {"id": "hat", "l": "h", "en": "It is my hat.", "ko": "내 모자예요!", "e": "🎩", "pic": "hat"}, {"id": "horse", "l": "h", "en": "Look at the horse.", "ko": "말을 봐요!", "e": "🐴", "pic": "horse"}, {"id": "igloo", "l": "i", "en": "It is an igloo.", "ko": "이글루예요!", "e": "🏠", "pic": "igloo"}, {"id": "insect", "l": "i", "en": "I see an insect.", "ko": "곤충이 보여요!", "e": "🐛", "pic": "insect"}, {"id": "jump", "l": "j", "en": "I can jump!", "ko": "점프할 수 있어요!", "e": "🤸", "pic": ""}, {"id": "kite", "l": "k", "en": "I have a kite.", "ko": "연이 있어요!", "e": "🪁", "pic": "kite"}, {"id": "lion", "l": "l", "en": "Look at the lion.", "ko": "사자를 봐요!", "e": "🦁", "pic": "lion"}, {"id": "milk", "l": "m", "en": "I like milk.", "ko": "우유가 좋아요!", "e": "🥛", "pic": "milk"}, {"id": "queen", "l": "q", "en": "Look at the queen.", "ko": "여왕님을 봐요!", "e": "👑", "pic": "queen"}, {"id": "sun", "l": "s", "en": "It is the sun.", "ko": "해예요!", "e": "☀️", "pic": "sun"}, {"id": "van", "l": "v", "en": "I see a van.", "ko": "밴이 보여요!", "e": "🚐", "pic": "van"}, {"id": "zebra", "l": "z", "en": "I see a zebra.", "ko": "얼룩말이 보여요!", "e": "🦓", "pic": "zebra"}];
 var speakMine = null, speakMineUrl = null;
 
 function speakStopMic(){
@@ -2949,9 +2973,10 @@ function speakPlayMine(done){
 function startSpeak(){
   G.qid = 0; G.idx = 0; G.items = []; G.status = "idle";
   G.score = 0; G.done = false;
-  var n = Math.min(5, SHADOWS.length);
+  var src = speakPool();
+  var n = Math.min(5, src.length);
   for(var i = 0; i < n; i++){
-    var it = bagDraw(SHADOWS, "speak");
+    var it = bagDraw(src, "speak:" + scope);
     if(it) G.items.push(it);
   }
   G.total = G.items.length || 1;
@@ -2976,7 +3001,7 @@ function showSpeak(){
   var it = G.items[G.idx];
   G.status = "idle";
   var e = $("#shEmo"), en = $("#shEn"), ko = $("#shKo");
-  if(e) e.textContent = it.e;
+  if(e) e.innerHTML = sentPicHtml(it);
   if(en){
     en.textContent = it.en;
     en.classList.remove("pop"); void en.offsetWidth; en.classList.add("pop");
@@ -3491,7 +3516,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v11",
+  openBook: openBook, award: award, audio: audioEl, version: "v12",
   openAbc: openAbc, closeAbc: closeAbc,
   get audioError(){ return window.__audioErr || null; },
   get trackBlob(){ return {ready: !!trackBlobs[trackIdx], src: audioEl.currentSrc || audioEl.src}; },
