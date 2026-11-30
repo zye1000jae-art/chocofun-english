@@ -1637,7 +1637,7 @@ function pickN(a, n){ return shuffle(a).slice(0, n); }
 
 var NOTICES = [{"date": "2026-11-30", "source": "선생님 카톡", "title": "등원 준비물", "items": ["원 비치용 여벌옷 보내기", "전용 가방 제작 중 → 개인 가방에 필통(연필·지우개)과 파닉스 교재(첫날 배부)를 매번 챙기기", "화요일 첫 등원 시 아파트 출입카드 수령 (퇴원 시 반납)"]}, {"date": "2026-11-30", "source": "선생님 카톡", "title": "수업 & 복습 일정", "items": ["~12월 둘째 주: 알파벳 음가송을 수시로 들으며 음가 익히기", "12월 셋째 주~: 본격 교재 진도 시작", "숙제(다음 주 주말까지): Class5에서 A ~ I 알파벳 음가 익히기"]}, {"date": "2026-11-30", "source": "선생님 카톡", "title": "클래스5 숙제 진행 요일", "items": ["화요일 수업 이후 수요일 ~ 일요일 진행", "매일 짧게라도 음가송 듣고 소리 내어 연습하기"]}];
 var SYLLABUS = {"month": "2026-12", "title": "12월 수업 계획", "bookLabel": "이달의 스토리북", "book": "Who Stole the Cookies from the Cookie Jar?", "weeks": [{"week": 1, "focus": "동물 이름 익히기", "lines": ["Mouse · Rabbit · Dog · Cat · Pig", "\"What animal is it?\" / \"It's a mouse!\""]}, {"week": 2, "focus": "누가 쿠키를 가져갔을까?", "lines": ["\"Who stole the cookies?\"", "\"I did!\" / \"Not me!\""]}, {"week": 3, "focus": "문장으로 묻고 답하기", "lines": ["\"Who stole the cookies from the cookie jar?\"", "\"OO stole the cookies!\" / \"Not me!\" / \"Then who?\""]}, {"week": 4, "focus": "너니? 나니? 주고받기", "lines": ["\"Is it you?\" / \"No, it's not me.\"", "\"Is it me?\" / \"Yes, it is!\""]}, {"week": 5, "focus": "🍕 Special Cooking Class · Let's Make a Pizza!", "lines": ["\"What do you want?\" / \"I want cheese.\"", "\"Put it on!\" / \"Let's make a pizza!\""], "cook": true}]};
-var TRACKS = [{"name": "phonics_AsaysAA_1", "mime": "audio/mpeg", "url": "./audio/phonics_1.mp3?v=10"}];
+var TRACKS = [{"name": "phonics_AsaysAA_1", "mime": "audio/mpeg", "url": "./audio/phonics_1.mp3?v=10b"}];
 
 /* 엘사 · 안나 · 올라프 · 스벤 · 브루니 */
 var CHARS = {
@@ -1941,6 +1941,8 @@ var audioEl = new Audio();
 audioEl.preload = "auto";
 audioEl.setAttribute("playsinline", "");
 var audioReady = false, trackUrls = {};
+/* 깨끗한 재생: mp3를 통째로 미리 받아 Blob으로 만들어 두면 해외 서버 스트리밍 끊김이 없다 */
+var trackBlobs = {};
 var elPlay=$("#playBtn"), elFill=$("#progFill"), elCur=$("#tCur"), elDur=$("#tDur"),
     elPTitle=$("#pTitle"), elTrackList=$("#trackList"), elBars=$("#bars");
 
@@ -1971,7 +1973,7 @@ function loadTrack(i, autoplay){
   audioReady = true;
   var wasPlaying = !audioEl.paused;
   try{
-    var url = trackUrls[trackIdx];
+    var url = trackBlobs[trackIdx] || trackUrls[trackIdx];
     if(!url){
       /* PWA는 진짜 mp3 파일 주소(t.url)를, 단독 HTML은 내장 base64를 쓴다.
          (iPad Safari는 거대한 data: 오디오를 재생하지 못하는 경우가 있다) */
@@ -1988,6 +1990,24 @@ function loadTrack(i, autoplay){
     var p = audioEl.play();
     if(p && p.catch) p.catch(function(){});
   }
+}
+/* 영어 노래를 미리 통째로 받아 Blob URL로 만든다.
+   iPad Safari에서 해외 CDN 스트리밍이 끊기는 문제를 없앤다 (이미 다 받았으면 즉시 재생). */
+function prefetchTrack(i){
+  var t = TRACKS[i];
+  if(!t || !t.url || trackBlobs[i] || !window.fetch || !window.URL || !URL.createObjectURL) return;
+  fetch(t.url, {cache:"force-cache"}).then(function(r){
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    return r.blob();
+  }).then(function(bl){
+    if(!bl || !bl.size) return;
+    trackBlobs[i] = URL.createObjectURL(bl);
+    /* 아직 재생을 시작하지 않았고 지금 보고 있는 곡이면 곧바로 Blob으로 갈아 끼운다 */
+    if(i === trackIdx && audioEl.paused && (!audioEl.currentTime || audioEl.currentTime < 0.05)){
+      audioEl.src = trackBlobs[i];
+      elFill.style.width = "0%"; elCur.textContent = "0:00";
+    }
+  }).catch(function(){ /* 못 받으면 그냥 네트워크 주소로 재생한다 */ });
 }
 function fmt(s){
   if(!isFinite(s) || s < 0) s = 0;
@@ -3363,6 +3383,7 @@ renderTrackUI();
 renderNotices();
 renderPlan();
 loadTrack(0);
+prefetchTrack(0);            /* 노래는 통째로 미리 받아 둔다 */
 preloadScope();
 
 /* 1초 오프닝: 스르르 나타났다 사라진다 */
@@ -3381,6 +3402,7 @@ window.__chocofun = {
   openGame: openGame, closeStage: closeStage, showReward: showReward,
   openBook: openBook, award: award, audio: audioEl, version: "v10",
   get audioError(){ return window.__audioErr || null; },
+  get trackBlob(){ return {ready: !!trackBlobs[trackIdx], src: audioEl.currentSrc || audioEl.src}; },
   get audioState(){ return {src:audioEl.currentSrc || audioEl.src, paused:audioEl.paused,
     readyState:audioEl.readyState, networkState:audioEl.networkState,
     error:audioEl.error?{code:audioEl.error.code,message:audioEl.error.message}:null}; },
