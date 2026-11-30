@@ -2098,9 +2098,20 @@ function newBalloonTarget(){
   G.hits = 0;
   var el = $("#tlet");
   if(el) el.innerHTML = G.target.l.toUpperCase() + '<small>' + G.target.l + '</small>';
+  retargetBalloons();
   renderStars();
   if(G.progDone != null) renderProg();
   say("nm_" + G.target.l);
+}
+/* 라운드가 바뀌면 이미 떠 있는 풍선의 목표 표시도 새 알파벳에 맞춘다 */
+function retargetBalloons(){
+  var sky = $("#sky");
+  if(!sky || !G || !G.target) return;
+  for(var i = 0; i < sky.children.length; i++){
+    var el = sky.children[i];
+    if(el.getAttribute("data-l") === G.target.l) el.classList.add("target");
+    else el.classList.remove("target");
+  }
 }
 /* 풍선이 서로 겹치지 않게 가로 레인을 번갈아 쓴다 (직전·양옆 레인 피하기) */
 function balloonLane(n){
