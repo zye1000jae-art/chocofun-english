@@ -951,6 +951,10 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
 .target-bar .tlet{font-size:22px;font-weight:900;color:#e2688f;letter-spacing:.5px;line-height:1}
 .target-bar .tlet small{font-size:14px;color:#7fb6d9;margin-left:2px}
 .target-bar .tlet small{font-size:15px;color:#7fb6d9;margin-left:2px}
+.target-bar .tstars{display:inline-flex;gap:1px;font-size:15px;line-height:1;color:#dbe6f5}
+.target-bar .tstars i{display:inline-block;font-style:normal;transition:transform .18s ease,color .18s ease}
+.target-bar .tstars i.on{color:#ffbf3f;transform:scale(1.16);text-shadow:0 1px 0 #e0a63c}
+.target-bar .tnum{font-size:11px;font-weight:900;color:#93a3c1;letter-spacing:-.2px}
 .target-bar .rsp{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff;
   background:linear-gradient(160deg,#a9def9,#6cb9ee);box-shadow:0 2px 0 #4f9ed2}
 
@@ -1166,6 +1170,8 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
   .bal{width:84px;height:96px}
   .bal .b-body{font-size:30px}
   .target-bar .tlet{font-size:26px}
+  .target-bar .tstars{font-size:18px}
+  .target-bar .tnum{font-size:13px}
   .match-card{border-radius:30px;padding:10px 14px 16px}
   .mc-badge{width:clamp(150px,30vh,280px);margin-top:2px}
   .mc-letter{font-size:clamp(104px,21vh,188px)}
@@ -1860,7 +1866,7 @@ function closeStage(){
   stopGame();
   stage.classList.remove("show");
 }
-$("#stBack").addEventListener("click", function(){ closeStage(); blip(false); });
+$("#stBack").addEventListener("click", function(){ hCloseLayer("stage"); blip(false); });
 
 function later(fn, ms){
   var t = setTimeout(function(){ if(G) fn(); }, ms);
@@ -1869,8 +1875,10 @@ function later(fn, ms){
 }
 function renderProg(){
   if(!G) return;
+  var total = G.progTotal || G.total;
+  var done = (G.progDone == null) ? G.score : G.progDone;
   var html = "";
-  for(var i=0;i<G.total;i++) html += '<s'+(i<G.score?' class="on"':'')+'></s>';
+  for(var i=0;i<total;i++) html += '<s'+(i<done?' class="on"':'')+'></s>';
   stProg.innerHTML = html;
 }
 function scoreUp(delay){
@@ -1890,6 +1898,7 @@ function openGame(key){
   stHint.textContent = g.hint;
   stProg.innerHTML = "";
   stageOpen();
+  hOpenLayer("stage");      /* 뒤로가기 한 칸: 놀이 화면 → 첫 화면 */
   if(key === "match") startMatch();
   else if(key === "listen") startListen();
   else if(key === "balloon") startBalloon();
@@ -2044,31 +2053,53 @@ function onListenPick(e){
 }
 
 /* ================= 3) 알파벳 풍선 톡톡 ================= */
+/* 같은 알파벳 풍선을 3개 톡톡 터뜨리면 다음 알파벳으로!
+   한 판 = 목표 알파벳 3~4개 × 3번 = 9~12번 터뜨리면 쿠키 보상 */
 function startBalloon(){
-  G.total = 5; G.score = 0; G.target = null; G.spawn = null; G.alive = 0;
+  G.rounds = 3 + rnd(2);
+  G.need = 3;
+  G.ri = 0; G.hits = 0;
+  G.total = G.rounds * G.need;
+  G.progTotal = G.rounds; G.progDone = 0;
+  G.score = 0; G.target = null; G.spawn = null; G.alive = 0;
   G.lane = -1; G.laneLast = -1; G.qid = 0; G.locked = false;
   renderProg();
   stBody.innerHTML =
-      '<div class="target-bar"><span class="tlab">이 풍선을 톡톡!</span>'
+      '<div class="target-bar"><span class="tlab">이 풍선을 3번 톡톡!</span>'
     + '<span class="tlet" id="tlet"></span>'
+    + '<span class="tstars" id="tstars" aria-label="터뜨린 개수"></span>'
+    + '<b class="tnum" id="tnum">0/3</b>'
     + '<button class="rsp" id="tspk" type="button" aria-label="알파벳 소리 듣기">🔊</button></div>'
     + '<div class="sky" id="sky"></div>';
-  stFoot.innerHTML = '<p class="scope-note" style="flex:1">천천히 내려와요 · 같은 알파벳을 톡!</p>';
+  stFoot.innerHTML = '<p class="scope-note" style="flex:1">같은 알파벳 풍선을 3번 톡톡!</p>';
   newBalloonTarget();
   $("#tspk").addEventListener("click", function(){
     if(G && G.target) say("nm_" + G.target.l);
   });
   $("#sky").addEventListener("click", onBalloonTap);
   spawnBalloon(true);
-  G.spawn = setInterval(spawnBalloon, 1250);
+  G.spawn = setInterval(spawnBalloon, 1150);
   G.timers.push(G.spawn);
+}
+function renderStars(){
+  if(!G) return;
+  var el = $("#tstars"), n = G.need, out = "";
+  for(var i = 0; i < n; i++){
+    out += '<i class="' + (i < G.hits ? "on" : "") + '">' + (i < G.hits ? "★" : "☆") + '</i>';
+  }
+  if(el) el.innerHTML = out;
+  var num = $("#tnum");
+  if(num) num.textContent = G.hits + "/" + n;
 }
 function newBalloonTarget(){
   if(!G) return;
   var p = pool().filter(function(x){ return !G.target || x.l !== G.target.l; });
   G.target = pickOne(p);
+  G.hits = 0;
   var el = $("#tlet");
   if(el) el.innerHTML = G.target.l.toUpperCase() + '<small>' + G.target.l + '</small>';
+  renderStars();
+  if(G.progDone != null) renderProg();
   say("nm_" + G.target.l);
 }
 /* 풍선이 서로 겹치지 않게 가로 레인을 번갈아 쓴다 (직전·양옆 레인 피하기) */
@@ -2090,7 +2121,10 @@ function spawnBalloon(forceTarget){
   if(sky.childElementCount >= 7) return;
   var H = sky.clientHeight || 380, W = sky.clientWidth || 340;
   var t = G.target || pickOne(pool());
-  var letter = forceTarget ? t.l : (Math.random() < 0.5 ? t.l : pickOne(pool()).l);
+  /* 목표 알파벳 풍선이 화면에 없으면 반드시 목표를, 있으면 절반 넘게 목표를 내려보낸다 */
+  var hasTarget = !!sky.querySelector(".bal.target");
+  var letter = (forceTarget || !hasTarget || Math.random() < 0.55)
+    ? t.l : pickOne(pool()).l;
   var el = document.createElement("button");
   el.type = "button";
   el.className = "bal c" + (1 + rnd(5)) + (letter === t.l ? " target" : "");
@@ -2130,13 +2164,20 @@ function onBalloonTap(e){
   if(G.target && l === G.target.l){
     sparkleBurst(el, 12);
     chime(); buzz(12);
+    G.hits++;
+    if(G.hits > G.need) G.hits = G.need;
     G.qid++;
     var qid = G.qid;
+    renderStars();
+    G.progDone = Math.min(G.rounds, G.ri + (G.hits >= G.need ? 1 : 0));
     scoreUp(2600);
-    /* 알파벳 소리를 끝까지 들려주고 450ms 쉬었다가 다음 목표 안내 */
+    /* 알파벳 소리를 끝까지 들려주고 450ms 쉬었다가 다음 목표 안내 (3번 채우면 다음 알파벳) */
     afterVoice("nm_" + l, 450, function(){
       if(!G || G.qid !== qid || G.done) return;
-      newBalloonTarget();
+      if(G.hits >= G.need){
+        G.ri++;
+        newBalloonTarget();
+      }
       later(function(){ spawnBalloon(true); }, 180);
       later(function(){ spawnBalloon(true); }, 420);
     });
@@ -2314,9 +2355,12 @@ function showTracePop(it, done){
   var go = function(){
     if(fired) return;
     fired = true;
+    tpopClose = null;
     p.classList.remove("show");
     if(done) done();
   };
+  tpopClose = go;            /* 뒤로가기로 닫을 때도 "다음으로"와 똑같이 */
+  hOpenLayer("tpop");
   $("#tpopNext").onclick = go;
   later(function(){ if(G && G.qid === qid) go(); }, 1700);
 }
@@ -2410,6 +2454,7 @@ function showReward(sticker){
     elRwSticker.hidden = true;
   }
   rewardOv.classList.add("show");
+  hOpenLayer("reward");     /* 보상 팝업도 뒤로가기 한 칸 */
   fanfare(); confetti(); buzz([24,60,24]);
   var remaining = 3 - (RW.cookies % 3);
   if(!sticker) toast("쿠키 " + RW.cookies + "개! 다음 스티커까지 " + (remaining === 3 ? 3 : remaining) + "개");
@@ -2421,20 +2466,20 @@ function finishGame(){
   confetti();
   showReward(stk);
   $("#rwAgain").onclick = function(){
-    rewardOv.classList.remove("show");
+    hCloseLayer("reward");   /* 팝업을 닫고 history 칸도 되돌린다 */
     openGame(key);
   };
   $("#rwBook").onclick = function(){
-    rewardOv.classList.remove("show");
-    closeStage();
+    hCloseLayer("reward");
+    hCloseLayer("stage");
     openBook();
   };
 }
 $("#rwAgain").addEventListener("click", function(){ if(!G) rewardOv.classList.remove("show"); });
 rewardOv.addEventListener("click", function(e){
   if(e.target !== rewardOv) return;
-  rewardOv.classList.remove("show");
-  closeStage();          /* 바깥을 누르면 놀이 목록으로 돌아가요 */
+  hCloseLayer("reward");
+  hCloseLayer("stage");   /* 바깥을 누르면 놀이 목록으로 돌아가요 */
 });
 
 /* ================= 도감 ================= */
@@ -2464,12 +2509,13 @@ function renderBook(){
 function openBook(){
   renderBook();
   bookOv.classList.add("show");
+  hOpenLayer("book");
 }
 function closeBook(){ bookOv.classList.remove("show"); }
 $("#cookieBtn").addEventListener("click", function(){ unlockAudio(); openBook(); });
-$("#bookX").addEventListener("click", closeBook);
-$("#bookOk").addEventListener("click", closeBook);
-bookOv.addEventListener("click", function(e){ if(e.target === bookOv) closeBook(); });
+$("#bookX").addEventListener("click", function(){ hCloseLayer("book"); });
+$("#bookOk").addEventListener("click", function(){ hCloseLayer("book"); });
+bookOv.addEventListener("click", function(e){ if(e.target === bookOv) hCloseLayer("book"); });
 
 var resetArm = false, resetT = null;
 $("#bookReset").addEventListener("click", function(){
@@ -2555,26 +2601,22 @@ function renderPlan(){
   elBodyP.innerHTML = html;
 }
 var noticeOv = $("#noticeOverlay"), planOv = $("#planOverlay");
-function openNotice(){ noticeOv.classList.add("show"); }
+function openNotice(){ noticeOv.classList.add("show"); hOpenLayer("notice"); }
 function closeNotice(){ noticeOv.classList.remove("show"); }
-function openPlan(){ planOv.classList.add("show"); }
+function openPlan(){ planOv.classList.add("show"); hOpenLayer("plan"); }
 function closePlan(){ planOv.classList.remove("show"); }
-$("#noticeBtn").addEventListener("click", openNotice);
-$("#noticeX").addEventListener("click", closeNotice);
-$("#noticeOk").addEventListener("click", closeNotice);
-noticeOv.addEventListener("click", function(e){ if(e.target === noticeOv) closeNotice(); });
-$("#planBtn").addEventListener("click", openPlan);
-$("#planX").addEventListener("click", closePlan);
-$("#planOk").addEventListener("click", closePlan);
-planOv.addEventListener("click", function(e){ if(e.target === planOv) closePlan(); });
+$("#noticeBtn").addEventListener("click", function(){ openNotice(); });
+$("#noticeX").addEventListener("click", function(){ hCloseLayer("notice"); });
+$("#noticeOk").addEventListener("click", function(){ hCloseLayer("notice"); });
+noticeOv.addEventListener("click", function(e){ if(e.target === noticeOv) hCloseLayer("notice"); });
+$("#planBtn").addEventListener("click", function(){ openPlan(); });
+$("#planX").addEventListener("click", function(){ hCloseLayer("plan"); });
+$("#planOk").addEventListener("click", function(){ hCloseLayer("plan"); });
+planOv.addEventListener("click", function(e){ if(e.target === planOv) hCloseLayer("plan"); });
 
 document.addEventListener("keydown", function(e){
   if(e.key !== "Escape") return;
-  if(rewardOv.classList.contains("show")){ rewardOv.classList.remove("show"); closeStage(); }
-  else if(bookOv.classList.contains("show")) closeBook();
-  else if(noticeOv.classList.contains("show")) closeNotice();
-  else if(planOv.classList.contains("show")) closePlan();
-  else if(stage.classList.contains("show")) closeStage();
+  hCloseTop();          /* Esc = 맨 위 화면 하나 닫기 (뒤로가기와 같게) */
 });
 document.addEventListener("pointerdown", function once(){
   unlockAudio();
@@ -2583,6 +2625,81 @@ document.addEventListener("pointerdown", function once(){
 window.addEventListener("resize", function(){
   if(bookOv.classList.contains("show")) renderBook();
 });
+
+/* ================= 뒤로가기 (안드로이드 < 버튼) =================
+   화면(놀이·팝업)을 열 때마다 history 칸을 한 개 쌓고, 뒤로가기(popstate)는
+   맨 위 화면 하나를 닫는다. 화면 안의 ✕·닫기로 닫을 때도 history.back() 으로
+   그 칸을 되돌려, 몇 번을 오가도 스택이 어긋나지 않는다.
+   첫 화면(아무것도 안 열린 상태)에서는 우리 칸이 없으므로 뒤로가기가 그대로
+   앱을 닫는다. */
+var HS = [];                                  /* 열린 화면 이름 (아래 → 위) */
+var hOps = [], hBusy = false, hResume = null;
+var tpopClose = null;
+
+function hQueue(fn){ hOps.push(fn); hPump(); }
+function hPump(){
+  if(hBusy || !hOps.length) return;
+  hBusy = true;
+  var fn = hOps.shift();
+  fn(function(){ hBusy = false; hPump(); });
+}
+/* 우리가 부른 back() 의 popstate 를 기다렸다가 다음 일로 넘어간다 */
+function hBackStep(next){
+  if(!history.state || !history.state.chocoOverlay){ next(); return; }
+  hResume = next;
+  try{ history.back(); }catch(e){ hResume = null; next(); return; }
+  setTimeout(function(){                     /* popstate 가 안 오면 풀어 준다 */
+    if(hResume === next){ hResume = null; next(); }
+  }, 900);
+}
+function closeNow(name){
+  if(name === "reward"){ rewardOv.classList.remove("show"); return; }
+  if(name === "book"){ closeBook(); return; }
+  if(name === "notice"){ closeNotice(); return; }
+  if(name === "plan"){ closePlan(); return; }
+  if(name === "tpop"){
+    if(tpopClose){ var f = tpopClose; tpopClose = null; f(); }
+    else { var tp = $("#tpop"); if(tp) tp.classList.remove("show"); }
+    return;
+  }
+  if(name === "stage") closeStage();
+}
+function hOpenLayer(name){
+  if(HS.indexOf(name) >= 0) return;          /* 이미 열려 있으면 칸을 더 쌓지 않는다 */
+  HS.push(name);
+  hQueue(function(next){
+    try{ history.pushState({chocoOverlay:true, layer:name}, ""); }catch(e){}
+    next();
+  });
+}
+/* 화면 하나(그 위에 겹친 것까지)를 닫고 history 칸을 그만큼 되돌린다 */
+function hCloseLayer(name){
+  var i = HS.lastIndexOf(name);
+  if(i < 0){ closeNow(name); return false; }
+  var tops = HS.splice(i);
+  for(var k = tops.length - 1; k >= 0; k--){
+    (function(n){
+      hQueue(function(next){ closeNow(n); hBackStep(next); });
+    })(tops[k]);
+  }
+  return true;
+}
+function hCloseTop(){ if(HS.length) hCloseLayer(HS[HS.length - 1]); }
+
+window.addEventListener("popstate", function(){
+  if(hResume){ var next = hResume; hResume = null; next(); return; }  /* 우리가 되돌린 칸 */
+  if(!HS.length) return;                    /* 첫 화면: 원래대로 앱이 닫힌다 */
+  var name = HS.pop();
+  closeNow(name);
+  /* 끝난 놀이의 보상 팝업을 닫았으면 그 판도 끝났으니 첫 화면까지 한 번에 */
+  if(name === "reward" && HS[HS.length - 1] === "stage" && G && G.done){
+    HS.pop();
+    closeNow("stage");
+    hQueue(hBackStep);
+  }
+});
+/* 페이지를 새로 고침해 옛 칸이 남아 있으면 지운다 */
+try{ if(history.state && history.state.chocoOverlay) history.replaceState(null, ""); }catch(e){}
 
 /* ================= 시작 ================= */
 renderGrid();
@@ -2608,7 +2725,10 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v6-130words",
+  openBook: openBook, award: award, audio: audioEl, version: "v8-back",
+  get layers(){ return HS.slice(); },
+  get playing(){ var n = 0; for(var k in clips){ var a = clips[k]; if(a && !a.paused && !a.ended) n++; } return n; },
+  get started(){ var n = 0; for(var k in clips){ var a = clips[k]; if(a && a.currentTime > 0) n++; } return n; },
   words: WORDDATA, pool: pool, poolWords: poolWords, traceWords: traceWords, sent: sent,
   clip: function(n){ var a = clips[n]; return a ? {t:a.currentTime, paused:a.paused, err: a.error ? a.error.code : 0, ready:a.readyState} : null; }
 };
