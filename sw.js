@@ -1,6 +1,6 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN). */
-var CACHE = "chocofun-english-v17";
+var CACHE = "chocofun-english-v18";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다 */
 var ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png",
               "./images/ui/friend-olaf.webp?v=16", "./images/ui/friend-olaf-sm.webp?v=16",

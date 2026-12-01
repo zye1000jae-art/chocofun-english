@@ -199,11 +199,13 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
 .bars i{display:block;width:4px;border-radius:3px;background:#c7e2f6}
 .bars i:nth-child(1){height:5px}.bars i:nth-child(2){height:9px}.bars i:nth-child(3){height:7px}
 .bars i:nth-child(4){height:11px}.bars i:nth-child(5){height:6px}
+/* v18: 소리 막대는 height 대신 scaleY 로 — 프레임마다 레이아웃을 잡지 않는다 */
+.bars i{transform-origin:50% 100%}
 .bars.on i{background:linear-gradient(180deg,#8fd0f7,#5aa9e6);animation:eq .9s ease-in-out infinite}
 .bars.on i:nth-child(1){animation-delay:0s}.bars.on i:nth-child(2){animation-delay:.12s}
 .bars.on i:nth-child(3){animation-delay:.24s}.bars.on i:nth-child(4){animation-delay:.36s}
 .bars.on i:nth-child(5){animation-delay:.48s}
-@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+@keyframes eq{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1.4)}}
 .bar-track{height:9px;border-radius:99px;background:#e3eefb;box-shadow:inset 0 2px 4px rgba(110,155,205,.18);overflow:hidden}
 .bar-track b{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#a7dcfa,#5aa9e6);transition:width .15s linear}
 .times{display:flex;justify-content:space-between;margin-top:3px;font-size:10px;font-weight:800;color:#9aaac6;font-variant-numeric:tabular-nums}
@@ -344,10 +346,11 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
   display:flex;flex-direction:column;
   border-radius:28px;border:3px solid #fff;
   background:linear-gradient(170deg,#ffffff 0%,#f7fbff 52%,#f5eeff 100%);
-  box-shadow:0 20px 48px rgba(40,60,110,.32), inset 0 3px 0 #fff;
+  box-shadow:0 14px 30px rgba(40,60,110,.26), inset 0 3px 0 #fff;
   transform:translateY(16px) scale(.96);
   transition:transform .26s cubic-bezier(.34,1.55,.5,1);
   overflow:hidden;
+  will-change:transform;   /* v18: 뜰 때 그림자를 매 프레임 다시 그리지 않고 한 겹으로 올려 움직인다 */
 }
 .overlay.show .sheet{transform:none}
 .sh-head{flex:none;display:flex;align-items:center;gap:9px;padding:13px 14px 9px;position:relative}
@@ -779,6 +782,9 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
 /* 놀이 화면이 열려 있는 동안에는 가려진 첫 화면의 움직임을 잠시 멈춘다
    (iPad 에서 안 보이는 애니메이션까지 합성하지 않도록) */
 body.layer-open :is(main, .bg) *{animation-play-state:paused !important}
+/* v18: 불투명한 놀이 화면 아래에 깔린 첫 화면은 그리지도 않는다.
+   opacity 전환이 끝난 뒤(.22s) 숨기므로 열리는 모습은 그대로다. */
+body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility 0s linear .22s}
 .st-inner{width:100%;max-width:940px;margin:0 auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
 .st-top{flex:none;display:flex;align-items:center;gap:8px}
 .st-back{
@@ -817,7 +823,7 @@ body.layer-open :is(main, .bg) *{animation-play-state:paused !important}
   box-shadow:0 4px 0 #e5eefb, 0 10px 20px rgba(90,125,180,.13), inset 0 2px 0 #fff;
   padding:8px;
 }
-.q-emo{font-size:clamp(84px,25vh,180px);line-height:1;margin-bottom:4px;filter:drop-shadow(0 6px 8px rgba(120,150,200,.22))}
+.q-emo{font-size:clamp(84px,25vh,180px);line-height:1;margin-bottom:4px;text-shadow:0 4px 6px rgba(120,150,200,.2)}
 .q-word{font-size:clamp(13px,3.6vw,16px);font-weight:900;color:#3d5180;letter-spacing:-.3px}
 .q-word small{display:block;font-size:10px;font-weight:800;color:#a3b0cb;letter-spacing:-.2px;margin-top:1px}
 
@@ -919,6 +925,7 @@ body.layer-open :is(main, .bg) *{animation-play-state:paused !important}
   background:linear-gradient(160deg,#bde6ff,#6cb9ee 58%,#4f9ed2);color:#fff;
   box-shadow:0 6px 0 #3f8bc0, 0 12px 22px rgba(70,145,205,.34), inset 0 3px 0 rgba(255,255,255,.6);
   animation:spkPulse 2.6s ease-in-out infinite;
+  will-change:transform;   /* v18: 숨쉬는 확대가 그림자까지 매 프레임 다시 칠하지 않게 */
 }
 .bigspk:active{transform:translateY(4px)}
 @keyframes spkPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
@@ -930,7 +937,8 @@ body.layer-open :is(main, .bg) *{animation-play-state:paused !important}
 .lrev{display:none;flex-direction:column;align-items:center;gap:2px}
 .listen-box.revealed .lrev{display:flex;animation:revPop .46s cubic-bezier(.34,1.7,.5,1)}
 @keyframes revPop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.05);opacity:1}100%{transform:scale(1);opacity:1}}
-.lrev-emo{font-size:clamp(74px,18vh,136px);line-height:1;filter:drop-shadow(0 9px 13px rgba(120,150,200,.24))}
+/* v18: filter:drop-shadow 는 확대 애니메이션마다 흐림을 다시 계산한다 — 글자 그림자로 대신 */
+.lrev-emo{font-size:clamp(74px,18vh,136px);line-height:1;text-shadow:0 5px 7px rgba(120,150,200,.2)}
 .lrev-emo-img{display:block;width:clamp(92px,19vh,142px);height:clamp(92px,19vh,142px);object-fit:contain;border-radius:24px;background:#fff;box-shadow:0 6px 14px rgba(120,150,200,.14)}
 .lrev-word{font-size:clamp(26px,6.4vh,44px);font-weight:900;color:#3d5180;letter-spacing:-.6px;line-height:1.05;margin-top:2px}
 .lrev-line{
@@ -952,8 +960,7 @@ body.layer-open :is(main, .bg) *{animation-play-state:paused !important}
   transition:transform .11s cubic-bezier(.34,1.6,.5,1), box-shadow .11s ease;
 }
 .bookbar:active{transform:translateY(3px);box-shadow:0 1px 0 #f3d7b4, 0 3px 8px rgba(200,150,105,.16)}
-.bb-ico{flex:none;width:clamp(32px,5.6vh,44px);height:clamp(32px,5.6vh,44px);object-fit:contain;
-  filter:drop-shadow(0 3px 6px rgba(190,150,110,.28))}
+.bb-ico{flex:none;width:clamp(32px,5.6vh,44px);height:clamp(32px,5.6vh,44px);object-fit:contain}
 .bb-tx{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left;line-height:1.16}
 .bb-tx b{font-size:12.5px;font-weight:900;color:#a76f38;letter-spacing:-.4px}
 .bb-tx i{font-style:normal;font-size:9px;font-weight:800;color:#c1996c;letter-spacing:-.2px}
@@ -962,25 +969,27 @@ body.layer-open :is(main, .bg) *{animation-play-state:paused !important}
 .bb-go{font-size:13px;font-weight:900;color:#dcb592}
 
 /* ---------- Class5 카드 3D 아이콘 ---------- */
-.c5-ico{width:clamp(40px,7.6vh,54px);height:auto;object-fit:contain;
-  filter:drop-shadow(0 5px 8px rgba(90,140,190,.28))}
+.c5-ico{width:clamp(40px,7.6vh,54px);height:auto;object-fit:contain}
 
 /* ---------- 따라 쓰기 완성 팝업 ---------- */
+/* v18: 팝업 뒤판은 화면 전체를 덮는 그라데이션이었다 — 단색 반투명 한 겹으로
+   (iPad 에서 뜰 때마다 전체 화면을 다시 칠하지 않게) */
 .tpop{
   position:fixed;inset:0;z-index:78;display:grid;place-items:center;padding:20px;
-  background:radial-gradient(circle at 50% 44%, rgba(255,255,255,.82) 0%, rgba(226,242,255,.72) 55%, rgba(226,242,255,.4) 100%);
+  background:rgba(240,248,255,.8);
   opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease, visibility 0s linear .22s;
 }
 .tpop.show{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease}
 .tpop-card{
   display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 28px 18px;border-radius:30px;
   background:linear-gradient(168deg,#ffffff,#f4fbff 60%,#f7f1ff);
-  box-shadow:0 8px 0 #e6eefb, 0 20px 40px rgba(90,125,180,.24), inset 0 3px 0 #fff;
+  box-shadow:0 8px 0 #e6eefb, 0 14px 26px rgba(90,125,180,.2), inset 0 3px 0 #fff;
   transform:scale(.84);transition:transform .3s cubic-bezier(.34,1.7,.5,1);
+  will-change:transform;   /* v18: 확대되는 동안 그림자·글자를 다시 그리지 않는다 */
 }
 .tpop.show .tpop-card{transform:scale(1)}
 /* v16: 닫혀 있을 때는 애니메이션을 아예 켜지 않는다 (가려진 채 계속 돌던 1개 제거) */
-.tpop-emo{font-size:clamp(84px,20vh,150px);line-height:1;filter:drop-shadow(0 10px 14px rgba(120,150,200,.26))}
+.tpop-emo{font-size:clamp(84px,20vh,150px);line-height:1;text-shadow:0 6px 9px rgba(120,150,200,.22)}
 .tpop.show .tpop-emo{animation:cheer 2.4s ease-in-out infinite}
 .tpop-emo-img{display:block;width:clamp(96px,21vh,158px);height:clamp(96px,21vh,158px);object-fit:contain;border-radius:26px;background:#fff;box-shadow:0 7px 16px rgba(120,150,200,.18)}
 .tpop-word{font-size:clamp(30px,7.4vh,50px);font-weight:900;color:#3d5180;letter-spacing:-.6px;line-height:1.05}
@@ -1043,6 +1052,7 @@ body.layer-open :is(main, .bg) *{animation-play-state:paused !important}
     radial-gradient(circle at 62% 76%, rgba(255,255,255,.7) 0 2.5px, rgba(255,255,255,0) 3.5px),
     linear-gradient(178deg,#eef8ff 0%,#f2f1ff 58%,#fdf1f8 100%);
   box-shadow:inset 0 2px 0 #fff, 0 4px 0 #ece4f7;
+  contain:layout paint;   /* v18: 풍선이 떠다녀도 하늘 밖 레이아웃·그리기에 손대지 않는다 */
 }
 .bal{
   position:absolute;top:0;left:0;padding:0;border:0;background:transparent;
@@ -1054,8 +1064,8 @@ body.layer-open :is(main, .bg) *{animation-play-state:paused !important}
   border-radius:50% 50% 48% 48% / 46% 46% 58% 58%;
   display:flex;align-items:center;justify-content:center;
   font-weight:900;letter-spacing:.5px;
-  box-shadow:inset -6px -8px 14px rgba(140,150,200,.16), inset 5px 7px 13px rgba(255,255,255,.8),
-             0 8px 16px rgba(150,160,210,.22);
+  box-shadow:inset -4px -6px 10px rgba(140,150,200,.14), inset 4px 6px 10px rgba(255,255,255,.72),
+             0 6px 12px rgba(150,160,210,.18);
 }
 .bal .b-body b{position:relative;z-index:2;text-shadow:0 1px 0 rgba(255,255,255,.75)}
 .bal .b-body::after{
@@ -1114,8 +1124,12 @@ body.layer-open :is(main, .bg) *{animation-play-state:paused !important}
   box-shadow:0 4px 0 #e5eefb, 0 10px 20px rgba(90,125,180,.13), inset 0 2px 0 #fff;
 }
 .trace-head{flex:none;display:flex;align-items:center;gap:7px;padding:8px 10px 0}
-.trace-cv{position:relative;flex:1 1 0;min-height:0}
+.trace-cv{position:relative;flex:1 1 0;min-height:0;contain:layout paint}
 .trace-wrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+/* v18: 글자 가이드(#tcg)와 손글씨(#tc)를 두 겹으로 나눈다 —
+   획을 그을 때마다 가이드까지 다시 그리지 않고, 그은 선분만 새로 그린다. */
+#tcg{z-index:1;pointer-events:none}
+#tc{z-index:2}
 .trace-tag{
   padding:3px 13px 4px;border-radius:99px;
   background:#fff;font-size:14px;font-weight:900;color:#5570b0;letter-spacing:.2px;
@@ -1155,7 +1169,7 @@ body.layer-open :is(main, .bg) *{animation-play-state:paused !important}
   background:radial-gradient(circle at 50% 46%, rgba(255,255,255,.98) 0%, rgba(219,239,255,.9) 46%, rgba(219,239,255,0) 72%);
 }
 .rw-char img{position:relative;z-index:1;height:100%;width:auto;max-width:56%;object-fit:contain;
-  animation:cheer 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(110,145,195,.25))}
+  animation:cheer 2.4s ease-in-out infinite;will-change:transform}
 @keyframes cheer{0%,100%{transform:translateY(0) rotate(-1.5deg) scale(1)}50%{transform:translateY(-7px) rotate(1.5deg) scale(1.03)}}
 .reward-card h2{margin:2px 0 0;font-size:19px;font-weight:900;letter-spacing:-.6px;color:#28376a;line-height:1.3}
 .reward-card .line{margin:4px 0 0;font-size:12.5px;font-weight:800;color:#63769b;line-height:1.45;word-break:keep-all}
@@ -2258,11 +2272,11 @@ function sparkleBurst(node, count){
   if(!node) return;
   var rect = node.getBoundingClientRect();
   var cx = rect.left + rect.width/2, cy = rect.top + rect.height/2;
-  var n = count || 9;
+  var n = Math.min(count || 9, 10);   /* v18: 한 번에 띄우는 반짝이 수 상한 */
   for(var i=0;i<n;i++){
     var s = document.createElement("span");
     s.className = "spark";
-    s.style.cssText = "position:fixed;pointer-events:none;z-index:96;will-change:transform,opacity";
+    s.style.cssText = "position:fixed;pointer-events:none;z-index:96";
     s.textContent = SPARKS[rnd(SPARKS.length)];
     s.style.left = (cx-8)+"px";
     s.style.top  = (cy-8)+"px";
@@ -2290,7 +2304,7 @@ function sparkleBurst(node, count){
 function confetti(){
   elConfetti.innerHTML = "";
   var glyphs = ["❄","✦","♡","⭐","✧","🍪"];
-  for(var i=0;i<26;i++){
+  for(var i=0;i<16;i++){
     var s = document.createElement("i");
     s.textContent = glyphs[rnd(glyphs.length)];
     s.style.left = (Math.random()*100).toFixed(2)+"vw";
@@ -2887,6 +2901,7 @@ function spawnBalloon(forceTarget, startOffset){
   if(G.tokens.length >= cap) return;
   var fw = sky.clientWidth || 340, fh = sky.clientHeight || 380;
   if(!fw || !fh) return;
+  G.skyH = fh;
   var t = G.target || pickOne(pool());
   if(G.miss == null) G.miss = 0;
   /* 목표 풍선은 다른 알파벳 사이에 자연스럽게 섞여 나오고(실제로 10개 중 4개꼴),
@@ -2937,7 +2952,7 @@ function balloonLoop(ts){
   G.last = ts;
   var sky = $("#sky");
   if(!sky){ G.raf = 0; return; }
-  var fh = sky.clientHeight || 380;
+  var fh = G.skyH || (G.skyH = sky.clientHeight || 380);   /* v18: 매 프레임 높이를 다시 재지 않는다 */
   G.spawnAcc = (G.spawnAcc || 0) + dt;
   if(G.spawnAcc > 0.9 && G.tokens.length < balloonCap()){
     G.spawnAcc = 0;
@@ -3049,7 +3064,7 @@ function startTrace(){
     + '    <button class="trace-say" id="tsay" type="button" aria-label="단어 듣기">🔊</button>'
     + '    <span class="trace-hint">연한 글씨 위를 따라 써 보세요</span>'
     + '  </div>'
-    + '  <div class="trace-cv" id="tcv"><canvas id="tc"></canvas></div>'
+    + '  <div class="trace-cv" id="tcv"><canvas id="tcg"></canvas><canvas id="tc"></canvas></div>'
     + '</div>'
     + '<div class="crayons" id="crayons">'+sw+'</div>';
   stFoot.innerHTML =
@@ -3073,18 +3088,24 @@ function traceSay(){
   if(!G || !G.items || !G.items[G.idx]) return;
   say("wd_" + G.items[G.idx].w);
 }
-var traceCtx = null;
+var traceCtx = null, traceGCtx = null;
 function setupTrace(){
-  var box = $("#tcv"), cv = $("#tc");
+  var box = $("#tcv"), cv = $("#tc"), g = $("#tcg");
   if(!box || !cv) return;
   var r = box.getBoundingClientRect();
+  /* iPad(2배 화면)에서 픽셀을 더 늘리지 않는다 — 선은 이미 충분히 매끄럽다 */
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
-  cv.width = Math.max(1, Math.round(r.width * dpr));
-  cv.height = Math.max(1, Math.round(r.height * dpr));
+  var pw = Math.max(1, Math.round(r.width * dpr)), ph = Math.max(1, Math.round(r.height * dpr));
+  cv.width = pw; cv.height = ph;
   traceCtx = cv.getContext("2d");
   traceCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   traceCtx.lineCap = "round";
   traceCtx.lineJoin = "round";
+  if(g){
+    g.width = pw; g.height = ph;
+    traceGCtx = g.getContext("2d");
+    traceGCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
   G.cw = r.width; G.ch = r.height;
   updateTraceTag();
   traceClear();
@@ -3098,69 +3119,103 @@ function updateTraceTag(){
   var el = $("#ttag");
   if(el) el.textContent = it.w;
 }
+/* 손글씨 층만 지우고, 아래 가이드(연한 회색 글자)는 그대로 둔다 */
 function traceClear(){
   if(!traceCtx || !G) return;
+  traceCtx.clearRect(0, 0, G.cw, G.ch);
+  drawTraceGuide();
+  G.drawing = false;
+}
+/* 연한 회색 글자 가이드 — 단어가 바뀌거나 화면 크기가 바뀔 때만 한 번 그린다.
+   (v18: 예전에는 손글씨 캔버스 한 장에 같이 그려서, 획을 그을 때마다 다시 칠했다) */
+function drawTraceGuide(){
+  var c = traceGCtx;
+  if(!c || !G || !G.items || !G.items[G.idx]) return;
   var w = G.cw, h = G.ch;
   var word = G.items[G.idx].w;
-  traceCtx.clearRect(0, 0, w, h);
+  c.clearRect(0, 0, w, h);
   var font = function(s){ return "900 " + s + "px 'Arial Rounded MT Bold','Trebuchet MS','Helvetica Neue',Helvetica,'Segoe UI',Roboto,'Noto Sans','DejaVu Sans',Verdana,Arial,sans-serif"; };
   var pad = Math.max(10, w * 0.055);
   var maxW = w - pad * 2, maxH = h * 0.62;
   var size = Math.min(maxH, 300);
   var measure = function(sz){
-    traceCtx.font = font(sz);
+    c.font = font(sz);
     var tr = sz * 0.03, tot = 0;
     for(var i = 0; i < word.length; i++){
-      tot += traceCtx.measureText(word.charAt(i)).width + (i < word.length - 1 ? tr : 0);
+      tot += c.measureText(word.charAt(i)).width + (i < word.length - 1 ? tr : 0);
     }
     return tot;
   };
   var tw = measure(size);
   if(tw > maxW){ size = size * (maxW / tw); tw = measure(size); }
-  traceCtx.save();
-  traceCtx.textAlign = "left";
-  traceCtx.textBaseline = "middle";
-  traceCtx.font = font(size);
+  c.save();
+  c.textAlign = "left";
+  c.textBaseline = "middle";
+  c.font = font(size);
   /* 점선 대신 두껍고 연한 회색 글씨: 그 위를 크레용으로 바로 덧그리면 된다 */
-  traceCtx.fillStyle = "#e2e8f0";
+  c.fillStyle = "#e2e8f0";
   var x = (w - tw) / 2, y = h * 0.53, tr = size * 0.03;
   for(var i = 0; i < word.length; i++){
     var ch = word.charAt(i);
-    traceCtx.fillText(ch, x, y);
-    x += traceCtx.measureText(ch).width + tr;
+    c.fillText(ch, x, y);
+    x += c.measureText(ch).width + tr;
   }
-  traceCtx.restore();
-  G.drawing = false;
+  c.restore();
 }
 function bindTrace(){
   var cv = $("#tc");
   if(!cv) return;
-  var pos = function(e){
-    var r = cv.getBoundingClientRect();
-    return {x: e.clientX - r.left, y: e.clientY - r.top};
+  /* v18 — 아이패드에서 획이 늘어질수록 느려지던 두 가지를 없앴다:
+     ① pointermove 마다 getBoundingClientRect() 로 위치를 다시 쟀다 → 캔버스 위치는 획을 시작할 때 한 번만
+     ② 그은 길이 전체를 매번 다시 stroke() 했다(획이 길수록 제곱으로 느려짐) → 마지막 점에서 새 선분만
+     움직임이 몰리면(120Hz 입력) 한 프레임에 모아 그린다. */
+  var rect = null, last = null, queue = [], raf = 0;
+  var at = function(e){
+    if(!rect) rect = cv.getBoundingClientRect();
+    return {x: e.clientX - rect.left, y: e.clientY - rect.top};
+  };
+  var flush = function(){
+    raf = 0;
+    if(!traceCtx || !last || !queue.length) return;
+    var c = traceCtx, i;
+    c.beginPath();
+    c.moveTo(last.x, last.y);
+    for(i = 0; i < queue.length; i++) c.lineTo(queue[i].x, queue[i].y);
+    c.stroke();
+    last = queue[queue.length - 1];
+    queue.length = 0;
   };
   cv.onpointerdown = function(e){
-    if(!G) return;
+    if(!G || !traceCtx) return;
     e.preventDefault();
     try{ cv.setPointerCapture(e.pointerId); }catch(err){}
-    var p = pos(e);
+    rect = cv.getBoundingClientRect();     /* 이 획 동안 쓸 위치는 한 번만 잰다 */
+    last = at(e);
+    queue.length = 0;
+    if(raf){ cancelAnimationFrame(raf); raf = 0; }
     G.drawing = true;
-    traceCtx.beginPath();
-    traceCtx.moveTo(p.x, p.y);
-    traceCtx.lineTo(p.x + 0.1, p.y + 0.1);
-    traceCtx.lineWidth = Math.max(8, Math.min(G.cw, G.ch) * 0.055);
-    traceCtx.strokeStyle = G.color;
-    traceCtx.stroke();
+    var c = traceCtx;
+    c.lineWidth = Math.max(8, Math.min(G.cw, G.ch) * 0.055);
+    c.strokeStyle = G.color;
+    c.beginPath();
+    c.moveTo(last.x, last.y);
+    c.lineTo(last.x + 0.1, last.y + 0.1);
+    c.stroke();
     blip(true);
   };
   cv.onpointermove = function(e){
     if(!G || !G.drawing) return;
     e.preventDefault();
-    var p = pos(e);
-    traceCtx.lineTo(p.x, p.y);
-    traceCtx.stroke();
+    queue.push(at(e));
+    if(queue.length > 16) queue.splice(0, queue.length - 16);   /* 한 프레임에 몰린 건 마지막 것만 */
+    if(!raf) raf = requestAnimationFrame(flush);
   };
-  var end = function(){ if(G) G.drawing = false; };
+  var end = function(){
+    if(raf){ cancelAnimationFrame(raf); raf = 0; }
+    flush();                             /* 손을 뗀 자리까지 확실히 남긴다 */
+    queue.length = 0; last = null;
+    if(G) G.drawing = false;
+  };
   cv.onpointerup = end;
   cv.onpointercancel = end;
   cv.onpointerleave = end;
@@ -4284,7 +4339,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v17",
+  openBook: openBook, award: award, audio: audioEl, version: "v18",
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openSpkList: spkOpen, closeSpkList: spkClose,
   get recKeys(){ return Object.keys(RECS); },
