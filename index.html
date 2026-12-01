@@ -643,6 +643,8 @@ body.layer-open .ver-tag{opacity:0}
   .bar-track{height:12px}
   .times{font-size:11.5px}
   .chip{width:24px;height:24px;font-size:12px}
+  .rep{height:26px;padding:0 11px 0 8px;font-size:11.5px;gap:3px}
+  .rep-i{font-size:13px}
   .grid{grid-area:grid;gap:13px}
   .tile{border-radius:30px;gap:9px}
   .tile::before{inset:9px;border-radius:24px}
@@ -751,6 +753,25 @@ body.layer-open .ver-tag{opacity:0}
   box-shadow:inset 0 0 0 1.4px #dcecfb, 0 1.5px 0 #e6f1fb;
 }
 .trk-nav:active{transform:translateY(1px);box-shadow:inset 0 0 0 1.4px #cfe6f9}
+/* v22: 🔁 전체 재생 — 한 곡이 끝나면 다음 곡으로 넘어가 끝없이 반복한다.
+   트랙 줄(◀ 1 2 ▶) 오른쪽 끝에 붙여 카드 높이를 늘리지 않는다 */
+.rep{
+  flex:none;margin-left:auto;height:20px;padding:0 7px 0 5px;border-radius:99px;
+  display:inline-flex;align-items:center;gap:2px;
+  font-size:9px;font-weight:900;letter-spacing:-.4px;color:#6f9dc4;background:#eef8ff;
+  box-shadow:inset 0 0 0 1.4px #dcecfb, 0 1.5px 0 #e6f1fb;
+  transition:transform .1s ease, background .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.rep:active{transform:translateY(1px)}
+.rep b{font-weight:900}
+.rep-i{font-size:10px;line-height:1}
+.rep.on{color:#fff;background:linear-gradient(160deg,#8fd0f7,#5aa9e6);
+  box-shadow:0 1.5px 0 #4a92d6, inset 0 0 0 1.4px rgba(255,255,255,.45)}
+.rep.on .rep-i{animation:repSpin 2.6s linear infinite}
+@keyframes repSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+/* 곡이 바뀔 때 옆 그림도 톡 하고 바뀐다 */
+.p-art img.p-scene.swap{animation:sceneSwap .52s cubic-bezier(.34,1.5,.5,1)}
+@keyframes sceneSwap{0%{transform:scale(.88) rotate(-1.5deg);opacity:.35}60%{transform:scale(1.03) rotate(.6deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
 
 /* Class5 바로가기 (세로 젤리 카드) */
 .c5{
@@ -1364,6 +1385,8 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
   .p-sub{font-size:11.5px;white-space:normal;line-height:1.4}
   .p-eyebrow{font-size:11.5px}
   .p-ctrl{margin-top:8px}
+  .rep{height:24px;padding:0 10px 0 7px;font-size:10.5px;gap:3px}
+  .rep-i{font-size:12px}
   .friends{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 10px 6px;
     border-radius:22px;border:2.5px solid #fff;
     background:linear-gradient(165deg,#ffffff,#f4fbff 60%,#f7f2ff);
@@ -1781,7 +1804,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
           <p class="p-sub" id="pSub">A는 <b>/æ/</b> · 끝까지 들으면 🍪</p>
         </div>
         <div class="p-art">
-          <img class="p-scene" src="./images/ui/scene-song.webp?v=16" width="192" height="232" decoding="async" alt="엘사와 안나, 올라프가 눈밭에서 노래해요">
+          <img class="p-scene" id="pScene" src="./images/ui/scene-song.webp?v=16" width="192" height="232" decoding="async" alt="엘사와 안나, 올라프가 눈밭에서 노래해요">
           <span class="p-note" aria-hidden="true">♪</span>
         </div>
       </div>
@@ -1795,6 +1818,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
             <button class="trk-nav" id="trkPrev" type="button" aria-label="이전 곡">◀</button>
             <div class="chips" id="trackList" aria-label="음성 번호"></div>
             <button class="trk-nav" id="trkNext" type="button" aria-label="다음 곡">▶</button>
+            <button class="rep" id="repBtn" type="button" aria-pressed="false" aria-label="전체 반복 재생"><span class="rep-i" aria-hidden="true">🔁</span><b>전체 재생</b></button>
           </div>
         </div>
       </div>
@@ -1828,7 +1852,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     <div class="grid" id="grid"></div>
   </section>
 </main>
-<span class="ver-tag" id="verTag" aria-hidden="true">v21</span>
+<span class="ver-tag" id="verTag" aria-hidden="true">v22</span>
 
 <!-- ============ 놀이 화면 ============ -->
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -2047,9 +2071,14 @@ var NOTICES = [{"date": "2026-12-01", "source": "선생님 카톡", "title": "12
 var SYLLABUS = {"month": "2026-12", "title": "12월 수업 계획", "bookLabel": "이달의 스토리북", "book": "Who Stole the Cookies from the Cookie Jar?", "weeks": [{"week": 1, "focus": "동물 이름 익히기", "lines": ["Mouse · Rabbit · Dog · Cat · Pig", "\"What animal is it?\" / \"It's a mouse!\""]}, {"week": 2, "focus": "누가 쿠키를 가져갔을까?", "lines": ["\"Who stole the cookies?\"", "\"I did!\" / \"Not me!\""]}, {"week": 3, "focus": "문장으로 묻고 답하기", "lines": ["\"Who stole the cookies from the cookie jar?\"", "\"OO stole the cookies!\" / \"Not me!\" / \"Then who?\""]}, {"week": 4, "focus": "너니? 나니? 주고받기", "lines": ["\"Is it you?\" / \"No, it's not me.\"", "\"Is it me?\" / \"Yes, it is!\""]}, {"week": 5, "focus": "🍕 Special Cooking Class · Let's Make a Pizza!", "lines": ["\"What do you want?\" / \"I want cheese.\"", "\"Put it on!\" / \"Let's make a pizza!\""], "cook": true}]};
 var TRACKS = [
   {"name": "phonics_AsaysAA_1", "mime": "audio/mpeg", "url": "./audio/phonics_1.mp3?v=10b",
+   "img": "./images/ui/scene-song.webp?v=16",
+   "alt": "엘사와 안나, 올라프가 눈밭에서 노래해요",
    "sub": "A는 <b>/æ/</b> · 끝까지 들으면 🍪"},
-  /* v20: 선생님이 보내 주신 스토리북 음원 — 파일 이름 그대로, 앞에 번호를 붙인다 */
+  /* v20: 선생님이 보내 주신 스토리북 음원 — 파일 이름 그대로, 앞에 번호를 붙인다
+     v22: 곡마다 옆 그림도 바뀐다 (2번은 초코칩 쿠키를 든 겨울왕국 친구들) */
   {"name": "who stole the cookie-1", "mime": "audio/mpeg", "url": "./audio/who_stole_the_cookie-1.mp3?v=20",
+   "img": "./images/ui/scene-cookie.webp?v=22",
+   "alt": "안나가 초코칩 쿠키를 들고, 올라프 옆에 쿠키 단지가 있어요",
    "sub": "이번 달 원서 스토리북 🍪"}
 ];
 
@@ -2454,7 +2483,9 @@ var audioReady = false, trackUrls = {};
 var trackBlobs = {};
 var elPlay=$("#playBtn"), elFill=$("#progFill"), elCur=$("#tCur"), elDur=$("#tDur"),
     elPTitle=$("#pTitle"), elTrackList=$("#trackList"), elBars=$("#bars"),
-    elPSub=$("#pSub"), elTrackRow=$("#trkRow");
+    elPSub=$("#pSub"), elTrackRow=$("#trkRow"),
+    elScene=$("#pScene"), elRep=$("#repBtn");
+var repeatAll = false;   /* v22: 🔁 전체 재생 켜짐 여부 */
 
 function b64ToBlob(b64, mime){
   var bin = atob(b64), n = bin.length, u8 = new Uint8Array(n);
@@ -2465,12 +2496,48 @@ function trackLabel(i){
   var t = TRACKS[i];
   return t ? ((i+1) + ". " + t.name) : "";
 }
+/* v22: 곡마다 MUSIC 옆 그림을 바꾼다 — 1·2번 고르기, 자동 다음 곡 모두 여기를 거친다 */
+function setScene(i){
+  var t = TRACKS[i] || TRACKS[0];
+  if(!elScene || !t || !t.img) return;
+  var src = t.img, cur = elScene.getAttribute("src");
+  if(cur !== src){
+    elScene.setAttribute("src", src);
+    elScene.setAttribute("alt", t.alt || "");
+    elScene.classList.remove("swap");
+    if(elScene.offsetWidth >= 0) elScene.classList.add("swap");
+  }
+}
+/* v22: 🔁 전체 재생 토글 — 켜면 바로 재생, 끄면 지금 곡까지만 듣고 멈춘다 */
+function setRepeatUI(){
+  if(!elRep) return;
+  elRep.classList.toggle("on", repeatAll);
+  elRep.setAttribute("aria-pressed", repeatAll ? "true" : "false");
+  elRep.setAttribute("aria-label", repeatAll ? "전체 반복 재생 끄기" : "전체 반복 재생 켜기");
+}
+function toggleRepeat(){
+  repeatAll = !repeatAll;
+  setRepeatUI();
+  if(repeatAll){
+    unlockAudio();
+    elPlay.classList.remove("hint");
+    if(!audioReady) loadTrack(trackIdx);
+    if(audioEl.paused){
+      var p = audioEl.play();
+      if(p && p.catch) p.catch(function(err){ audioFail(err); });
+    }
+    toast("🔁 전체 재생 — 한 곡이 끝나면 다음 곡으로 넘어가요");
+  }else{
+    toast("전체 재생을 껐어요 — 이 곡까지만 들려요");
+  }
+}
 function renderTrackUI(){
   elPTitle.textContent = trackLabel(trackIdx) || "파닉스 선생님 음성";
   if(elPSub){
     var cur = TRACKS[trackIdx];
     elPSub.innerHTML = (cur && cur.sub) ? cur.sub : "";
   }
+  setScene(trackIdx);
   var html = "";
   if(TRACKS.length > 1){
     TRACKS.forEach(function(t, i){
@@ -2560,6 +2627,15 @@ function audioFail(err){
 audioEl.addEventListener("play", function(){ setPlayingUI(true); });
 audioEl.addEventListener("pause", function(){ setPlayingUI(false); });
 audioEl.addEventListener("ended", function(){
+  /* v22: 🔁 전체 재생 중이면 1번 → 2번 → 다시 1번 … 끝없이 이어서 재생한다.
+     같은 audioEl 에 다음 곡 src 만 갈아 끼우므로 iOS Safari 에서도 play() 가 막히지 않는다. */
+  if(repeatAll && TRACKS.length > 1){
+    var next = (trackIdx + 1) % TRACKS.length;
+    elFill.style.width = "0%"; elCur.textContent = "0:00";
+    sparkleBurst(elScene || elPlay, 8);
+    loadTrack(next, true);
+    return;
+  }
   setPlayingUI(false);
   audioEl.currentTime = 0;
   elFill.style.width = "0%"; elCur.textContent = "0:00";
@@ -2606,6 +2682,9 @@ function stepTrack(d){
 }
 if($("#trkPrev")) $("#trkPrev").addEventListener("click", function(e){ e.stopPropagation(); stepTrack(-1); });
 if($("#trkNext")) $("#trkNext").addEventListener("click", function(e){ e.stopPropagation(); stepTrack(1); });
+if(elRep) elRep.addEventListener("click", function(e){ e.stopPropagation(); toggleRepeat(); });
+setRepeatUI();
+setScene(trackIdx);
 
 /* ================= Class5 ================= */
 /* 아이패드·아이폰·데스크톱은 누르는 즉시 https://play.class5.co.kr/main 이 새 탭으로 열린다.
@@ -4589,7 +4668,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v21",
+  openBook: openBook, award: award, audio: audioEl, version: "v22",
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openGear: openGear, closeGear: closeGear,
   get childName(){ return CHILD; },
@@ -4603,6 +4682,9 @@ window.__chocofun = {
   get trackIdx(){ return trackIdx; },
   get tracks(){ return TRACKS.map(function(t, i){ return trackLabel(i); }); },
   loadTrack: loadTrack,
+  toggleRepeat: toggleRepeat,
+  get repeatAll(){ return repeatAll; },
+  get scene(){ return elScene ? {src: elScene.getAttribute("src"), alt: elScene.getAttribute("alt")} : null; },
   get audioState(){ return {src:audioEl.currentSrc || audioEl.src, paused:audioEl.paused,
     readyState:audioEl.readyState, networkState:audioEl.networkState,
     error:audioEl.error?{code:audioEl.error.code,message:audioEl.error.message}:null}; },

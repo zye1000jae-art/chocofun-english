@@ -1,6 +1,11 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v22 — MUSIC 카드에 🔁 전체 재생 버튼을 넣었습니다. 한 번 누르면 바로 재생이 시작되고,
+      한 곡이 끝나면 1번 → 2번 → 다시 1번 … 끝없이 이어서 들립니다(끄면 지금 곡까지만).
+      곡이 바뀔 때마다 카드 옆 그림도 그 곡의 그림으로 바뀝니다 — 2번 곡은 초코칩 쿠키를
+      든 겨울왕국 친구들 그림(images/ui/scene-cookie.webp)을 새로 그려 넣었습니다.
+
    v21 — 첫 화면 상단을 다시 배치했습니다. ⚙ 이름 설정은 제목 오른쪽 끝으로 옮기고,
       공지·계획·알파벳·쿠키 네 버튼을 같은 너비로 한 줄에 고르게 펼쳤습니다(390px에서
       버튼 이름이 두 줄로 접히던 문제). 놀이 카드 아이콘·여백도 한 단계 줄였습니다.
@@ -23,7 +28,7 @@
       (아이패드 홈화면 앱에서 새 워커가 잡히는 순간 화면이 한 번 더 깜빡이며
       멈춘 것처럼 보이던 원인) */
 
-var CACHE = "chocofun-english-v21";
+var CACHE = "chocofun-english-v22";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명). */
 var ASSETS = ["./manifest.webmanifest", "./icon-192.png",
@@ -31,6 +36,8 @@ var ASSETS = ["./manifest.webmanifest", "./icon-192.png",
               "./audio/phonics_1.mp3?v=10b", "./audio/who_stole_the_cookie-1.mp3?v=20",
               "./images/ui/friend-olaf.webp?v=16", "./images/ui/friend-olaf-sm.webp?v=16",
               "./images/ui/scene-song.webp?v=16", "./images/ui/class5.webp?v=16",
+              /* v22: 2번 곡(스토리북) 카드 그림 */
+              "./images/ui/scene-cookie.webp?v=22",
               "./images/ui/book.webp?v=16",
               "./images/ui/friend-elsa-sm.webp?v=16", "./images/ui/friend-anna-sm.webp?v=16",
               "./images/ui/friend-sven-sm.webp?v=16", "./images/ui/friend-bruni-sm.webp?v=16",
