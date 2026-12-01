@@ -1,8 +1,21 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
-   고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN). */
-var CACHE = "chocofun-english-v18";
-/* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다 */
-var ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png",
+   고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
+
+   v19 — 아이패드에서 "고쳐도 그대로"가 되던 진짜 이유를 고쳤습니다.
+   ① 예전엔 화면(index.html)을 열 때마다 캐시부터 내줬다(cache-first).
+      그런데 새 서비스워커가 설치될 때 미리 담아 두는 index.html 은 브라우저의
+      HTTP 캐시(max-age=600)에서 옛 파일이 올 수 있어, 새 캐시 칸에 옛 화면이
+      들어갔다. 그 뒤로는 계속 그 옛 화면이 나왔다 → 앱을 두세 번 껐다 켜야
+      새 버전이 보였다. 이제 화면은 **네트워크 먼저**(no-store)로 받고, 실패할
+      때만 캐시를 쓴다. install 에서도 index.html 은 담지 않는다.
+   ② 페이지 쪽에 있던 controllerchange → location.reload() 를 없앴다.
+      (아이패드 홈화면 앱에서 새 워커가 잡히는 순간 화면이 한 번 더 깜빡이며
+      멈춘 것처럼 보이던 원인) */
+
+var CACHE = "chocofun-english-v19";
+/* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
+   index.html 은 여기 넣지 않는다 (위 ① 설명). */
+var ASSETS = ["./manifest.webmanifest", "./icon-192.png",
               "./images/ui/friend-olaf.webp?v=16", "./images/ui/friend-olaf-sm.webp?v=16",
               "./images/ui/scene-song.webp?v=16", "./images/ui/class5.webp?v=16",
               "./images/ui/book.webp?v=16",
@@ -16,8 +29,20 @@ var ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png",
               "./images/ui/pill-abc.webp?v=17", "./images/ui/pill-cookie.webp?v=17"];
 
 self.addEventListener("install", function(e){
-  e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ASSETS); })
-    .then(function(){ return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function(c){
+    /* 첫 화면(index.html)은 HTTP 캐시를 거치지 않고 새로 받아 "index.html" 이름으로 담는다.
+       (예전엔 c.addAll 이 브라우저 캐시의 옛 화면을 담아 두는 바람에 새 버전이 안 보였다) */
+    function putFresh(key, url){
+      return fetch(url + (url.indexOf("?") >= 0 ? "&" : "?") + "sw=" + Date.now(),
+                   { cache: "no-store" })
+        .then(function(r){ if(r && r.ok) return c.put(key, r); })
+        .catch(function(){});
+    }
+    return Promise.all(
+      ASSETS.map(function(u){ return c.add(u).catch(function(){}); })
+        .concat([putFresh("./index.html", "./index.html"), putFresh("./", "./")])
+    );
+  }).then(function(){ return self.skipWaiting(); }));
 });
 
 self.addEventListener("activate", function(e){
@@ -30,34 +55,41 @@ self.addEventListener("activate", function(e){
 self.addEventListener("fetch", function(e){
   var req = e.request;
   if (req.method !== "GET") return;
+  /* 다른 사이트(폰트·CDN) 요청은 그대로 브라우저에 맡긴다 */
+  if (new URL(req.url).origin !== location.origin) return;
   /* 오디오 구간(Range) 요청은 브라우저에 그대로 맡긴다 */
   if (req.headers.get("range")) return;
-  /* mp3는 서비스워커가 절대 가로채지 않는다.
-     iPadOS Safari는 Cache Storage에서 꺼낸 오디오(특히 200 OK)를 재생하지 않는 경우가 많고,
-     206 Partial Content로 네트워크에서 직접 받아야 한다. */
-  if (/\.mp3(\?|$)/i.test(req.url)) return;
+
+  /* 화면: 네트워크 먼저 — 새 버전이 올라오면 다음에 열 때 바로 반영된다.
+     (HTTP 캐시의 옛 파일을 물지 않도록 no-store) 오프라인이면 캐시로. */
   if (req.mode === "navigate") {
-    /* v16: 캐시 먼저 — iPad에서 앱을 열 때마다 해외 서버 응답을 기다리던 지연을 없앤다.
-       새 버전은 뒤에서 조용히 받아 두었다가, 서비스워커가 교체되면 한 번 새로 고친다. */
-    e.respondWith(caches.match("./index.html").then(function(hit){
-      var net = fetch(req).then(function(res){
+    e.respondWith(
+      fetch(req.url, { cache: "no-store" }).then(function(res){
         if (res && res.ok) {
           var copy = res.clone();
-          caches.open(CACHE).then(function(c){ c.put("./index.html", copy); });
+          caches.open(CACHE).then(function(c){ c.put("./index.html", copy); }).catch(function(){});
         }
         return res;
-      }).catch(function(){ return null; });
-      if (hit) return hit;
-      return net.then(function(res){ return res || new Response("", {status: 503}); });
-    }));
+      }).catch(function(){
+        return caches.match("./index.html").then(function(hit){
+          return hit || caches.match("./");
+        }).then(function(hit){
+          return hit || new Response("<h1>오프라인</h1>", { status: 503, headers: { "content-type": "text/html; charset=utf-8" } });
+        });
+      })
+    );
     return;
   }
+
+  /* mp3: 한 번 받아 캐시에 담아 두고 다음부터는 캐시에서 준다.
+     앱은 이 파일을 fetch→blob 으로 받아 재생하므로(요소에 캐시 주소를 직접 물리지 않음)
+     iPadOS Safari 에서도 소리가 난다. Range 요청은 위에서 이미 통과시켰다. */
   e.respondWith(caches.match(req).then(function(hit){
     if (hit) return hit;
     return fetch(req).then(function(res){
-      if (res && res.ok && new URL(req.url).origin === location.origin) {
+      if (res && res.ok) {
         var copy = res.clone();
-        caches.open(CACHE).then(function(c){ c.put(req, copy); });
+        caches.open(CACHE).then(function(c){ c.put(req, copy); }).catch(function(){});
       }
       return res;
     });

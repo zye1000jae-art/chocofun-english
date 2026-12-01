@@ -64,6 +64,17 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
 .bg i:nth-child(7){top:90%;left:30%;font-size:14px;color:#ffd8a8;opacity:.45}
 .bg i:nth-child(8){top:57%;right:40%;font-size:11px;color:#bfe0fa;opacity:.35}
 
+/* v19: 지금 이 기기에 떠 있는 버전 — 첫 화면 오른쪽 아래 구석에 아주 작게.
+   (무스크롤을 건드리지 않게 fixed 로 띄우고, 놀이·팝업이 열리면 숨긴다) */
+.ver-tag{
+  position:fixed;right:9px;bottom:calc(3px + env(safe-area-inset-bottom));z-index:6;
+  font-size:9px;line-height:1;font-weight:800;letter-spacing:.06em;
+  color:#b9c6da;opacity:.9;pointer-events:none;-webkit-user-select:none;user-select:none;
+  transition:opacity .2s ease;
+}
+body.layer-open .ver-tag{opacity:0}
+@media (min-width:760px) and (orientation:landscape){ .ver-tag{right:12px;font-size:10px} }
+
 /* ================= 레이아웃 ================= */
 .app{
   position:relative;z-index:1;
@@ -1787,6 +1798,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     </button>
   </section>
 </main>
+<span class="ver-tag" id="verTag" aria-hidden="true">v19</span>
 
 <!-- ============ 놀이 화면 ============ -->
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -2141,46 +2153,97 @@ var AV = "13";
 /* 단독 HTML(파일 하나로 여는 사본)에서는 알파벳 이름 소리를 base64로 함께 담는다.
    라이브 앱에서는 비어 있어 늘 ./audio/en/ 파일을 받는다. */
 var AUDIO_B64 = {};
-var clips = {};
+var clips = {};                 /* v19: 예전에는 소리마다 <audio> 요소를 하나씩 만들었다(최대 156개) —
+                                   아래 ASRC(blob 주소)만 담고, 소리는 요소 하나로 낸다. */
+var ASRC = {};                  /* 이름 → 미리 받아 둔 소리(blob 주소, 단독 사본은 data 주소) */
+var AQ = [], AFETCH = 0;        /* 받기 대기열 / 지금 받고 있는 수 (동시 3개까지) */
+var AORDER = [];                /* 오래된 blob 주소 정리용 */
+var curClip = "";               /* 지금 재생 중인 소리 이름 */
+var curFin = null;              /* 그 소리가 끝났을 때 부를 함수 */
+var voiceA = null;              /* 앱 전체가 쓰는 재생 요소 — 딱 하나 */
 /* 놀이 이름을 읊는 동안에는 첫 문제 소리를 잠시 잡아 둔다 (소리 겹침 방지) */
 var sayHold = null;
-function clipEl(name){
-  var a = clips[name];
-  if(!a){
-    try{
-      a = new Audio((AUDIO_B64 && AUDIO_B64[name]) ? AUDIO_B64[name] : (AURL + name + ".mp3?v=" + AV));
-      a.preload = "auto";
-      a.setAttribute("playsinline", "");
-      /* 일시적으로 못 받은 소리(네트워크 503 등)는 지워서 다음에 새로 받는다 */
-      a.addEventListener("error", function(){
-        if(clips[name] === a) delete clips[name];
-      });
-      clips[name] = a;
-    }catch(e){ return null; }
-  }
-  return a;
+function clipUrlOf(name){
+  return (AUDIO_B64 && AUDIO_B64[name]) ? AUDIO_B64[name] : (AURL + name + ".mp3?v=" + AV);
 }
-/* 한 번에 한 목소리만: 새 소리를 틀기 전에 재생 중인 소리를 모두 멈춘다 */
+function voiceEl(){
+  if(voiceA) return voiceA;
+  try{
+    voiceA = new Audio();
+    voiceA.preload = "auto";
+    voiceA.setAttribute("playsinline", "");
+  }catch(e){ voiceA = null; }
+  return voiceA;
+}
+/* 소리 하나를 미리 받아 blob 으로 만들어 둔다 (아이패드에서 blob 은 즉시 재생된다).
+   예전처럼 이름마다 오디오 요소를 만들지 않으므로 요소·디코더가 쌓이지 않는다. */
+function prefetchClip(name){
+  if(!name || ASRC[name] || !window.fetch || !window.URL || !URL.createObjectURL) return;
+  if(AUDIO_B64 && AUDIO_B64[name]) return;      /* 단독 사본: 이미 안에 들어 있어 그대로 쓴다 */
+  if(AQ.indexOf(name) >= 0) return;
+  AQ.push(name);
+  pumpClip();
+}
+function queueClips(names){
+  for(var i = 0; i < names.length; i++) prefetchClip(names[i]);
+}
+function pumpClip(){
+  while(AFETCH < 3 && AQ.length){
+    var name = AQ.shift();
+    if(ASRC[name]) continue;
+    AFETCH++;
+    (function(nm){
+      fetch(clipUrlOf(nm)).then(function(r){
+        if(!r || !r.ok) throw new Error("http");
+        return r.blob();
+      }).then(function(bl){
+        if(ASRC[nm]) return;
+        ASRC[nm] = URL.createObjectURL(bl);
+        AORDER.push(nm);
+        trimClips();
+      }).catch(function(){}).then(function(){ AFETCH--; pumpClip(); });
+    })(name);
+  }
+}
+/* 미리 받아 둔 소리는 최근 90개만 남긴다 (아이패드 메모리 보호) */
+function trimClips(){
+  while(AORDER.length > 90){
+    var old = AORDER.shift();
+    if(!old || old === curClip) continue;    /* 지금 나는 소리는 건드리지 않는다 */
+    var u = ASRC[old];
+    delete ASRC[old];
+    if(u) try{ URL.revokeObjectURL(u); }catch(e){}
+  }
+}
+/* 한 번에 한 목소리만: 새 소리를 틀기 전에 지금 나는 소리만 멈춘다 (예전엔 100개 넘는 요소를 전부 멈췄다) */
 function stopSay(){
   clearTimeout(sayDelayTimer);    /* 예약해 둔 "잠깐 뒤 재생"도 함께 취소 */
-  for(var k in clips){
-    var a = clips[k];
-    if(!a) continue;
-    try{ a.pause(); a.currentTime = 0; }catch(e){}
-  }
+  curClip = "";
+  if(voiceA && curFin){ try{ voiceA.removeEventListener("ended", curFin); }catch(e){} }
+  curFin = null;
+  if(voiceA){ try{ voiceA.pause(); }catch(e){} }
 }
 function say(name, done){
   if(sayHold){ sayHold.pending = {name:name, done:done}; return; }
   stopSay();
-  var a = clipEl(name);
+  var a = voiceEl();
   if(!a){ if(done) done(); return; }
+  curClip = name;
+  var url = ASRC[name] || clipUrlOf(name);
   try{
-    a.currentTime = 0;
-    var fin = function(){ a.removeEventListener("ended", fin); if(done) done(); };
+    a.setAttribute("data-clip", name);
+    a.src = url;
+    var fin = function(){ a.removeEventListener("ended", fin); if(curFin === fin) curFin = null;
+                          if(a.getAttribute("data-clip") === name) curClip = ""; if(done) done(); };
+    if(curFin){ try{ a.removeEventListener("ended", curFin); }catch(e){} }
+    curFin = fin;
     a.addEventListener("ended", fin);
+    a.currentTime = 0;
     var p = a.play();
     if(p && p.then) p.then(null, function(){ a.removeEventListener("ended", fin); if(done) done(); });
   }catch(e){ if(done) done(); }
+  /* 처음 한 번은 파일에서 바로 틀고, 다음부터는 미리 받아 둔 blob 으로 즉시 */
+  if(!ASRC[name]) setTimeout(function(){ if(curClip !== name) prefetchClip(name); }, 1200);
 }
 /* --- 다시 듣기 지연 재생 -------------------------------------------------
    마이크 녹음이 끝난 직후나 스피커가 잠든 뒤에는 곧바로 틀면 앞소리가 잘린다.
@@ -2203,8 +2266,10 @@ function wakeAudioSession(a){
 function sayLater(name, delay){
   clearTimeout(sayDelayTimer);
   stopSay();
-  var a = clipEl(name);
+  var a = voiceEl();
   if(!a) return;
+  curClip = name;
+  try{ a.setAttribute("data-clip", name); a.src = (ASRC[name] || clipUrlOf(name)); }catch(e){}
   wakeAudioSession(a);
   sayDelayTimer = setTimeout(function(){
     try{
@@ -2231,31 +2296,24 @@ function preloadScope(){
   GAMES.forEach(function(g){ names.push("mode_" + g.k); });
   for(var pi = 1; pi <= 4; pi++) names.push("praise_" + pi);
   wordPreloadOn = false;      /* 범위가 바뀌면 단어 소리는 그 놀이를 열 때 다시 준비 */
-  /* v16: 소리 준비는 첫 화면이 다 그려진 뒤로 미룬다.
-     예전엔 페이지를 여는 순간 오디오 요소 18개가 한꺼번에 요청을 냈다. */
-  laterIdle(function(){ names.forEach(clipEl); }, 60);
+  /* v19: 소리는 요소를 만들지 않고 blob 으로만 미리 받는다 (동시 3개) */
+  laterIdle(function(){ queueClips(names); }, 60);
   /* 알파벳 이름 소리(A~I 9개 / A~Z 26개)는 탭 반응과 상관없으므로 더 뒤로 */
   laterIdle(function(){
-    pool().forEach(function(x){ clipEl("nm_"+x.l); });
+    pool().forEach(function(x){ prefetchClip("nm_"+x.l); });
   }, 1800);
 }
 /* 첫 화면 반응을 막지 않도록 뒤로 미룬 일 (setTimeout 기반 — iPad에서도 확실히 동작) */
 function laterIdle(fn, ms){
   return setTimeout(function(){ try{ fn(); }catch(e){} }, ms || 600);
 }
-/* 단어 소리(45~130개)는 첫 화면에서 한꺼번에 만들지 않고,
-   그 단어 놀이를 열었을 때 5개씩 조금씩 받아 둔다 (iPad 메모리·네트워크 부담 줄이기) */
+/* 단어 소리(45~130개)는 첫 화면에서 받지 않고,
+   그 단어 놀이를 열었을 때 동시 3개씩 천천히 받아 둔다 (v19: 오디오 요소 없이 blob 만) */
 var wordPreloadOn = false;
 function preloadWords(){
   if(wordPreloadOn) return;
   wordPreloadOn = true;
-  var names = poolWords().map(function(x){ return "wd_" + x.w; });
-  var i = 0;
-  (function batch(){
-    if(i >= names.length) return;
-    for(var k = 0; k < 5 && i < names.length; k++, i++) clipEl(names[i]);
-    if(i < names.length) setTimeout(batch, 240);
-  })();
+  queueClips(poolWords().map(function(x){ return "wd_" + x.w; }));
 }
 
 /* ================= 토스트 · 반짝이 · 폭죽 ================= */
@@ -2611,14 +2669,19 @@ function openGame(key){
   /* 놀이 이름을 먼저 읊어 주고, 그 소리가 끝난 뒤(350ms) 첫 문제 소리가 나온다.
      놀이 화면은 바로 그려지고, 그리는 동안 나가려던 첫 문제 소리만 잠시 잡아 둔다. */
   sayHold = {};
-  if(key !== "speak") preloadWords();     /* 단어 놀이만: 그 범위의 단어 소리를 미리 준비 */
   startGame(key);
-  var held = sayHold ? sayHold.pending : null;
-  sayHold = null;
-  announceMode("mode_" + key, function(){
-    if(!G || !held) return;
-    say(held.name, held.done);
-  });
+  /* 단어 소리(45~130개)는 화면이 뜬 뒤에 조용히 받는다 */
+  if(key !== "speak") laterIdle(preloadWords, 600);
+  /* v19: 화면을 먼저 그리고, 다음 프레임에 이름을 읊는다 — 버튼을 누른 즉시 화면이 바뀐다 */
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    if(!G || G.key !== key){ sayHold = null; return; }
+    var held = sayHold ? sayHold.pending : null;
+    sayHold = null;
+    announceMode("mode_" + key, function(){
+      if(!G || !held) return;
+      say(held.name, held.done);
+    });
+  }); });
 }
 function startGame(key){
   if(key === "match") startMatch();
@@ -3393,6 +3456,13 @@ function renderSpeakStage(){
       + '<button class="sp-again" id="shAgain" type="button">'
       + '  <span class="ick" aria-hidden="true">🔄</span>다시 녹음</button>'
       + '<p class="sp-tip" id="shTip">내 목소리를 들어 보거나, 다시 녹음해 봐요!</p>';
+  }else if(s === "arming"){
+    html =
+        '<button class="sp-bigwrap" id="shWait" type="button" aria-label="마이크 준비 중">'
+      + '  <span class="sp-big" aria-hidden="true"><img src="' + ICON.speak + '" alt=""></span>'
+      + '  <span class="sp-lab">마이크 켜는 중…</span>'
+      + '</button>'
+      + '<p class="sp-tip" id="shTip">잠깐만요, 마이크를 켜고 있어요 🎙️</p>';
   }else{
     html =
         '<button class="sp-bigwrap" id="shRec" type="button" aria-label="따라 말하기 녹음">'
@@ -3435,13 +3505,13 @@ function speakRerecord(){
 }
 function speakNoMic(msg){
   if(!G) return;
-  if(G.status === "rec") G.status = "idle";
+  if(G.status === "rec" || G.status === "arming") G.status = "idle";
   renderSpeakStage();
   var t = $("#shTip");
   if(t){ t.textContent = msg; t.classList.add("warn"); }
 }
 function speakRecStart(){
-  if(!G || G.done || G.status === "rec") return;
+  if(!G || G.done || G.status === "rec" || G.status === "arming") return;
   var md = navigator.mediaDevices;
   if(!md || !md.getUserMedia || !window.MediaRecorder){
     speakNoMic("이 브라우저에서는 녹음이 안 돼요. 엄마·아빠 폰 크롬에서 해 봐요!");
@@ -3449,6 +3519,10 @@ function speakRecStart(){
   }
   stopSay();
   if(speakMine){ try{ speakMine.pause(); }catch(e){} }
+  /* v19: 마이크가 켜지기를 기다리지 않고 바로 "준비 중" 화면을 보여 준다.”
+     (예전엔 getUserMedia 가 풀린 뒤에야 화면이 바뀌어서 버튼이 늦게 먹은 것처럼 보였다) */
+  G.status = "arming";
+  renderSpeakStage();
   md.getUserMedia({audio:true}).then(function(stream){
     if(!G || G.key !== "speak" || G.done){
       try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
@@ -4339,7 +4413,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v18",
+  openBook: openBook, award: award, audio: audioEl, version: "v19",
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openSpkList: spkOpen, closeSpkList: spkClose,
   get recKeys(){ return Object.keys(RECS); },
@@ -4352,6 +4426,8 @@ window.__chocofun = {
     readyState:audioEl.readyState, networkState:audioEl.networkState,
     error:audioEl.error?{code:audioEl.error.code,message:audioEl.error.message}:null}; },
   get layers(){ return HS.slice(); },
+  get prefetched(){ return Object.keys(ASRC).length; },
+  get clipReady(){ return !!ASRC[curClip]; },
   get shadow(){ return (G && G.key === "speak") ? {
       idx: G.idx, status: G.status, total: G.total, score: G.score,
       en: (G.items[G.idx] || {}).en, mine: !!speakMine,
@@ -4360,23 +4436,20 @@ window.__chocofun = {
       rec: !!(G.mic && G.mic.rec), recState: (G.mic && G.mic.rec) ? G.mic.rec.state : ""
     } : null; },
   sentences: SHADOWS,
-  get playing(){ var n = 0; for(var k in clips){ var a = clips[k]; if(a && !a.paused && !a.ended) n++; } return n; },
-  get started(){ var n = 0; for(var k in clips){ var a = clips[k]; if(a && a.currentTime > 0) n++; } return n; },
+  get playing(){ return (voiceA && !voiceA.paused && !voiceA.ended) ? 1 : 0; },
+  get started(){ return (voiceA && voiceA.currentTime > 0) ? 1 : 0; },
   words: WORDDATA, pool: pool, poolWords: poolWords, traceWords: traceWords, sent: sent,
-  clip: function(n){ var a = clips[n]; return a ? {t:a.currentTime, paused:a.paused, err: a.error ? a.error.code : 0, ready:a.readyState} : null; }
+  clip: function(n){ var a = voiceA; return a ? {t:a.currentTime, paused:a.paused, err: a.error ? a.error.code : 0, ready:a.readyState, cur:a.getAttribute("data-clip") === n, blob:!!ASRC[n]} : null; }
 };
 })();
 </script>
 <script>
-/* PWA: 홈 화면에 설치 + 오프라인 실행 (GitHub Pages 상대 경로) */
+/* PWA: 홈 화면에 설치 + 오프라인 실행 (GitHub Pages 상대 경로)
+   v19: 새 버전이 잡혔다고 화면을 새로 고치지 않는다.
+   (아이패드 홈화면 앱에서 controllerchange → location.reload() 는 화면이 한 번 더
+   깜빡이며 앱이 멈춘 것처럼 보였다. 화면은 sw.js 가 네트워크 먼저로 받아 오고,
+   다음에 앱을 열 때 새 버전이 그대로 나온다.) */
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-  var hadController = !!navigator.serviceWorker.controller;
-  var swReloaded = false;
-  navigator.serviceWorker.addEventListener("controllerchange", function(){
-    /* 예전 버전을 쓰고 있던 기기는 새 버전이 잡히는 순간 한 번 새로 고친다 */
-    if(!hadController || swReloaded) return;
-    swReloaded = true; location.reload();
-  });
   window.addEventListener("load", function(){
     navigator.serviceWorker.register("./sw.js").then(function(reg){
       try{ reg.update(); }catch(e){}     /* 열 때마다 새 버전 확인 */
