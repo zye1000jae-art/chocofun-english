@@ -756,12 +756,16 @@ body.layer-open .ver-tag{opacity:0}
 /* v22: 🔁 전체 재생 — 한 곡이 끝나면 다음 곡으로 넘어가 끝없이 반복한다.
    트랙 줄(◀ 1 2 ▶) 오른쪽 끝에 붙여 카드 높이를 늘리지 않는다 */
 .rep{
+  position:relative;
   flex:none;margin-left:auto;height:20px;padding:0 7px 0 5px;border-radius:99px;
   display:inline-flex;align-items:center;gap:2px;
   font-size:9px;font-weight:900;letter-spacing:-.4px;color:#6f9dc4;background:#eef8ff;
   box-shadow:inset 0 0 0 1.4px #dcecfb, 0 1.5px 0 #e6f1fb;
   transition:transform .1s ease, background .16s ease, color .16s ease, box-shadow .16s ease;
 }
+/* 아이 손가락이 닿기 쉽게 — 보이는 크기는 그대로, 누를 수 있는 높이만 조금 높인다
+   (좌우로는 넓히지 않는다: 옆의 ▶ 곡 넘김 버튼을 가리지 않도록) */
+.rep::before{content:"";position:absolute;inset:-5px 0;border-radius:99px}
 .rep:active{transform:translateY(1px)}
 .rep b{font-weight:900}
 .rep-i{font-size:10px;line-height:1}
