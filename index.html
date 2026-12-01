@@ -4244,7 +4244,7 @@ renderTrackUI();
 noticeBadge();               /* 📢 배지는 첫 화면에 보이므로 바로 계산 */
 /* v16 — 첫 화면에 필요한 것만 먼저 그리고, 나머지는 화면이 뜬 뒤로 미룬다.
    (닫혀 있는 팝업은 열 때 그리고, 노래·소리·녹음 보관함은 몇백 ms 뒤에) */
-laterIdle(function(){ prefetchTrack(0); }, 700);       /* 노래 한 곡 통째로 (예전엔 두 번 받았다) */
+laterIdle(function(){ prefetchTrack(0); }, 2500);      /* 노래(569KB)는 맨 뒤에 — 먼저 놀이 소리부터 */
 laterIdle(preloadScope, 1200);                          /* 놀이 이름·칭찬 소리 */
 recAll();                    /* 녹음 보관함은 바로 읽어 둔다 — 따라 말하기가 곧바로 참조한다 */
 
