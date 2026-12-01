@@ -1290,8 +1290,8 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
   box-shadow:0 2px 0 #f0e2b4, inset 0 0 0 1.5px #fff8dd;
 }
 .pk:active{transform:translateY(2px)}
-.pk .im{width:100%;height:clamp(38px,6.4vh,52px);display:grid;place-items:center}
-.pk .im img{max-width:100%;max-height:100%;object-fit:contain}
+.pk .im{position:relative;width:100%;height:clamp(38px,6.4vh,52px)}
+.pk .im img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;display:block}
 .pk .nm{max-width:100%;font-size:9px;font-weight:900;color:#8a7327;letter-spacing:-.4px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pk.lock{background:linear-gradient(165deg,#f8f9f6,#eef2f7);box-shadow:0 2px 0 #e6ebf2, inset 0 0 0 1.5px #fff}
