@@ -2420,7 +2420,9 @@ var wordPreloadOn = false;
 function preloadWords(){
   if(wordPreloadOn) return;
   wordPreloadOn = true;
-  queueClips(poolWords().map(function(x){ return "wd_" + wslug(x.w); }));
+  /* v23: 단어가 390개로 늘어 전부 미리 받으면 통신이 몰린다(GitHub Pages 503).
+     먼저 24개만 담아 두고, 나머지는 처음 들려줄 때 하나씩 받아 둔다. */
+  queueClips(shuffle(poolWords()).slice(0, 24).map(function(x){ return "wd_" + wslug(x.w); }));
 }
 
 /* ================= 토스트 · 반짝이 · 폭죽 ================= */
