@@ -3,6 +3,8 @@
 
    v20 — 따라 말하기(쉐도잉) 26문장만 Edge TTS rate -22% 로 천천히 다시 녹음하고
       소리 주소 ?v=20 으로 올렸습니다(알파벳·단어 소리는 그대로).
+      MUSIC 카드에 2번 곡(스토리북 who stole the cookie-1, 64k 모노)을 더하고 두 곡을
+      미리 담아 둡니다. 첫 화면 쿠키 도감 배너 삭제 · ⚙️ 이름 설정 추가분도 함께.
 
    v19 — 아이패드에서 "고쳐도 그대로"가 되던 진짜 이유를 고쳤습니다.
    ① 예전엔 화면(index.html)을 열 때마다 캐시부터 내줬다(cache-first).
@@ -19,6 +21,8 @@ var CACHE = "chocofun-english-v20";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명). */
 var ASSETS = ["./manifest.webmanifest", "./icon-192.png",
+              /* v20: MUSIC 카드의 두 곡 — 오프라인에서도 그대로 들을 수 있게 미리 담아 둔다 */
+              "./audio/phonics_1.mp3?v=10b", "./audio/who_stole_the_cookie-1.mp3?v=20",
               "./images/ui/friend-olaf.webp?v=16", "./images/ui/friend-olaf-sm.webp?v=16",
               "./images/ui/scene-song.webp?v=16", "./images/ui/class5.webp?v=16",
               "./images/ui/book.webp?v=16",
