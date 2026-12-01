@@ -1,6 +1,12 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v21 — 첫 화면 상단을 다시 배치했습니다. ⚙ 이름 설정은 제목 오른쪽 끝으로 옮기고,
+      공지·계획·알파벳·쿠키 네 버튼을 같은 너비로 한 줄에 고르게 펼쳤습니다(390px에서
+      버튼 이름이 두 줄로 접히던 문제). 놀이 카드 아이콘·여백도 한 단계 줄였습니다.
+      이름 설정 창은 긴 설명 대신 "이렇게 바뀌어요: NAEUN'S CHOCOFUN ENGLISH" 미리보기로.
+      MUSIC 카드의 1·2 숫자는 곡만 고르고, 소리는 ▶ 버튼을 눌러야 나오게 바꿨습니다.
+
    v20 — 따라 말하기(쉐도잉) 26문장만 Edge TTS rate -22% 로 천천히 다시 녹음하고
       소리 주소 ?v=20 으로 올렸습니다(알파벳·단어 소리는 그대로).
       MUSIC 카드에 2번 곡(스토리북 who stole the cookie-1, 64k 모노)을 더하고 두 곡을
@@ -17,7 +23,7 @@
       (아이패드 홈화면 앱에서 새 워커가 잡히는 순간 화면이 한 번 더 깜빡이며
       멈춘 것처럼 보이던 원인) */
 
-var CACHE = "chocofun-english-v20";
+var CACHE = "chocofun-english-v21";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명). */
 var ASSETS = ["./manifest.webmanifest", "./icon-192.png",
