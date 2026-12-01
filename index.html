@@ -219,7 +219,7 @@ body.layer-open .ver-tag{opacity:0}
 
 .p-track{flex:1;min-width:0}
 .bars{display:flex;align-items:flex-end;gap:3px;height:13px;margin-bottom:5px}
-.bars i{display:block;width:4px;border-radius:3px;background:#c7e2f6}
+.bars i{display:block;width:4px;border-radius:3px;background:#cdeedd}
 .bars i:nth-child(1){height:5px}.bars i:nth-child(2){height:9px}.bars i:nth-child(3){height:7px}
 .bars i:nth-child(4){height:11px}.bars i:nth-child(5){height:6px}
 /* v18: 소리 막대는 height 대신 scaleY 로 — 프레임마다 레이아웃을 잡지 않는다 */
@@ -471,7 +471,7 @@ body.layer-open .ver-tag{opacity:0}
 .nt-chk{
   flex:none;width:20px;height:20px;margin-top:0;border-radius:7px;
   display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;
-  background:#fff;box-shadow:inset 0 0 0 1.8px #cfdff0, 0 2px 0 #e9f1fa;
+  background:#fff;box-shadow:inset 0 0 0 1.8px #e3d8c2, 0 2px 0 #f2ebdd;
   transition:transform .1s cubic-bezier(.34,1.6,.5,1), box-shadow .12s ease, background .15s ease;
 }
 .nt-chk .bx{line-height:1;transform:translateY(.5px)}
@@ -560,7 +560,7 @@ body.layer-open .ver-tag{opacity:0}
 .done-card{text-align:center;padding:8px 16px 16px;overflow:hidden}
 .done-card .deco1,.done-card .deco2{position:absolute;font-size:52px;opacity:.5;pointer-events:none;color:#ffdcd2}
 .done-card .deco1{top:2px;left:6px;transform:rotate(-16deg)}
-.done-card .deco2{bottom:60px;right:8px;transform:rotate(14deg);color:#d9e9ff}
+.done-card .deco2{bottom:60px;right:8px;transform:rotate(14deg);color:#d9ecdf}
 .done-art{position:relative;height:150px;display:grid;place-items:center;margin:2px 0 4px}
 .done-art::before{
   content:"";position:absolute;left:50%;top:52%;width:200px;height:200px;transform:translate(-50%,-50%);
@@ -596,10 +596,10 @@ body.layer-open .ver-tag{opacity:0}
 }
 .set-row input.emo{
   flex:none;width:38px;height:36px;text-align:center;font-size:17px;border-radius:11px;
-  border:1.5px solid #e6eefa;background:#fffdf7;padding:0;color:#33456e;font-family:inherit;
+  border:1.5px solid #efe8d8;background:#fffdf7;padding:0;color:#33456e;font-family:inherit;
 }
 .set-row input.tx{
-  flex:1 1 0;width:0;min-width:0;height:36px;border-radius:11px;border:1.5px solid #e6eefa;background:#fffdf7;
+  flex:1 1 0;width:0;min-width:0;height:36px;border-radius:11px;border:1.5px solid #efe8d8;background:#fffdf7;
   padding:0 9px;font-size:13.5px;font-weight:800;font-family:inherit;color:#2b3760;letter-spacing:-.3px;
 }
 .set-audio{
@@ -779,9 +779,9 @@ body.layer-open .ver-tag{opacity:0}
 .trk-nav{
   flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
   font-size:8px;font-weight:900;color:#a3814a;background:#fffaf0;
-  box-shadow:inset 0 0 0 1.4px #dcecfb, 0 1.5px 0 #e6f1fb;
+  box-shadow:inset 0 0 0 1.4px #f3ebdb, 0 1.5px 0 #f7f0e0;
 }
-.trk-nav:active{transform:translateY(1px);box-shadow:inset 0 0 0 1.4px #cfe6f9}
+.trk-nav:active{transform:translateY(1px);box-shadow:inset 0 0 0 1.4px #e5dcc4}
 /* v22: 🔁 전체 재생 — 한 곡이 끝나면 다음 곡으로 넘어가 끝없이 반복한다.
    트랙 줄(◀ 1 2 ▶) 오른쪽 끝에 붙여 카드 높이를 늘리지 않는다 */
 .rep{
@@ -789,7 +789,7 @@ body.layer-open .ver-tag{opacity:0}
   flex:none;margin-left:auto;height:20px;padding:0 7px 0 5px;border-radius:99px;
   display:inline-flex;align-items:center;gap:2px;
   font-size:9px;font-weight:900;letter-spacing:-.4px;color:#a3814a;background:#fffaf0;
-  box-shadow:inset 0 0 0 1.4px #dcecfb, 0 1.5px 0 #e6f1fb;
+  box-shadow:inset 0 0 0 1.4px #f3ebdb, 0 1.5px 0 #f7f0e0;
   transition:transform .1s ease, background .16s ease, color .16s ease, box-shadow .16s ease;
 }
 /* 아이 손가락이 닿기 쉽게 — 보이는 크기는 그대로, 누를 수 있는 높이만 조금 높인다
@@ -1569,9 +1569,9 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
 }
 .sp-tile .sp-tlab{font-size:clamp(12.5px,2.2vh,16px);font-weight:900;letter-spacing:-.35px}
 .sp-tile.native{
-  background:linear-gradient(168deg,#f6fefa 0%,#d7eefe 60%,#eef7ff 100%);
-  box-shadow:0 6px 0 #b7dcf5, 0 12px 22px rgba(180,145,105,.2), inset 0 2px 0 #fff;
-  color:#2f7f7d;
+  background:linear-gradient(168deg,#f6fefa 0%,#d9f4e8 60%,#f0fdf7 100%);
+  box-shadow:0 6px 0 #a9e3c9, 0 12px 22px rgba(150,180,150,.2), inset 0 2px 0 #fff;
+  color:#2f8a6b;
 }
 .sp-tile.mine{
   background:linear-gradient(168deg,#fff8f4 0%,#ffd8ca 60%,#fffaf6 100%);
@@ -1610,8 +1610,8 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
 .spk-row{
   position:relative;display:flex;flex-direction:column;gap:7px;margin:0;
   padding:8px 9px 9px;border-radius:20px;border:2px solid #fff;
-  background:linear-gradient(168deg,#ffffff,#f6fbff 62%,#fbf6ff);
-  box-shadow:0 3px 0 #e8f0fb, 0 6px 13px rgba(180,148,100,.1), inset 0 2px 0 #fff;
+  background:linear-gradient(168deg,#ffffff,#fbfdf4 62%,#fff7ee);
+  box-shadow:0 3px 0 #f1e8d6, 0 6px 13px rgba(180,148,100,.1), inset 0 2px 0 #fff;
   content-visibility:auto;contain-intrinsic-size:auto 104px;   /* 화면 밖 카드는 그리지 않는다 (iPad 스크롤) */
 }
 .spk-row.has{
@@ -1619,7 +1619,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
   box-shadow:0 3px 0 #f6e6bd, 0 6px 13px rgba(200,160,90,.12), inset 0 2px 0 #fff;
 }
 .spk-row.recing{
-  border-color:#ffd3e3;box-shadow:0 3px 0 #ffd3e3, 0 0 0 3px rgba(255,190,215,.38);
+  border-color:#ffd6c9;box-shadow:0 3px 0 #ffd6c9, 0 0 0 3px rgba(255,180,160,.38);
 }
 .spk-top{display:flex;align-items:center;gap:8px}
 .spk-pic{
@@ -1642,20 +1642,20 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
   flex:none;width:26px;height:26px;border-radius:9px;font-size:12.5px;line-height:1;
   display:inline-flex;align-items:center;justify-content:center;
   color:#c26a5c;background:linear-gradient(160deg,#fffaf7,#ffe9e0);
-  box-shadow:0 2px 0 #f5c6d8, inset 0 1px 0 #fff;
+  box-shadow:0 2px 0 #f0c3b4, inset 0 1px 0 #fff;
   transition:transform .1s ease, box-shadow .1s ease;
 }
-.spk-del:active{transform:translateY(2px);box-shadow:0 0 0 #f5c6d8}
+.spk-del:active{transform:translateY(2px);box-shadow:0 0 0 #f0c3b4}
 .spk-btns{display:flex;gap:6px}
 .spk-b{
   flex:1;min-width:0;height:34px;border-radius:13px;font-size:11.5px;font-weight:900;
   letter-spacing:-.3px;display:inline-flex;align-items:center;justify-content:center;gap:2px;
   white-space:nowrap;transition:transform .1s ease, box-shadow .1s ease;
 }
-.spk-b.hear{color:#2f7f7d;background:linear-gradient(168deg,#f6fefa,#d7eefe);box-shadow:0 3px 0 #b7dcf5, inset 0 2px 0 #fff}
+.spk-b.hear{color:#2f8a6b;background:linear-gradient(168deg,#f5fefa,#d3f3e5);box-shadow:0 3px 0 #a9e3c9, inset 0 2px 0 #fff}
 .spk-b.rec{color:#b85e4c;background:linear-gradient(168deg,#fff8f4,#ffd8ca);box-shadow:0 3px 0 #f5c2b4, inset 0 2px 0 #fff}
-.spk-b.mine{color:#6f5aa8;background:linear-gradient(168deg,#f8f3ff,#e9dcff);box-shadow:0 3px 0 #d8c9f2, inset 0 2px 0 #fff}
-.spk-b.mine.playing{color:#fff;background:linear-gradient(168deg,#bda6f0,#8f72d8);box-shadow:0 3px 0 #7659c0, inset 0 2px 0 rgba(255,255,255,.5)}
+.spk-b.mine{color:#2f88ad;background:linear-gradient(168deg,#f6fdff,#dff4fd);box-shadow:0 3px 0 #c9ecfa, inset 0 2px 0 #fff}
+.spk-b.mine.playing{color:#fff;background:linear-gradient(168deg,#8fd6ee,#3fa0c6);box-shadow:0 3px 0 #2f88ad, inset 0 2px 0 rgba(255,255,255,.5)}
 .spk-b:disabled{opacity:.45;filter:saturate(.4);background:#eef2f9;color:#9aa8c4;box-shadow:none}
 .spk-b:active{transform:translateY(2px)}
 .spk-empty{
@@ -1677,7 +1677,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
 /* 🗑️ 녹음 리셋 확인 — 실수로 다 지우지 않게 한 번 물어본다 */
 .spk-cf{
   position:absolute;inset:0;z-index:6;display:none;place-items:center;padding:18px;
-  background:rgba(46,62,102,.44);
+  background:rgba(76,62,50,.44);
 }
 .spk-cf.show{display:grid}
 .spk-cf-card{
