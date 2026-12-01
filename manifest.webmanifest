@@ -1,14 +1,14 @@
 {
   "name": "NAEUN'S CHOCOFUN ENGLISH",
   "short_name": "초코펀 영어",
-  "description": "엘사·안나와 함께하는 파닉스·영어 놀이",
+  "description": "피카츄·포켓몬 친구들과 함께하는 파닉스·영어 놀이",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#eaf6ff",
-  "theme_color": "#eaf6ff",
+  "background_color": "#fff8dc",
+  "theme_color": "#fff8dc",
   "icons": [
     {
       "src": "./icon-192.png",
