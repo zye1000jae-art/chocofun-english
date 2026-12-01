@@ -1798,7 +1798,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     </button>
   </section>
 </main>
-<span class="ver-tag" id="verTag" aria-hidden="true">v19</span>
+<span class="ver-tag" id="verTag" aria-hidden="true">v20</span>
 
 <!-- ============ 놀이 화면 ============ -->
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -2149,7 +2149,9 @@ function buzz(ms){ if(navigator.vibrate){ try{ navigator.vibrate(ms); }catch(e){
 
 /* ---- 영어 음성 (사전 녹음 mp3) ---- */
 var AURL = "./audio/en/";
-var AV = "13";
+/* v20: 따라 말하기 26문장만 천천히(Edge TTS rate -22%) 다시 녹음했다.
+   주소 뒤 ?v= 를 올려야 폰이 예전에 받아 둔 소리를 계속 틀지 않는다. */
+var AV = "20";
 /* 단독 HTML(파일 하나로 여는 사본)에서는 알파벳 이름 소리를 base64로 함께 담는다.
    라이브 앱에서는 비어 있어 늘 ./audio/en/ 파일을 받는다. */
 var AUDIO_B64 = {};
@@ -4419,7 +4421,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v19",
+  openBook: openBook, award: award, audio: audioEl, version: "v20",
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openSpkList: spkOpen, closeSpkList: spkClose,
   get recKeys(){ return Object.keys(RECS); },

@@ -1,6 +1,9 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v20 — 따라 말하기(쉐도잉) 26문장만 Edge TTS rate -22% 로 천천히 다시 녹음하고
+      소리 주소 ?v=20 으로 올렸습니다(알파벳·단어 소리는 그대로).
+
    v19 — 아이패드에서 "고쳐도 그대로"가 되던 진짜 이유를 고쳤습니다.
    ① 예전엔 화면(index.html)을 열 때마다 캐시부터 내줬다(cache-first).
       그런데 새 서비스워커가 설치될 때 미리 담아 두는 index.html 은 브라우저의
@@ -12,7 +15,7 @@
       (아이패드 홈화면 앱에서 새 워커가 잡히는 순간 화면이 한 번 더 깜빡이며
       멈춘 것처럼 보이던 원인) */
 
-var CACHE = "chocofun-english-v19";
+var CACHE = "chocofun-english-v20";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명). */
 var ASSETS = ["./manifest.webmanifest", "./icon-192.png",
