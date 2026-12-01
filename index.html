@@ -437,6 +437,17 @@ body.layer-open .ver-tag{opacity:0}
 .nt-top .src{font-size:10px;font-weight:800;color:#a3b0cb}
 .nt-item h3{margin:0 0 5px;font-size:13.5px;font-weight:900;letter-spacing:-.35px;color:#2b3760;word-break:keep-all}
 .nt-item ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+/* v20: 수업 알림 — "이번 수업에서 한 것"(읽기) / "가정 복습"(체크) 칸 나누기 */
+.nt-sec{
+  display:flex;align-items:center;gap:5px;margin:7px 0 4px;
+  font-size:10px;font-weight:900;letter-spacing:.02em;color:#a2b0ca;
+}
+.nt-sec::after{content:"";flex:1;height:1px;background:#f0f5fb}
+.nt-notes{margin:0;padding:0;list-style:none;display:grid;gap:3px}
+.nt-notes li{
+  font-size:12px;line-height:1.45;font-weight:700;color:#66789e;word-break:keep-all;
+}
+.nt-item > .nt-sec:first-of-type{margin-top:2px}
 .nt-item li{
   display:flex;align-items:flex-start;gap:7px;
   font-size:12.3px;line-height:1.5;font-weight:700;
@@ -1990,7 +2001,15 @@ function speakPool(){
   return SHADOWS.filter(function(s){ return scope === "az" || week.indexOf(s.l || "") >= 0; });
 }
 
-var NOTICES = [{"date": "2026-11-30", "source": "선생님 카톡", "title": "등원 준비물", "items": ["원 비치용 여벌옷 보내기", "전용 가방 제작 중 → 개인 가방에 필통(연필·지우개)과 파닉스 교재(첫날 배부)를 매번 챙기기", "화요일 첫 등원 시 아파트 출입카드 수령 (퇴원 시 반납)"]}, {"date": "2026-11-30", "source": "선생님 카톡", "title": "수업 & 복습 일정", "items": ["~12월 둘째 주: 알파벳 음가송을 수시로 들으며 음가 익히기", "12월 셋째 주~: 본격 교재 진도 시작", "숙제(다음 주 주말까지): Class5에서 A ~ I 알파벳 음가 익히기"]}, {"date": "2026-11-30", "source": "선생님 카톡", "title": "클래스5 숙제 진행 요일", "items": ["화요일 수업 이후 수요일 ~ 일요일 진행", "매일 짧게라도 음가송 듣고 소리 내어 연습하기"]}];
+var NOTICES = [{"date": "2026-12-01", "source": "선생님 카톡", "title": "12/1(화) 첫 정규 수업 알림",
+  "noteLabel": "이번 수업에서",
+  "note": ["🌤️ Greeting Time — 날씨·요일·월·계절 이야기",
+           "📚 Story Time — 이번 달 원서 《Who Stole the Cookies from the Cookie Jar?》 동물 이름 익히기 (점프 게임)",
+           "🔤 Phonics Time — 음가(Phonics Sound) 첫 시간, 교재 맛보기 시작"],
+  "itemsLabel": "가정 복습",
+  "items": ["스토리북 《Who Stole the Cookies》 음원 — 이동 중·집에서 들려주기",
+            "지난번 파닉스 음가송 꾸준히 들려주기"]},
+ {"date": "2026-11-30", "source": "선생님 카톡", "title": "등원 준비물", "items": ["원 비치용 여벌옷 보내기", "전용 가방 제작 중 → 개인 가방에 필통(연필·지우개)과 파닉스 교재(첫날 배부)를 매번 챙기기", "화요일 첫 등원 시 아파트 출입카드 수령 (퇴원 시 반납)"]}, {"date": "2026-11-30", "source": "선생님 카톡", "title": "수업 & 복습 일정", "items": ["~12월 둘째 주: 알파벳 음가송을 수시로 들으며 음가 익히기", "12월 셋째 주~: 본격 교재 진도 시작", "숙제(다음 주 주말까지): Class5에서 A ~ I 알파벳 음가 익히기"]}, {"date": "2026-11-30", "source": "선생님 카톡", "title": "클래스5 숙제 진행 요일", "items": ["화요일 수업 이후 수요일 ~ 일요일 진행", "매일 짧게라도 음가송 듣고 소리 내어 연습하기"]}];
 var SYLLABUS = {"month": "2026-12", "title": "12월 수업 계획", "bookLabel": "이달의 스토리북", "book": "Who Stole the Cookies from the Cookie Jar?", "weeks": [{"week": 1, "focus": "동물 이름 익히기", "lines": ["Mouse · Rabbit · Dog · Cat · Pig", "\"What animal is it?\" / \"It's a mouse!\""]}, {"week": 2, "focus": "누가 쿠키를 가져갔을까?", "lines": ["\"Who stole the cookies?\"", "\"I did!\" / \"Not me!\""]}, {"week": 3, "focus": "문장으로 묻고 답하기", "lines": ["\"Who stole the cookies from the cookie jar?\"", "\"OO stole the cookies!\" / \"Not me!\" / \"Then who?\""]}, {"week": 4, "focus": "너니? 나니? 주고받기", "lines": ["\"Is it you?\" / \"No, it's not me.\"", "\"Is it me?\" / \"Yes, it is!\""]}, {"week": 5, "focus": "🍕 Special Cooking Class · Let's Make a Pizza!", "lines": ["\"What do you want?\" / \"I want cheese.\"", "\"Put it on!\" / \"Let's make a pizza!\""], "cook": true}]};
 var TRACKS = [{"name": "phonics_AsaysAA_1", "mime": "audio/mpeg", "url": "./audio/phonics_1.mp3?v=10b"}];
 
@@ -4174,7 +4193,17 @@ function renderNotices(){
     html += '<div class="nt-item"><div class="nt-top"><span class="d">'+esc(noticeDate(n.date))+'</span>'
          +  (n.source ? '<span class="src">'+esc(n.source)+'</span>' : '')+'</div>'
          +  (n.title ? '<h3>'+esc(n.title)+'</h3>' : '');
+    /* v20: 수업 내용(읽기) — 체크 칸 없이 짧게 */
+    if(Array.isArray(n.note) && n.note.length){
+      html += '<div class="nt-sec">'+esc(n.noteLabel || "이번 수업에서")+'</div>'
+           +  '<ul class="nt-notes">' + n.note.map(function(t){
+                return '<li>'+esc(t)+'</li>';
+              }).join('') + '</ul>';
+    }
     if(Array.isArray(n.items) && n.items.length){
+      if(Array.isArray(n.note) && n.note.length){
+        html += '<div class="nt-sec">'+esc(n.itemsLabel || "가정 복습")+'</div>';
+      }
       html += '<ul>' + n.items.map(function(it, i){
         var k = nchkKey(n, i), on = !!NCHK[k];
         return '<li class="nt-li' + (on ? ' done' : '') + '">'
