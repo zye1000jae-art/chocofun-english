@@ -1,6 +1,6 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN). */
-var CACHE = "chocofun-english-v16";
+var CACHE = "chocofun-english-v17";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다 */
 var ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png",
               "./images/ui/friend-olaf.webp?v=16", "./images/ui/friend-olaf-sm.webp?v=16",
@@ -10,7 +10,10 @@ var ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png",
               "./images/ui/friend-sven-sm.webp?v=16", "./images/ui/friend-bruni-sm.webp?v=16",
               "./images/ui/game-match.webp?v=16", "./images/ui/game-listen.webp?v=16",
               "./images/ui/game-balloon.webp?v=16", "./images/ui/game-trace.webp?v=16",
-              "./images/ui/game-speak.webp?v=16"];
+              "./images/ui/game-speak.webp?v=16",
+              /* v17: 상단 버튼 4종(공지·계획·알파벳·쿠키) 미니 아이콘 */
+              "./images/ui/pill-notice.webp?v=17", "./images/ui/pill-plan.webp?v=17",
+              "./images/ui/pill-abc.webp?v=17", "./images/ui/pill-cookie.webp?v=17"];
 
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ASSETS); })
