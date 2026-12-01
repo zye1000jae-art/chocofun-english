@@ -1566,6 +1566,16 @@ body.layer-open :is(main, .bg) *{animation-play-state:paused !important}
   flex:none;font-size:9.5px;font-weight:900;color:#a5781f;background:#fff3cf;
   border-radius:99px;padding:2px 7px;white-space:nowrap;box-shadow:inset 0 0 0 1px #ffe6a8;
 }
+/* ✅ 녹음됨 배지 + 🗑️ 그 문장만 지우기 */
+.spk-tags{flex:none;display:flex;align-items:center;gap:4px}
+.spk-del{
+  flex:none;width:26px;height:26px;border-radius:9px;font-size:12.5px;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#c4677f;background:linear-gradient(160deg,#fff7fb,#ffe3ee);
+  box-shadow:0 2px 0 #f5c6d8, inset 0 1px 0 #fff;
+  transition:transform .1s ease, box-shadow .1s ease;
+}
+.spk-del:active{transform:translateY(2px);box-shadow:0 0 0 #f5c6d8}
 .spk-btns{display:flex;gap:6px}
 .spk-b{
   flex:1;min-width:0;height:34px;border-radius:13px;font-size:11.5px;font-weight:900;
@@ -1580,6 +1590,54 @@ body.layer-open :is(main, .bg) *{animation-play-state:paused !important}
 .spk-b:active{transform:translateY(2px)}
 .spk-empty{
   padding:26px 12px;text-align:center;font-size:12px;font-weight:800;color:#93a3c1;line-height:1.5;
+}
+/* 아래 두 버튼: 🗑️ 녹음 리셋 + 🎮 새 5문장 연습 */
+.sh-foot.spk-foot{display:flex;gap:8px;align-items:stretch}
+.sh-foot.spk-foot .ok{flex:1 1 auto;min-width:0;padding:0 6px}
+.spk-reset{
+  flex:none;height:46px;padding:0 13px;border-radius:16px;
+  font-size:13px;font-weight:900;letter-spacing:-.3px;white-space:nowrap;
+  display:none;align-items:center;justify-content:center;gap:3px;
+  color:#b8577f;background:linear-gradient(160deg,#fff7fb,#ffe4ef);
+  box-shadow:0 4px 0 #f3bcd3, 0 8px 16px rgba(230,150,180,.18), inset 0 2px 0 #fff;
+  transition:transform .1s ease, box-shadow .1s ease;
+}
+.spk-reset.show{display:inline-flex}
+.spk-reset:active{transform:translateY(3px);box-shadow:0 1px 0 #f3bcd3}
+/* 🗑️ 녹음 리셋 확인 — 실수로 다 지우지 않게 한 번 물어본다 */
+.spk-cf{
+  position:absolute;inset:0;z-index:6;display:none;place-items:center;padding:18px;
+  background:rgba(46,62,102,.44);
+}
+.spk-cf.show{display:grid}
+.spk-cf-card{
+  width:100%;max-width:292px;padding:17px 15px 13px;border-radius:24px;border:3px solid #fff;
+  text-align:center;background:linear-gradient(170deg,#ffffff 0%,#fdf6fb 58%,#f6efff 100%);
+  box-shadow:0 16px 34px rgba(40,60,110,.3), inset 0 3px 0 #fff;
+  transform:translateY(10px) scale(.94);transition:transform .2s cubic-bezier(.34,1.55,.5,1);
+}
+.spk-cf.show .spk-cf-card{transform:none}
+.spk-cf-ic{display:block;font-size:29px;line-height:1;margin-bottom:5px}
+.spk-cf-msg{
+  margin:0 0 13px;font-size:13.5px;font-weight:900;color:#3d5180;
+  letter-spacing:-.3px;line-height:1.45;word-break:keep-all;
+}
+.spk-cf-msg b{color:#d1567f}
+.spk-cf-btns{display:flex;gap:8px}
+.spk-cf-b{
+  flex:1;min-width:0;height:44px;border-radius:15px;font-size:13.5px;font-weight:900;
+  letter-spacing:-.3px;white-space:nowrap;transition:transform .1s ease, box-shadow .1s ease;
+}
+.spk-cf-b.no{color:#6b7c9e;background:linear-gradient(168deg,#ffffff,#eef2fb);box-shadow:0 3px 0 #dfe7f5, inset 0 2px 0 #fff}
+.spk-cf-b.yes{color:#fff;background:linear-gradient(168deg,#ff9fbe,#f0638f 62%,#e04e7c);box-shadow:0 3px 0 #c8406c, inset 0 2px 0 rgba(255,255,255,.5)}
+.spk-cf-b:active{transform:translateY(2px)}
+@media (max-width:380px){
+  .sh-foot.spk-foot .ok{font-size:13.5px}
+  .spk-reset{font-size:11.5px;padding:0 9px}
+  .spk-done{font-size:9px;padding:2px 5px}
+  .spk-del{width:23px;height:23px;font-size:11.5px;border-radius:8px}
+  .spk-txt b{font-size:12.5px}
+  .spk-cf-b{font-size:12.5px}
 }
 @media (min-width:700px){
   .spk-grid{grid-template-columns:repeat(3,1fr);gap:10px}
@@ -1790,7 +1848,21 @@ body.layer-open :is(main, .bg) *{animation-play-state:paused !important}
       <button class="sh-close" id="spkX" type="button" aria-label="닫기">✕</button>
     </div>
     <div class="sh-body" id="spkList"></div>
-    <div class="sh-foot"><button class="ok" id="spkGame" type="button">🎮 새 5문장 연습</button></div>
+    <div class="sh-foot spk-foot">
+      <button class="spk-reset" id="spkReset" type="button">🗑️ 녹음 리셋</button>
+      <button class="ok" id="spkGame" type="button">🎮 새 5문장 연습</button>
+    </div>
+  </div>
+  <!-- 🗑️ 녹음 리셋 확인 — 아이가 실수로 다 지우지 않게 한 번 물어본다 -->
+  <div class="spk-cf" id="spkConfirm" role="alertdialog" aria-modal="true" aria-labelledby="spkCfMsg">
+    <div class="spk-cf-card">
+      <span class="spk-cf-ic" aria-hidden="true">🗑️</span>
+      <p class="spk-cf-msg" id="spkCfMsg">저장된 내 목소리 <b id="spkCfN">0</b>개를 모두 지울까요?</p>
+      <div class="spk-cf-btns">
+        <button class="spk-cf-b no" id="spkCfNo" type="button">취소</button>
+        <button class="spk-cf-b yes" id="spkCfYes" type="button">모두 지우기</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -2036,7 +2108,7 @@ function buzz(ms){ if(navigator.vibrate){ try{ navigator.vibrate(ms); }catch(e){
 
 /* ---- 영어 음성 (사전 녹음 mp3) ---- */
 var AURL = "./audio/en/";
-var AV = "12";
+var AV = "13";
 /* 단독 HTML(파일 하나로 여는 사본)에서는 알파벳 이름 소리를 base64로 함께 담는다.
    라이브 앱에서는 비어 있어 늘 ./audio/en/ 파일을 받는다. */
 var AUDIO_B64 = {};
@@ -3135,6 +3207,18 @@ function speakCleanup(){
   clearTimeout(speakMineTimer);
   if(speakMine){ try{ speakMine.pause(); }catch(e){} }
 }
+/* 보관함에서 지운 문장이 지금 놀이 화면의 문장이면 '내 목소리'를 놓고
+   큰 마이크 대기 화면으로 되돌린다 (지운 녹음이 화면에 남지 않게). */
+function speakDropMine(key){
+  if(!G || G.key !== "speak" || !G.items || !G.items[G.idx]) return;
+  if(G.status === "rec") return;                       /* 녹음 중이면 건드리지 않는다 */
+  if(key && key !== "sh_" + G.items[G.idx].id) return;  /* 다른 문장을 지운 거면 그대로 */
+  clearTimeout(speakMineTimer);
+  if(speakMine){ try{ speakMine.pause(); }catch(e){} }
+  if(speakMineUrl){ try{ URL.revokeObjectURL(speakMineUrl); }catch(e){} }
+  speakMine = null; speakMineUrl = null;
+  if(G.status === "done" || G.status === "cmp"){ G.status = "idle"; renderSpeakStage(); }
+}
 function speakSetMine(blob){
   if(speakMine){ try{ speakMine.pause(); }catch(e){} }
   if(speakMineUrl){ try{ URL.revokeObjectURL(speakMineUrl); }catch(e){} }
@@ -3428,12 +3512,50 @@ function recSave(key, blob){
     });
   });
 }
+/* 🗑️ 녹음 하나를 보관함에서 지운다 — 그 문장만 🎙️ 말하기 상태로 돌아간다 */
+function recDelete(key){
+  if(!key) return Promise.resolve(false);
+  delete RECS[key];
+  if(spkAudioKey === key) spkStopAudio();      /* 지금 듣고 있던 그 목소리면 멈춘다 */
+  speakDropMine(key);                          /* 놀이 화면이 그 문장이면 마이크 대기로 */
+  return recOpen().then(function(ok){
+    if(!ok) return false;                      /* 보관함이 없는 곳은 메모리에서만 지운다 */
+    return new Promise(function(resolve){
+      try{
+        var tx = RDB.db.transaction(RDB_STORE, "readwrite");
+        tx.objectStore(RDB_STORE).delete(key);
+        tx.oncomplete = function(){ resolve(true); };
+        tx.onerror = function(){ resolve(false); };
+        tx.onabort = function(){ resolve(false); };
+      }catch(e){ resolve(false); }
+    });
+  });
+}
+/* 🗑️ 녹음 리셋 — 보관함을 통째로 비운다 (recs 스토어 clear) */
+function recClearAll(){
+  RECS = {};
+  spkStopAudio();
+  speakDropMine("");
+  return recOpen().then(function(ok){
+    if(!ok) return false;
+    return new Promise(function(resolve){
+      try{
+        var tx = RDB.db.transaction(RDB_STORE, "readwrite");
+        tx.objectStore(RDB_STORE).clear();
+        tx.oncomplete = function(){ resolve(true); };
+        tx.onerror = function(){ resolve(false); };
+        tx.onabort = function(){ resolve(false); };
+      }catch(e){ resolve(false); }
+    });
+  });
+}
 
 /* ================= 📋 따라 말하기 문장 목록 =================
    교재 순서(A→Z) 26문장을 한눈에. 줄마다 🔊 원어민 듣기 · 🎙️ 말하기(녹음이 있으면 🔄 다시 녹음) · ▶️ 내 목소리.
    🎙️/🔄 를 누르면 목록을 닫고 그 문장이 맨 위에 뜬 큰 마이크 화면으로 넘어가 녹음한다.
    여기서 녹음한 것도 놀이 화면에서 녹음한 것과 같은 보관함(RECS/IndexedDB)을 쓴다. */
 var spkOv = $("#spkOv"), spkListEl = $("#spkList"), spkMetaEl = $("#spkMeta");
+var spkResetBtn = $("#spkReset"), spkCfEl = $("#spkConfirm"), spkCfNEl = $("#spkCfN");
 var spkAudio = null, spkAudioUrl = "", spkAudioTimer = 0, spkAudioKey = "";
 
 function spkCount(){
@@ -3451,7 +3573,8 @@ function spkRowsHTML(){
       +   '<div class="spk-top">'
       +     '<span class="spk-pic">' + sentPicHtml(it, true) + '</span>'
       +     '<span class="spk-txt"><b>' + esc(it.en) + '</b><i>' + esc(it.ko) + '</i></span>'
-      +     (has ? '<span class="spk-done">✅ 녹음됨</span>' : '')
+      +     (has ? '<span class="spk-tags"><span class="spk-done">✅ 녹음됨</span>'
+                 + '<button class="spk-del" type="button" data-act="del" aria-label="이 문장 녹음 지우기" title="이 문장 녹음 지우기">🗑️</button></span>' : '')
       +   '</div>'
       +   '<div class="spk-btns">'
       +     '<button class="spk-b hear" type="button" data-act="hear">🔊 듣기</button>'
@@ -3464,7 +3587,9 @@ function spkRowsHTML(){
   return html;
 }
 function spkPaint(){
-  if(spkMetaEl) spkMetaEl.textContent = "교재 순서 A→Z · " + SHADOWS.length + "문장 · 녹음 " + spkCount() + "개";
+  var n = spkCount();
+  if(spkMetaEl) spkMetaEl.textContent = "교재 순서 A→Z · " + SHADOWS.length + "문장 · 녹음 " + n + "개";
+  if(spkResetBtn) spkResetBtn.classList.toggle("show", n > 0);   /* 녹음이 있을 때만 리셋 버튼 */
   if(!spkListEl) return;
   var sc = spkListEl.scrollTop;
   var note = '<p class="spk-note">🔊 로 듣고, 🎙️ 를 누르면 큰 마이크 화면에서 따라 말해요. 녹음은 이 기기에 저장돼요.</p>';
@@ -3484,7 +3609,50 @@ function spkOpen(){
 }
 function spkClose(){
   spkStopAudio();                                   /* 원어민 목소리·미리 듣기 정지 */
+  spkCfClose();                                     /* 리셋 확인 팝업이 떠 있으면 함께 닫기 */
   spkOv.classList.remove("show");
+}
+/* 🗑️ 그 문장 녹음만 지우고 🎙️ 말하기로 되돌린다 (목록과 카운트 즉시 갱신) */
+function spkDelete(key){
+  if(!key || !RECS[key]) return;
+  blip(false);
+  recDelete(key).then(function(){
+    spkPaint();
+    toast("그 문장 녹음을 지웠어요 🗑️");
+  });
+}
+/* 🗑️ 녹음 리셋 — 바로 지우지 않고 한 번 묻는다 */
+function spkAskReset(){
+  var n = spkCount();
+  if(!n || !spkCfEl) return;
+  if(spkCfNEl) spkCfNEl.textContent = String(n);
+  blip(true);
+  spkCfEl.classList.add("show");
+  hOpenLayer("spkreset");
+  var c = $("#spkCfNo");
+  if(c){ try{ c.focus({preventScroll:true}); }catch(e){} }
+}
+/* 확인 팝업만 닫기 (뒤로가기 칸은 hCloseLayer 가 되돌린다) */
+function spkCfHide(){ if(spkCfEl) spkCfEl.classList.remove("show"); }
+/* 확인 팝업을 닫으면서 열 때 쌓은 뒤로가기 칸도 함께 되돌린다 */
+function spkCfClose(){
+  if(!spkCfEl || !spkCfEl.classList.contains("show")) return;
+  spkCfHide();
+  var i = HS.indexOf("spkreset");
+  if(i >= 0){
+    HS.splice(i, 1);
+    hQueue(function(next){ hBackStep(next); });
+  }
+}
+/* 모두 지우기 — 보관함을 비우고 목록·카운트를 바로 갱신 */
+function spkResetAll(){
+  var n = spkCount();
+  blip(true);
+  spkCfClose();
+  recClearAll().then(function(ok){
+    spkPaint();
+    toast(ok ? "녹음 " + n + "개를 모두 지웠어요 🗑️" : "녹음을 모두 지웠어요 🗑️");
+  });
 }
 /* 원어민 목소리 — 200ms 여유를 두고 재생 (앞소리 잘림 방지) */
 function spkHear(i){
@@ -3576,7 +3744,7 @@ function speakRoundFrom(startIdx){
 
 $("#stList").addEventListener("click", function(){ if(G && G.key === "speak") spkOpen(); });
 if(spkListEl) spkListEl.addEventListener("click", function(e){
-  var b = e.target.closest(".spk-b");
+  var b = e.target.closest(".spk-b,.spk-del");
   if(!b) return;
   var row = b.closest(".spk-row");
   if(!row) return;
@@ -3585,8 +3753,13 @@ if(spkListEl) spkListEl.addEventListener("click", function(e){
   var act = b.getAttribute("data-act");
   if(act === "hear"){ spkHear(i); return; }
   if(act === "mine"){ spkPlayMine(key); return; }
+  if(act === "del"){ spkDelete(key); return; }      /* 🗑️ 그 문장 녹음만 지우기 */
   if(act === "rec"){ spkStartInGame(i); return; }   /* 목록을 닫고 큰 마이크 화면으로 */
 });
+if(spkResetBtn) spkResetBtn.addEventListener("click", function(){ spkAskReset(); });
+if($("#spkCfNo")) $("#spkCfNo").addEventListener("click", function(){ blip(false); spkCfClose(); });
+if($("#spkCfYes")) $("#spkCfYes").addEventListener("click", function(){ spkResetAll(); });
+if(spkCfEl) spkCfEl.addEventListener("click", function(e){ if(e.target === spkCfEl){ blip(false); spkCfClose(); } });
 if(spkOv) spkOv.addEventListener("click", function(e){ if(e.target === spkOv){ blip(false); hCloseLayer("spklist"); } });
 $("#spkX").addEventListener("click", function(){ blip(false); hCloseLayer("spklist"); });
 $("#spkGame").addEventListener("click", function(){
@@ -3997,6 +4170,7 @@ function closeNow(name){
   if(name === "plan"){ closePlan(); return; }
   if(name === "abc"){ closeAbc(); return; }
   if(name === "spklist"){ spkClose(); return; }
+  if(name === "spkreset"){ spkCfHide(); return; }   /* 🗑️ 리셋 확인 팝업만 닫기 */
   if(name === "tpop"){
     if(tpopClose){ var f = tpopClose; tpopClose = null; f(); }
     else { var tp = $("#tpop"); if(tp) tp.classList.remove("show"); }
@@ -4067,7 +4241,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v14",
+  openBook: openBook, award: award, audio: audioEl, version: "v15",
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openSpkList: spkOpen, closeSpkList: spkClose,
   get recKeys(){ return Object.keys(RECS); },
