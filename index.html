@@ -418,13 +418,31 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(90,169,230,.5);outli
 .nt-item h3{margin:0 0 5px;font-size:13.5px;font-weight:900;letter-spacing:-.35px;color:#2b3760;word-break:keep-all}
 .nt-item ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
 .nt-item li{
-  position:relative;padding-left:12px;font-size:12.3px;line-height:1.5;font-weight:700;
+  display:flex;align-items:flex-start;gap:7px;
+  font-size:12.3px;line-height:1.5;font-weight:700;
   color:#5b6f96;word-break:keep-all;
 }
-.nt-item li::before{
-  content:"";position:absolute;left:2px;top:7px;width:4.5px;height:4.5px;border-radius:50%;
-  background:#9ecbf0;
+/* 공지 항목마다 누르는 완료 체크 칸 */
+.nt-chk{
+  flex:none;width:20px;height:20px;margin-top:0;border-radius:7px;
+  display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;
+  background:#fff;box-shadow:inset 0 0 0 1.8px #cfdff0, 0 2px 0 #e9f1fa;
+  transition:transform .1s cubic-bezier(.34,1.6,.5,1), box-shadow .12s ease, background .15s ease;
 }
+.nt-chk .bx{line-height:1;transform:translateY(.5px)}
+.nt-chk:active{transform:scale(.9)}
+.nt-li.done .nt-chk{
+  background:linear-gradient(160deg,#8ee3b0,#45c98a);
+  box-shadow:inset 0 0 0 1.8px #45c98a, 0 2px 0 #b9ebd2;
+}
+.nt-tx{flex:1;min-width:0}
+.nt-li.done{opacity:.72}
+.nt-li.done .nt-tx{
+  color:#98a8c4;text-decoration:line-through;text-decoration-color:#d3e0f2;text-decoration-thickness:1.5px;
+}
+.pill .n.done{background:linear-gradient(160deg,#8ee3b0,#45c98a);box-shadow:0 2px 0 #35ab6d;font-size:10.5px}
+/* 진행 배지(1/8)가 글자를 덮지 않게 공지 버튼에 자리만 내준다 */
+.pill-notice.prog{padding-right:26px}
 .nt-empty{
   display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
   padding:16px 12px;border-radius:18px;background:#fff;
@@ -1498,6 +1516,17 @@ body.layer-open :is(main, .bg) *{animation-play-state:paused !important}
   box-shadow:0 4px 0 #e2981e, 0 8px 16px rgba(230,160,60,.3), inset 0 2px 0 rgba(255,255,255,.6);
 }
 .sp-next:active{transform:translateY(3px);box-shadow:0 1px 0 #e2981e}
+/* 녹음 뒤: 세 번째 버튼 — 같은 문장을 다시 녹음하러 큰 마이크 화면으로 */
+.sp-again{
+  width:100%;max-width:440px;height:clamp(44px,6.8vh,56px);border-radius:22px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font-size:clamp(13px,2.2vh,16px);font-weight:900;letter-spacing:-.35px;color:#2e815c;
+  background:linear-gradient(168deg,#f2fff9 0%,#cdf4e0 60%,#ecfff6 100%);
+  box-shadow:0 5px 0 #a5dfc0, 0 10px 18px rgba(90,175,140,.2), inset 0 2px 0 #fff;
+  transition:transform .11s cubic-bezier(.34,1.6,.5,1), box-shadow .11s ease;
+}
+.sp-again .ick{font-size:1.12em;line-height:1}
+.sp-again:active{transform:translateY(4px) scale(.98);box-shadow:0 1px 0 #a5dfc0}
 
 /* ---------- 📋 따라 말하기 문장 목록 ----------
    교재 순서(A→Z) 26문장. 문장마다 🔊 듣기 · 🎙️ 말하기/🔄 다시 녹음 · ▶️ 내 목소리. */
@@ -1582,6 +1611,7 @@ body.layer-open :is(main, .bg) *{animation-play-state:paused !important}
   .sp-tile .sp-ico{width:92px;font-size:44px}
   .sp-tile .sp-tlab{font-size:18px}
   .sp-next{height:64px;font-size:19px;border-radius:22px}
+  .sp-again{height:60px;font-size:18px;border-radius:26px}
 }
 </style>
 </head>
@@ -3197,7 +3227,9 @@ function renderSpeakStage(){
       + '  <button class="sp-tile mine" id="shMine" type="button">'
       + '    <span class="sp-ico">▶️</span><span class="sp-tlab">내 목소리</span></button>'
       + '</div>'
-      + '<p class="sp-tip" id="shTip">내 목소리도 들어 봐요!</p>';
+      + '<button class="sp-again" id="shAgain" type="button">'
+      + '  <span class="ick" aria-hidden="true">🔄</span>다시 녹음</button>'
+      + '<p class="sp-tip" id="shTip">내 목소리를 들어 보거나, 다시 녹음해 봐요!</p>';
   }else{
     html =
         '<button class="sp-bigwrap" id="shRec" type="button" aria-label="따라 말하기 녹음">'
@@ -3213,6 +3245,7 @@ function renderSpeakStage(){
   var st = $("#shStop"); if(st) st.addEventListener("click", function(){ speakRecStop(); blip(false); });
   var h2 = $("#shHear2"); if(h2) h2.addEventListener("click", function(){ speakHearNative(); });
   var mn = $("#shMine"); if(mn) mn.addEventListener("click", function(){ speakPlayMine(); });
+  var ag = $("#shAgain"); if(ag) ag.addEventListener("click", function(){ blip(true); speakRerecord(); });
   var nx = $("#shNext"); if(nx) nx.addEventListener("click", speakNext);
 }
 function speakHearNative(){
@@ -3220,6 +3253,22 @@ function speakHearNative(){
   if(speakMine){ try{ speakMine.pause(); speakMine.currentTime = 0; }catch(e){} }  /* 내 목소리와 겹치지 않게 */
   sayLater("sh_" + G.items[G.idx].id, 200);   /* 녹음 직후엔 200ms 쉬었다 재생 (앞소리 잘림 방지) */
   blip(true);
+}
+/* 🔄 다시 녹음 — 같은 문장을 그대로 두고 큰 3D 마이크 대기 화면으로 돌아간다.
+   원어민 소리를 한 번 들려준 뒤 마이크를 누르면 새로 녹음되고,
+   보관함의 같은 키(sh_<문장ID>)에 덮어쓰여 저장된다. */
+function speakRerecord(){
+  if(!G || G.done || G.status === "rec") return;
+  var it = G.items && G.items[G.idx];
+  if(!it) return;
+  stopSay();
+  clearTimeout(speakMineTimer);
+  if(speakMine){ try{ speakMine.pause(); speakMine.currentTime = 0; }catch(e){} }
+  G.status = "idle";
+  renderSpeakStage();
+  var t = $("#shTip");
+  if(t) t.textContent = "다시 녹음! 마이크를 눌러요 🎙️";
+  say("sh_" + it.id);            /* 원어민 소리를 한 번 더 듣고 */
 }
 function speakNoMic(msg){
   if(!G) return;
@@ -3382,10 +3431,9 @@ function recSave(key, blob){
 
 /* ================= 📋 따라 말하기 문장 목록 =================
    교재 순서(A→Z) 26문장을 한눈에. 줄마다 🔊 원어민 듣기 · 🎙️ 말하기(녹음이 있으면 🔄 다시 녹음) · ▶️ 내 목소리.
+   🎙️/🔄 를 누르면 목록을 닫고 그 문장이 맨 위에 뜬 큰 마이크 화면으로 넘어가 녹음한다.
    여기서 녹음한 것도 놀이 화면에서 녹음한 것과 같은 보관함(RECS/IndexedDB)을 쓴다. */
 var spkOv = $("#spkOv"), spkListEl = $("#spkList"), spkMetaEl = $("#spkMeta");
-var spkRecording = "";         /* 지금 녹음 중인 문장 키 */
-var spkMIC = null;             /* {stream, rec, timer} */
 var spkAudio = null, spkAudioUrl = "", spkAudioTimer = 0, spkAudioKey = "";
 
 function spkCount(){
@@ -3398,9 +3446,8 @@ function spkRowsHTML(){
   SHADOWS.forEach(function(it, i){
     var key = "sh_" + it.id;
     var has = !!RECS[key];
-    var rec = (spkRecording === key);
     html +=
-        '<div class="spk-row' + (has ? " has" : "") + (rec ? " recing" : "") + '" data-key="' + key + '" data-i="' + i + '">'
+        '<div class="spk-row' + (has ? " has" : "") + '" data-key="' + key + '" data-i="' + i + '">'
       +   '<div class="spk-top">'
       +     '<span class="spk-pic">' + sentPicHtml(it, true) + '</span>'
       +     '<span class="spk-txt"><b>' + esc(it.en) + '</b><i>' + esc(it.ko) + '</i></span>'
@@ -3409,8 +3456,8 @@ function spkRowsHTML(){
       +   '<div class="spk-btns">'
       +     '<button class="spk-b hear" type="button" data-act="hear">🔊 듣기</button>'
       +     '<button class="spk-b rec' + (has ? ' again' : '') + '" type="button" data-act="rec">'
-      +       (rec ? '⏹️ 그만' : (has ? '🔄 다시 녹음' : '🎙️ 말하기')) + '</button>'
-      +     '<button class="spk-b mine" type="button" data-act="mine"' + (has && !rec ? '' : ' disabled') + '>▶️ 내 목소리</button>'
+      +       (has ? '🔄 다시 녹음' : '🎙️ 말하기') + '</button>'
+      +     '<button class="spk-b mine" type="button" data-act="mine"' + (has ? '' : ' disabled') + '>▶️ 내 목소리</button>'
       +   '</div>'
       + '</div>';
   });
@@ -3420,7 +3467,7 @@ function spkPaint(){
   if(spkMetaEl) spkMetaEl.textContent = "교재 순서 A→Z · " + SHADOWS.length + "문장 · 녹음 " + spkCount() + "개";
   if(!spkListEl) return;
   var sc = spkListEl.scrollTop;
-  var note = '<p class="spk-note">🔊 로 듣고, 🎙️ 로 따라 말해요. 녹음은 이 기기에 저장돼요.</p>';
+  var note = '<p class="spk-note">🔊 로 듣고, 🎙️ 를 누르면 큰 마이크 화면에서 따라 말해요. 녹음은 이 기기에 저장돼요.</p>';
   if(RDB.tried && !RDB.ok) note += '<p class="spk-note warn">이 브라우저에는 녹음 보관함이 없어서, 앱으로 열면 녹음이 저장돼요.</p>';
   spkListEl.innerHTML = note + '<div class="spk-grid">' + spkRowsHTML() + '</div>';
   spkListEl.scrollTop = sc;
@@ -3436,8 +3483,7 @@ function spkOpen(){
   blip(true);
 }
 function spkClose(){
-  spkStopMic();                                     /* 녹음 중이면 멈추고 저장한다 */
-  spkStopAudio();
+  spkStopAudio();                                   /* 원어민 목소리·미리 듣기 정지 */
   spkOv.classList.remove("show");
 }
 /* 원어민 목소리 — 200ms 여유를 두고 재생 (앞소리 잘림 방지) */
@@ -3495,82 +3541,39 @@ function spkPlayMine(key){
   }, 200);
   blip(true);
 }
-function spkStopMic(){
-  var m = spkMIC;
-  spkMIC = null;
-  spkRecording = "";
-  if(!m) return;
-  clearTimeout(m.timer);
-  try{ if(m.rec && m.rec.state === "recording") m.rec.stop(); }catch(e){}
-  if(m.stream && m.stream.getTracks){
-    m.stream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} });
-  }
-}
-function spkRecStart(key){
-  var md = navigator.mediaDevices;
-  if(!md || !md.getUserMedia || !window.MediaRecorder){
-    toast("이 브라우저에서는 녹음이 안 돼요. 엄마·아빠 폰 크롬에서 해 봐요!");
-    return;
-  }
+/* 📋 문장 목록에서 🎙️ 말하기 / 🔄 다시 녹음 → 목록을 닫고, 그 문장이 맨 위에 뜬
+   큰 3D 마이크 화면으로 넘어간다. 원어민 소리를 한 번 들려주고 마이크를 기다린다. */
+function spkStartInGame(i){
+  var it = SHADOWS[i];
+  if(!it) return;
   spkStopAudio(); stopSay();
-  md.getUserMedia({audio:true}).then(function(stream){
-    if(!spkOv.classList.contains("show")){
-      try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
-      return;
-    }
-    var mime = "";
-    try{
-      var cands = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
-      if(window.MediaRecorder && MediaRecorder.isTypeSupported){
-        for(var i = 0; i < cands.length; i++){
-          if(MediaRecorder.isTypeSupported(cands[i])){ mime = cands[i]; break; }
-        }
-      }
-    }catch(e){}
-    var mr;
-    try{
-      mr = mime ? new MediaRecorder(stream, {mimeType:mime}) : new MediaRecorder(stream);
-    }catch(e){
-      try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(err){}
-      toast("녹음을 시작할 수 없어요 😢 다시 해 볼까요?");
-      return;
-    }
-    var chunks = [];
-    mr.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
-    mr.onerror = function(){ spkStopMic(); toast("녹음이 중간에 멈췄어요. 다시 해 볼까요?"); };
-    mr.onstop = function(){
-      var type = mr.mimeType || mime || "audio/webm";
-      var blob = new Blob(chunks, {type:type});
-      spkMIC = null; spkRecording = "";
-      if(!blob.size){ spkPaint(); return; }
-      recSave(key, blob).then(function(saved){
-        spkPaint();
-        chime(); buzz(18);
-        toast(saved ? "내 목소리 저장 완료! ▶️ 언제든 들어 봐요" : "녹음했어요! (이 브라우저에는 저장되지 않아요)");
-      });
-    };
-    spkMIC = {stream:stream, rec:mr, timer:0};
-    spkRecording = key;
-    try{ mr.start(); }
-    catch(e){
-      toast("녹음을 시작할 수 없어요 😢 다시 해 볼까요?");
-      spkStopMic(); spkPaint();
-      return;
-    }
-    spkPaint();
-    if(!spkMIC) return;
-    spkMIC.timer = setTimeout(spkStopMic, 6000);     /* 6초 뒤 자동 종료 */
-  }).catch(function(err){
-    var nm = (err && err.name) || "";
-    if(nm === "NotAllowedError" || nm === "SecurityError"){
-      toast("마이크를 허락해 주세요! 주소창 옆 🔒 → 마이크 [허용]");
-    }else if(nm === "NotFoundError" || nm === "DevicesNotFoundError"){
-      toast("마이크를 찾을 수 없어요. 이어폰 마이크를 꽂아 봐 주세요!");
-    }else{
-      toast("마이크를 켤 수 없어요. 잠시 뒤 다시 해 볼까요?");
-    }
-  });
+  if(speakMine){ try{ speakMine.pause(); }catch(e){} }
+  spkOv.classList.remove("show");
+  hCloseLayer("spklist");
+  blip(true);
+  setTimeout(function(){ speakRoundFrom(i); }, 460);   /* 시트가 닫히는 동안 기다렸다 넘어간다 */
 }
+/* 고른 문장부터 5문장: 교재 순서대로 이어지고, 끝에 닿으면 처음 문장으로 돌아간다 */
+function speakRoundFrom(startIdx){
+  var chosen = SHADOWS[startIdx];
+  if(!chosen) return;
+  if(!G || G.key !== "speak"){
+    openGame("speak");
+    if(!G || G.key !== "speak") return;
+  }
+  var pool = speakPool(), pos = -1, k = 0;
+  for(k = 0; k < pool.length; k++){ if(pool[k].id === chosen.id){ pos = k; break; } }
+  var seq = (pos >= 0) ? pool.slice(pos + 1).concat(pool.slice(0, pos)) : pool.slice();
+  var items = [chosen];
+  for(k = 0; k < seq.length && items.length < 5; k++) items.push(seq[k]);
+  G.qid = 0; G.idx = 0; G.items = items; G.status = "idle";
+  G.score = 0; G.done = false;
+  G.total = items.length || 1;
+  G.progTotal = G.total; G.progDone = 0;
+  renderProg();
+  showSpeak();                     /* 원어민 소리 1회 → 큰 마이크 대기 */
+}
+
 $("#stList").addEventListener("click", function(){ if(G && G.key === "speak") spkOpen(); });
 if(spkListEl) spkListEl.addEventListener("click", function(e){
   var b = e.target.closest(".spk-b");
@@ -3582,10 +3585,7 @@ if(spkListEl) spkListEl.addEventListener("click", function(e){
   var act = b.getAttribute("data-act");
   if(act === "hear"){ spkHear(i); return; }
   if(act === "mine"){ spkPlayMine(key); return; }
-  if(act === "rec"){
-    if(spkRecording){ spkStopMic(); return; }     /* 녹음 중이면 먼저 멈춘다 */
-    spkRecStart(key);
-  }
+  if(act === "rec"){ spkStartInGame(i); return; }   /* 목록을 닫고 큰 마이크 화면으로 */
 });
 if(spkOv) spkOv.addEventListener("click", function(e){ if(e.target === spkOv){ blip(false); hCloseLayer("spklist"); } });
 $("#spkX").addEventListener("click", function(){ blip(false); hCloseLayer("spklist"); });
@@ -3797,15 +3797,42 @@ function noticeDate(iso){
   var wd = ["일","월","화","수","목","금","토"][d.getDay()];
   return (+m[2]) + "월 " + (+m[3]) + "일 (" + wd + ")";
 }
+/* 공지 항목 완료 체크 — 준비물을 챙겼는지 항목마다 누르고, localStorage 에 남긴다 */
+var KEY_NCHK = "chocofun.noticeChecks.v1";
+var NCHK = load(KEY_NCHK, {});
+if(!NCHK || typeof NCHK !== "object" || Array.isArray(NCHK)) NCHK = {};
+function nchkKey(n, i){ return (n && n.date ? n.date : "") + "|" + (n && n.title ? n.title : "") + "|" + i; }
+function nchkSave(){ save(KEY_NCHK, NCHK); }
+function nchkStats(){
+  var total = 0, done = 0;
+  (Array.isArray(NOTICES) ? NOTICES : []).forEach(function(n){
+    if(!n || !n.date || !Array.isArray(n.items)) return;
+    n.items.forEach(function(it, i){ total++; if(NCHK[nchkKey(n, i)]) done++; });
+  });
+  return {total: total, done: done};
+}
+/* 홈 화면 📢 공지 배지: 남은 만큼 3/9, 다 챙기면 ✅ */
+function noticeBadge(){
+  var elCountN = $("#noticeCount");
+  if(!elCountN) return;
+  var st = nchkStats();
+  if(!st.total){ elCountN.hidden = true; var b0 = $("#noticeBtn"); if(b0) b0.classList.remove("prog"); return; }
+  elCountN.hidden = false;
+  var all = st.done >= st.total;
+  elCountN.textContent = all ? "✅" : (st.done + "/" + st.total);
+  elCountN.classList.toggle("done", all);
+  var btn = $("#noticeBtn");
+  if(btn) btn.classList.add("prog");
+}
 function renderNotices(){
-  var elBodyN = $("#noticeBody"), elMetaN = $("#noticeMeta"), elCountN = $("#noticeCount");
+  var elBodyN = $("#noticeBody"), elMetaN = $("#noticeMeta");
   var list = (Array.isArray(NOTICES) ? NOTICES : []).filter(function(n){ return n && n.date; });
   list.sort(function(a, b){ return String(b.date).localeCompare(String(a.date)); });
   if(!list.length){
     elMetaN.textContent = "알림장";
-    elCountN.hidden = true;
     elBodyN.innerHTML = '<div class="nt-empty"><span class="ic">📮</span>'
       + '<p>선생님 공지를 보내 주시면<br>여기에 한눈에 정리해 드려요!</p></div>';
+    noticeBadge();
     return;
   }
   var html = "";
@@ -3814,15 +3841,48 @@ function renderNotices(){
          +  (n.source ? '<span class="src">'+esc(n.source)+'</span>' : '')+'</div>'
          +  (n.title ? '<h3>'+esc(n.title)+'</h3>' : '');
     if(Array.isArray(n.items) && n.items.length){
-      html += '<ul>' + n.items.map(function(it){ return '<li>'+esc(it)+'</li>'; }).join('') + '</ul>';
+      html += '<ul>' + n.items.map(function(it, i){
+        var k = nchkKey(n, i), on = !!NCHK[k];
+        return '<li class="nt-li' + (on ? ' done' : '') + '">'
+             +   '<button class="nt-chk" type="button" data-k="' + esc(k) + '" role="checkbox"'
+             +     ' aria-checked="' + (on ? 'true' : 'false') + '" aria-label="다 챙겼어요">'
+             +     '<span class="bx" aria-hidden="true">' + (on ? '✔' : '') + '</span></button>'
+             +   '<span class="nt-tx">' + esc(it) + '</span>'
+             + '</li>';
+      }).join('') + '</ul>';
     }
     html += '</div>';
   });
   elBodyN.innerHTML = html;
-  elMetaN.textContent = list.length + "건 · " + noticeDate(list[0].date);
-  elCountN.textContent = list.length;
-  elCountN.hidden = false;
+  var st = nchkStats();
+  elMetaN.textContent = list.length + "건 · " + noticeDate(list[0].date)
+    + (st.total ? " · 챙긴 것 " + st.done + "/" + st.total : "");
+  noticeBadge();
 }
+/* 체크 칸 누르기 — 저장하고, 그 자리에서 완료 모습으로 바꾼다 */
+(function(){
+  var body = $("#noticeBody");
+  if(!body) return;
+  body.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest(".nt-chk") : null;
+    if(!b) return;
+    var k = b.getAttribute("data-k") || "";
+    if(!k) return;
+    var before = nchkStats();
+    if(NCHK[k]) delete NCHK[k]; else NCHK[k] = true;
+    var on = !!NCHK[k];
+    nchkSave();
+    b.setAttribute("aria-checked", on ? "true" : "false");
+    var bx = b.querySelector(".bx"); if(bx) bx.textContent = on ? "✔" : "";
+    var li = b.closest(".nt-li"); if(li) li.classList.toggle("done", on);
+    noticeBadge();
+    var after = nchkStats();
+    var meta = $("#noticeMeta");
+    if(meta && after.total) meta.textContent = meta.textContent.replace(/챙긴 것 \d+\/\d+$/, "챙긴 것 " + after.done + "/" + after.total);
+    if(on){ blip(true); buzz(14); if(after.total && after.done >= after.total && before.done < before.total){ chime(); toast("준비물 다 챙겼어요! ✅"); } }
+    else blip(false);
+  });
+})();
 function renderPlan(){
   var elBodyP = $("#planBody"), elMetaP = $("#planMeta"), elTitleP = $("#planTitle");
   var w = (SYLLABUS && Array.isArray(SYLLABUS.weeks)) ? SYLLABUS.weeks : [];
@@ -4007,7 +4067,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v13",
+  openBook: openBook, award: award, audio: audioEl, version: "v14",
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openSpkList: spkOpen, closeSpkList: spkClose,
   get recKeys(){ return Object.keys(RECS); },
