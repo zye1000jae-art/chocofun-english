@@ -1,6 +1,11 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v24 — 놀이 아이콘 5종·Class5·상단 알약 미니 아이콘을 포켓몬과 어울리는
+      귀엽고 중성적인 3D 토이/클레이 톤(크림 옐로우·민트·스카이·코랄)으로 전면 교체.
+      카드 배경·보더·그림자·배지에 남아 있던 차가운 겨울왕국 블루/핑크/라벤더를
+      따뜻한 포켓몬 팔레트로 정돈했습니다.
+
    v23 — 겨울왕국 → 포켓몬스터 에디션. 쿠키 모으기를 걷어내고 티니핑 한글과 같은
       60마리 포켓몬 도감을 넣었습니다. 놀이를 한 판 끝낼 때마다 아직 도감에 없는
       포켓몬 한 마리가 반짝이며 찾아오고, ⚡ 포켓몬 버튼으로 60칸 도감을 엽니다.
@@ -17,7 +22,7 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v23";
+var CACHE = "chocofun-english-v24";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
    포켓몬 60마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
@@ -26,18 +31,18 @@ var ASSETS = ["./manifest.webmanifest", "./icon-192.png",
               /* v20: MUSIC 카드의 두 곡 — 오프라인에서도 그대로 들을 수 있게 미리 담아 둔다 */
               "./audio/phonics_1.mp3?v=10b", "./audio/who_stole_the_cookie-1.mp3?v=20",
               /* v23: 오프닝 피카츄 · 곡 카드 그림 · 상단 도감 버튼 · 친구 줄 */
-              "./images/ui/splash-pika.webp?v=23", "./images/ui/pill-poke.webp?v=23",
+              "./images/ui/splash-pika.webp?v=23", "./images/ui/pill-poke.webp?v=24",
               "./images/ui/scene-pika.webp?v=23", "./images/ui/scene-eevee.webp?v=23",
               "./images/ui/poke-pika-sm.webp?v=23", "./images/ui/poke-eevee-sm.webp?v=23",
               "./images/ui/poke-jigg-sm.webp?v=23", "./images/ui/poke-snorlax-sm.webp?v=23",
               "./images/ui/poke-piplup-sm.webp?v=23",
-              "./images/ui/class5.webp?v=16", "./images/ui/book.webp?v=16",
-              "./images/ui/game-match.webp?v=16", "./images/ui/game-listen.webp?v=16",
-              "./images/ui/game-balloon.webp?v=16", "./images/ui/game-trace.webp?v=16",
-              "./images/ui/game-speak.webp?v=16",
+              "./images/ui/class5.webp?v=24", "./images/ui/book.webp?v=16",
+              "./images/ui/game-match.webp?v=24", "./images/ui/game-listen.webp?v=24",
+              "./images/ui/game-balloon.webp?v=24", "./images/ui/game-trace.webp?v=24",
+              "./images/ui/game-speak.webp?v=24",
               /* v17: 상단 버튼 4종(공지·계획·알파벳) 미니 아이콘 */
-              "./images/ui/pill-notice.webp?v=17", "./images/ui/pill-plan.webp?v=17",
-              "./images/ui/pill-abc.webp?v=17",
+              "./images/ui/pill-notice.webp?v=24", "./images/ui/pill-plan.webp?v=24",
+              "./images/ui/pill-abc.webp?v=24",
               /* v23: 첫 도감에 바로 보이는 대표 포켓몬 몇 마리 */
               "./images/pokemon/25.webp?v=23", "./images/pokemon/133.webp?v=23",
               "./images/pokemon/39.webp?v=23", "./audio/poke/25.mp3?v=23"];
