@@ -2509,7 +2509,8 @@ function setScene(i){
     elScene.setAttribute("src", src);
     elScene.setAttribute("alt", t.alt || "");
     elScene.classList.remove("swap");
-    if(elScene.offsetWidth >= 0) elScene.classList.add("swap");
+    void elScene.offsetWidth;          /* 애니메이션을 처음부터 다시 틀기 위해 한 번 다시 그린다 */
+    elScene.classList.add("swap");
   }
 }
 /* v22: 🔁 전체 재생 토글 — 켜면 바로 재생, 끄면 지금 곡까지만 듣고 멈춘다 */
