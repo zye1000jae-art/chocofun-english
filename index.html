@@ -1838,7 +1838,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     <div class="grid" id="grid"></div>
   </section>
 </main>
-<span class="ver-tag" id="verTag" aria-hidden="true">v26</span>
+<span class="ver-tag" id="verTag" aria-hidden="true">v27</span>
 
 <!-- ============ 놀이 화면 ============ -->
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -2045,34 +2045,33 @@ function speakPool(){
 
 var NOTICES = [{"id": "n20261202", "date": "2026-12-02", "source": "선생님 카톡", "title": "금요일까지 Class5 숙제",
   "legacy": ["12/2(수) 선생님 알림"], "map": [0],
-  "points": ["금요일(12/5) 수업 전까지 Class5 숙제를 끝내 주세요.",
-             "알파벳 음가를 충분히 듣고 따라 하며 익히는 숙제예요."],
-  "items": ["금요일 수업 전까지 Class5 숙제 완료"]},
+  "points": ["이번 주 Class5 숙제는 알파벳 음가 듣고 따라 하며 익히기"],
+  "items": ["금요일(12/5) 수업 전까지 Class5 숙제 완료하기"]},
  {"id": "n20261201", "date": "2026-12-01", "source": "선생님 카톡", "title": "첫 정규 수업에서 배운 것",
   "legacy": ["12/1(화) 첫 정규 수업 알림"], "map": [0, 1],
-  "points": ["Greeting Time — 날씨·요일·월·계절 이야기",
-             "Story Time — 《Who Stole the Cookies from the Cookie Jar?》 동물 이름 익히기",
-             "Phonics Time — 음가 첫 시간, 교재 맛보기"],
-  "items": ["스토리북 《Who Stole the Cookies》 음원 — 이동 중·집에서 들려주기",
-            "지난번 파닉스 음가송 꾸준히 들려주기"]},
+  "points": ["Greeting Time — 날씨·요일·계절 이야기하기",
+             "Story Time — 동물 이름 익히기",
+             "Phonics Time — 음가 시작하기"],
+  "items": ["스토리북 음원 들려주기",
+            "파닉스 음가송 들려주기"]},
  {"id": "n20261130a", "date": "2026-11-30", "source": "선생님 카톡", "title": "등원 준비물",
   "legacy": ["등원 준비물"], "map": [0, 1, 2],
-  "points": ["전용 가방을 제작 중이라, 그 전까지는 개인 가방으로 등원해요.",
-             "파닉스 교재는 첫날 배부돼요.",
-             "아파트 출입카드는 첫 등원 때 받고, 퇴원할 때 반납해요."],
-  "items": ["원 비치용 여벌옷 보내기",
-            "개인 가방에 필통(연필·지우개)·파닉스 교재 챙기기",
-            "화요일 첫 등원 시 아파트 출입카드 받기"]},
+  "points": ["전용 가방 나오기 전까지 개인 가방으로 등원하기",
+             "파닉스 교재는 첫날 받기",
+             "출입카드 첫 등원 때 받기 · 퇴원할 때 반납하기"],
+  "items": ["여벌옷 보내기",
+            "필통·파닉스 교재 챙기기",
+            "첫 등원 때 출입카드 받기"]},
  {"id": "n20261130b", "date": "2026-11-30", "source": "선생님 카톡", "title": "수업 · 복습 일정",
   "legacy": ["수업 & 복습 일정"], "map": [2],
-  "points": ["~12월 둘째 주 — 알파벳 음가송을 수시로 들으며 음가 익히기",
-             "12월 셋째 주부터 — 본격 교재 진도 시작"],
-  "items": ["다음 주 주말까지 Class5에서 A~I 알파벳 음가 익히기"]},
+  "points": ["12월 둘째 주까지 — 음가송 들으며 음가 익히기",
+             "12월 셋째 주부터 — 교재 진도 시작하기"],
+  "items": ["다음 주 주말까지 A~I 음가 익히기"]},
  {"id": "n20261130c", "date": "2026-11-30", "source": "선생님 카톡", "title": "Class5 숙제 진행 요일",
   "legacy": ["클래스5 숙제 진행 요일"], "map": [0, 1],
-  "points": ["숙제는 화요일 수업 뒤 수요일~일요일에 진행해요."],
+  "points": ["숙제는 수요일~일요일에 진행하기"],
   "items": ["수요일~일요일 사이 Class5 숙제 하기",
-            "매일 짧게라도 음가송 듣고 소리 내어 연습하기"]}];
+            "매일 음가송 듣고 따라 하기"]}];
 var SYLLABUS = {"month": "2026-12", "title": "12월 수업 계획", "bookLabel": "이달의 스토리북", "book": "Who Stole the Cookies from the Cookie Jar?", "weeks": [{"week": 1, "focus": "동물 이름 익히기", "lines": ["Mouse · Rabbit · Dog · Cat · Pig", "\"What animal is it?\" / \"It's a mouse!\""]}, {"week": 2, "focus": "누가 쿠키를 가져갔을까?", "lines": ["\"Who stole the cookies?\"", "\"I did!\" / \"Not me!\""]}, {"week": 3, "focus": "문장으로 묻고 답하기", "lines": ["\"Who stole the cookies from the cookie jar?\"", "\"OO stole the cookies!\" / \"Not me!\" / \"Then who?\""]}, {"week": 4, "focus": "너니? 나니? 주고받기", "lines": ["\"Is it you?\" / \"No, it's not me.\"", "\"Is it me?\" / \"Yes, it is!\""]}, {"week": 5, "focus": "🍕 Special Cooking Class · Let's Make a Pizza!", "lines": ["\"What do you want?\" / \"I want cheese.\"", "\"Put it on!\" / \"Let's make a pizza!\""], "cook": true}]};
 var TRACKS = [
   {"name": "phonics_AsaysAA_1", "mime": "audio/mpeg", "url": "./audio/phonics_1.mp3?v=10b",
@@ -4725,7 +4724,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v26",
+  openBook: openBook, award: award, audio: audioEl, version: "v27",
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openGear: openGear, closeGear: closeGear,
   get childName(){ return CHILD; },
