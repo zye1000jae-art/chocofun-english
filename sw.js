@@ -1,6 +1,12 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v26 — 📢 선생님 공지를 같은 규격으로 정돈했습니다. 모든 카드가 [날짜 배지 + 출처 칩]
+      / 한 줄 제목 / 📌 핵심 안내(짧은 요약 불릿) / ✅ 챙길 일(체크 목록) 순서로 같고,
+      카드 여백·섹션 높이·불릿 간격·체크 정렬을 픽셀 단위로 맞췄습니다.
+      체크 저장 키(chocofun.noticeChecks.v1)는 그대로 두되 카드 id 로 옮겨, 제목이
+      바뀌어도 이전에 체크한 것이 사라지지 않습니다.
+
    v25 — 📢 선생님 공지 맨 위에 12/2(수) 알림 추가. 금요일(12/5) 수업 전까지
       클래스5 숙제 완료(알파벳 음가 충분히 듣고 따라 하기)를 챙길 일 맨 앞에 두고
       완료 체크·홈 배지(0/11)에 함께 세도록 했습니다.
@@ -26,7 +32,7 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v25";
+var CACHE = "chocofun-english-v26";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
    포켓몬 60마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,

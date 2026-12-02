@@ -440,36 +440,50 @@ body.layer-open .ver-tag{opacity:0}
   .abc-t{min-height:64px;border-radius:18px}
 }
 
-/* 공지 */
+/* 공지 — v26 규격: 헤더 20px · 제목 한 줄 20px · 섹션 18px · 불릿 17px · 체크 20px */
 .nt-item{
-  position:relative;margin-bottom:8px;padding:10px 12px 11px;border-radius:18px;
+  position:relative;margin:0 0 10px;padding:12px 13px 13px;border-radius:18px;
   background:#fff;box-shadow:0 2px 9px rgba(180,145,105,.09), inset 0 0 0 1.5px #f8f2e6;
 }
 .nt-item:last-child{margin-bottom:2px}
-.nt-top{display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}
-.nt-top .d{font-size:10.5px;font-weight:900;color:#c25a45;background:#fff0ea;padding:2px 8px;border-radius:99px}
-.nt-top .src{font-size:10px;font-weight:800;color:#a3b0cb}
-.nt-item h3{margin:0 0 5px;font-size:13.5px;font-weight:900;letter-spacing:-.35px;color:#2b3760;word-break:keep-all}
-.nt-item ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
-/* v20: 수업 알림 — "이번 수업에서 한 것"(읽기) / "가정 복습"(체크) 칸 나누기 */
+/* 헤더: 날짜 배지와 출처 칩은 둘 다 높이 20px — 카드마다 위아래가 같은 자리에 놓인다 */
+.nt-head{display:flex;align-items:center;gap:6px;height:20px}
+.nt-head .d{
+  display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:99px;
+  font-size:10.5px;font-weight:900;line-height:1;letter-spacing:-.2px;color:#c25a45;
+  background:#fff0ea;font-variant-numeric:tabular-nums;
+}
+.nt-head .src{
+  display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:99px;
+  font-size:10px;font-weight:800;line-height:1;letter-spacing:-.2px;color:#93a1bd;
+  background:#f4f7fc;box-shadow:inset 0 0 0 1px #eaf0f9;
+}
+/* 제목은 어느 카드든 딱 한 줄 — 길면 … 로 줄인다 */
+.nt-t{
+  margin:7px 0 0;font-size:14px;font-weight:900;line-height:20px;letter-spacing:-.45px;
+  color:#2b3760;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+/* 섹션 이름 — 아이콘·글자·헤어라인이 카드마다 같은 높이(18px)·같은 여백 */
 .nt-sec{
-  display:flex;align-items:center;gap:5px;margin:7px 0 4px;
-  font-size:10px;font-weight:900;letter-spacing:.02em;color:#a2b0ca;
+  display:flex;align-items:center;gap:5px;height:18px;margin:9px 0 5px;
+  font-size:10.5px;font-weight:900;letter-spacing:-.1px;color:#9dabc6;
 }
-.nt-sec::after{content:"";flex:1;height:1px;background:#f0f5fb}
-.nt-notes{margin:0;padding:0;list-style:none;display:grid;gap:3px}
-.nt-notes li{
-  font-size:12px;line-height:1.45;font-weight:700;color:#66789e;word-break:keep-all;
+.nt-sec .e{font-size:10.5px;line-height:1;font-weight:400;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.nt-sec::after{content:"";flex:1;height:1px;background:#eef3fa}
+/* 📌 핵심 안내 — 1~3줄 요약 불릿, 점 하나로 통일 */
+.nt-points{margin:0;padding:0;list-style:none;display:grid;gap:3px}
+.nt-points li{
+  position:relative;padding-left:11px;
+  font-size:12.3px;line-height:17px;font-weight:700;color:#66789e;word-break:keep-all;
 }
-.nt-item > .nt-sec:first-of-type{margin-top:2px}
-.nt-item li{
-  display:flex;align-items:flex-start;gap:7px;
-  font-size:12.3px;line-height:1.5;font-weight:700;
-  color:#5b6f96;word-break:keep-all;
+.nt-points li::before{
+  content:"";position:absolute;left:2px;top:6.5px;width:4px;height:4px;border-radius:50%;background:#cbd9ea;
 }
-/* 공지 항목마다 누르는 완료 체크 칸 */
+/* ✅ 챙길 일 — 체크 칸(20px)의 중심을 첫 줄(17px) 중심에 -1.5px 로 맞춘다 */
+.nt-items{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.nt-li{display:flex;align-items:flex-start;font-size:12.3px;line-height:17px;font-weight:700;color:#5b6f96}
 .nt-chk{
-  flex:none;width:20px;height:20px;margin-top:0;border-radius:7px;
+  flex:none;width:20px;height:20px;margin:-1.5px 8px 0 0;border-radius:7px;
   display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;
   background:#fff;box-shadow:inset 0 0 0 1.8px #e3d8c2, 0 2px 0 #f2ebdd;
   transition:transform .1s cubic-bezier(.34,1.6,.5,1), box-shadow .12s ease, background .15s ease;
@@ -480,7 +494,7 @@ body.layer-open .ver-tag{opacity:0}
   background:linear-gradient(160deg,#8ee3b0,#45c98a);
   box-shadow:inset 0 0 0 1.8px #45c98a, 0 2px 0 #b9ebd2;
 }
-.nt-tx{flex:1;min-width:0}
+.nt-tx{flex:1;min-width:0;word-break:keep-all}
 .nt-li.done{opacity:.72}
 .nt-li.done .nt-tx{
   color:#98a8c4;text-decoration:line-through;text-decoration-color:#d3e0f2;text-decoration-thickness:1.5px;
@@ -1824,7 +1838,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     <div class="grid" id="grid"></div>
   </section>
 </main>
-<span class="ver-tag" id="verTag" aria-hidden="true">v25</span>
+<span class="ver-tag" id="verTag" aria-hidden="true">v26</span>
 
 <!-- ============ 놀이 화면 ============ -->
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -2029,21 +2043,36 @@ function speakPool(){
   return SHADOWS.filter(function(s){ return scope === "az" || week.indexOf(s.l || "") >= 0; });
 }
 
-var NOTICES = [{"date": "2026-12-02", "source": "선생님 카톡", "title": "12/2(수) 선생님 알림",
-  "noteLabel": "이번 알림",
-  "note": ["금요일(12/5) 수업 전까지 클래스5 숙제를 끝낼 수 있도록 가정에서 협조 부탁드려요 😊",
-           "이번 숙제는 알파벳 음가 인지를 완성하는 과정 — 충분히 듣고 따라 하며 익혀요 💛"],
-  "itemsLabel": "금요일까지 챙길 일",
-  "items": ["금요일 수업 전까지 Class5 숙제 완료 (알파벳 음가 충분히 듣고 따라 하기)"]},
- {"date": "2026-12-01", "source": "선생님 카톡", "title": "12/1(화) 첫 정규 수업 알림",
-  "noteLabel": "이번 수업에서",
-  "note": ["🌤️ Greeting Time — 날씨·요일·월·계절 이야기",
-           "📚 Story Time — 이번 달 원서 《Who Stole the Cookies from the Cookie Jar?》 동물 이름 익히기 (점프 게임)",
-           "🔤 Phonics Time — 음가(Phonics Sound) 첫 시간, 교재 맛보기 시작"],
-  "itemsLabel": "가정 복습",
+var NOTICES = [{"id": "n20261202", "date": "2026-12-02", "source": "선생님 카톡", "title": "금요일까지 Class5 숙제",
+  "legacy": ["12/2(수) 선생님 알림"], "map": [0],
+  "points": ["금요일(12/5) 수업 전까지 Class5 숙제를 끝내 주세요.",
+             "알파벳 음가를 충분히 듣고 따라 하며 익히는 숙제예요."],
+  "items": ["금요일 수업 전까지 Class5 숙제 완료"]},
+ {"id": "n20261201", "date": "2026-12-01", "source": "선생님 카톡", "title": "첫 정규 수업에서 배운 것",
+  "legacy": ["12/1(화) 첫 정규 수업 알림"], "map": [0, 1],
+  "points": ["Greeting Time — 날씨·요일·월·계절 이야기",
+             "Story Time — 《Who Stole the Cookies from the Cookie Jar?》 동물 이름 익히기",
+             "Phonics Time — 음가 첫 시간, 교재 맛보기"],
   "items": ["스토리북 《Who Stole the Cookies》 음원 — 이동 중·집에서 들려주기",
             "지난번 파닉스 음가송 꾸준히 들려주기"]},
- {"date": "2026-11-30", "source": "선생님 카톡", "title": "등원 준비물", "items": ["원 비치용 여벌옷 보내기", "전용 가방 제작 중 → 개인 가방에 필통(연필·지우개)과 파닉스 교재(첫날 배부)를 매번 챙기기", "화요일 첫 등원 시 아파트 출입카드 수령 (퇴원 시 반납)"]}, {"date": "2026-11-30", "source": "선생님 카톡", "title": "수업 & 복습 일정", "items": ["~12월 둘째 주: 알파벳 음가송을 수시로 들으며 음가 익히기", "12월 셋째 주~: 본격 교재 진도 시작", "숙제(다음 주 주말까지): Class5에서 A ~ I 알파벳 음가 익히기"]}, {"date": "2026-11-30", "source": "선생님 카톡", "title": "클래스5 숙제 진행 요일", "items": ["화요일 수업 이후 수요일 ~ 일요일 진행", "매일 짧게라도 음가송 듣고 소리 내어 연습하기"]}];
+ {"id": "n20261130a", "date": "2026-11-30", "source": "선생님 카톡", "title": "등원 준비물",
+  "legacy": ["등원 준비물"], "map": [0, 1, 2],
+  "points": ["전용 가방을 제작 중이라, 그 전까지는 개인 가방으로 등원해요.",
+             "파닉스 교재는 첫날 배부돼요.",
+             "아파트 출입카드는 첫 등원 때 받고, 퇴원할 때 반납해요."],
+  "items": ["원 비치용 여벌옷 보내기",
+            "개인 가방에 필통(연필·지우개)·파닉스 교재 챙기기",
+            "화요일 첫 등원 시 아파트 출입카드 받기"]},
+ {"id": "n20261130b", "date": "2026-11-30", "source": "선생님 카톡", "title": "수업 · 복습 일정",
+  "legacy": ["수업 & 복습 일정"], "map": [2],
+  "points": ["~12월 둘째 주 — 알파벳 음가송을 수시로 들으며 음가 익히기",
+             "12월 셋째 주부터 — 본격 교재 진도 시작"],
+  "items": ["다음 주 주말까지 Class5에서 A~I 알파벳 음가 익히기"]},
+ {"id": "n20261130c", "date": "2026-11-30", "source": "선생님 카톡", "title": "Class5 숙제 진행 요일",
+  "legacy": ["클래스5 숙제 진행 요일"], "map": [0, 1],
+  "points": ["숙제는 화요일 수업 뒤 수요일~일요일에 진행해요."],
+  "items": ["수요일~일요일 사이 Class5 숙제 하기",
+            "매일 짧게라도 음가송 듣고 소리 내어 연습하기"]}];
 var SYLLABUS = {"month": "2026-12", "title": "12월 수업 계획", "bookLabel": "이달의 스토리북", "book": "Who Stole the Cookies from the Cookie Jar?", "weeks": [{"week": 1, "focus": "동물 이름 익히기", "lines": ["Mouse · Rabbit · Dog · Cat · Pig", "\"What animal is it?\" / \"It's a mouse!\""]}, {"week": 2, "focus": "누가 쿠키를 가져갔을까?", "lines": ["\"Who stole the cookies?\"", "\"I did!\" / \"Not me!\""]}, {"week": 3, "focus": "문장으로 묻고 답하기", "lines": ["\"Who stole the cookies from the cookie jar?\"", "\"OO stole the cookies!\" / \"Not me!\" / \"Then who?\""]}, {"week": 4, "focus": "너니? 나니? 주고받기", "lines": ["\"Is it you?\" / \"No, it's not me.\"", "\"Is it me?\" / \"Yes, it is!\""]}, {"week": 5, "focus": "🍕 Special Cooking Class · Let's Make a Pizza!", "lines": ["\"What do you want?\" / \"I want cheese.\"", "\"Put it on!\" / \"Let's make a pizza!\""], "cook": true}]};
 var TRACKS = [
   {"name": "phonics_AsaysAA_1", "mime": "audio/mpeg", "url": "./audio/phonics_1.mp3?v=10b",
@@ -4263,12 +4292,33 @@ function noticeDate(iso){
   var wd = ["일","월","화","수","목","금","토"][d.getDay()];
   return (+m[2]) + "월 " + (+m[3]) + "일 (" + wd + ")";
 }
-/* 공지 항목 완료 체크 — 준비물을 챙겼는지 항목마다 누르고, localStorage 에 남긴다 */
+/* 공지 항목 완료 체크 — 챙길 일을 눌러 지우고 localStorage 에 남긴다.
+   v26: 카드마다 고정 id 를 두고 `id|번호` 로 저장한다. 예전 키(`날짜|제목|번호`)는
+   nchkMigrate 가 새 키로 옮긴 뒤 지우므로, 제목이 바뀌어도 체크가 사라지지 않는다. */
 var KEY_NCHK = "chocofun.noticeChecks.v1";
 var NCHK = load(KEY_NCHK, {});
 if(!NCHK || typeof NCHK !== "object" || Array.isArray(NCHK)) NCHK = {};
-function nchkKey(n, i){ return (n && n.date ? n.date : "") + "|" + (n && n.title ? n.title : "") + "|" + i; }
+function nchkKey(n, i){ return (n && n.id ? n.id : (n && n.date ? n.date : "")) + "|" + i; }
 function nchkSave(){ save(KEY_NCHK, NCHK); }
+function nchkMigrate(){
+  var changed = false;
+  (Array.isArray(NOTICES) ? NOTICES : []).forEach(function(n){
+    if(!n || !n.id || !Array.isArray(n.legacy)) return;
+    var map = Array.isArray(n.map) ? n.map : [];
+    n.legacy.forEach(function(oldTitle){
+      map.forEach(function(oi, i){
+        if(typeof oi !== "number" || oi < 0) return;
+        var ok = (n.date || "") + "|" + oldTitle + "|" + oi, nk = nchkKey(n, i);
+        if(!Object.prototype.hasOwnProperty.call(NCHK, ok)) return;
+        if(!NCHK[nk]) NCHK[nk] = true;
+        delete NCHK[ok];
+        changed = true;
+      });
+    });
+  });
+  if(changed) nchkSave();
+}
+nchkMigrate();
 function nchkStats(){
   var total = 0, done = 0;
   (Array.isArray(NOTICES) ? NOTICES : []).forEach(function(n){
@@ -4290,6 +4340,11 @@ function noticeBadge(){
   var btn = $("#noticeBtn");
   if(btn) btn.classList.add("prog");
 }
+/* v26: 모든 카드가 같은 순서·같은 규격 — [날짜 배지 + 출처 칩] / 한 줄 제목 /
+   📌 핵심 안내(짧은 불릿) / ✅ 챙길 일(체크 목록) */
+function ntSec(icon, label){
+  return '<div class="nt-sec"><span class="e" aria-hidden="true">' + icon + '</span>' + label + '</div>';
+}
 function renderNotices(){
   var elBodyN = $("#noticeBody"), elMetaN = $("#noticeMeta");
   var list = (Array.isArray(NOTICES) ? NOTICES : []).filter(function(n){ return n && n.date; });
@@ -4303,29 +4358,28 @@ function renderNotices(){
   }
   var html = "";
   list.forEach(function(n){
-    html += '<div class="nt-item"><div class="nt-top"><span class="d">'+esc(noticeDate(n.date))+'</span>'
-         +  (n.source ? '<span class="src">'+esc(n.source)+'</span>' : '')+'</div>'
-         +  (n.title ? '<h3>'+esc(n.title)+'</h3>' : '');
-    /* v20: 수업 내용(읽기) — 체크 칸 없이 짧게 */
-    if(Array.isArray(n.note) && n.note.length){
-      html += '<div class="nt-sec">'+esc(n.noteLabel || "이번 수업에서")+'</div>'
-           +  '<ul class="nt-notes">' + n.note.map(function(t){
-                return '<li>'+esc(t)+'</li>';
-              }).join('') + '</ul>';
+    var pts = Array.isArray(n.points) ? n.points : [];
+    var its = Array.isArray(n.items) ? n.items : [];
+    html += '<div class="nt-item">'
+         +   '<div class="nt-head"><span class="d">' + esc(noticeDate(n.date)) + '</span>'
+         +     (n.source ? '<span class="src">' + esc(n.source) + '</span>' : '')
+         +   '</div>'
+         +   '<h3 class="nt-t">' + esc(n.title || "") + '</h3>';
+    if(pts.length){
+      html += ntSec("📌", "핵심 안내")
+           +  '<ul class="nt-points">' + pts.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
     }
-    if(Array.isArray(n.items) && n.items.length){
-      if(Array.isArray(n.note) && n.note.length){
-        html += '<div class="nt-sec">'+esc(n.itemsLabel || "가정 복습")+'</div>';
-      }
-      html += '<ul>' + n.items.map(function(it, i){
-        var k = nchkKey(n, i), on = !!NCHK[k];
-        return '<li class="nt-li' + (on ? ' done' : '') + '">'
-             +   '<button class="nt-chk" type="button" data-k="' + esc(k) + '" role="checkbox"'
-             +     ' aria-checked="' + (on ? 'true' : 'false') + '" aria-label="다 챙겼어요">'
-             +     '<span class="bx" aria-hidden="true">' + (on ? '✔' : '') + '</span></button>'
-             +   '<span class="nt-tx">' + esc(it) + '</span>'
-             + '</li>';
-      }).join('') + '</ul>';
+    if(its.length){
+      html += ntSec("✅", "챙길 일")
+           +  '<ul class="nt-items">' + its.map(function(it, i){
+                var k = nchkKey(n, i), on = !!NCHK[k];
+                return '<li class="nt-li' + (on ? ' done' : '') + '">'
+                     +   '<button class="nt-chk" type="button" data-k="' + esc(k) + '" role="checkbox"'
+                     +     ' aria-checked="' + (on ? 'true' : 'false') + '" aria-label="다 챙겼어요">'
+                     +     '<span class="bx" aria-hidden="true">' + (on ? '✔' : '') + '</span></button>'
+                     +   '<span class="nt-tx">' + esc(it) + '</span>'
+                     + '</li>';
+              }).join('') + '</ul>';
     }
     html += '</div>';
   });
@@ -4671,7 +4725,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v25",
+  openBook: openBook, award: award, audio: audioEl, version: "v26",
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openGear: openGear, closeGear: closeGear,
   get childName(){ return CHILD; },
