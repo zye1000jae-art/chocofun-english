@@ -1838,7 +1838,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     <div class="grid" id="grid"></div>
   </section>
 </main>
-<span class="ver-tag" id="verTag" aria-hidden="true">v29</span>
+<span class="ver-tag" id="verTag" aria-hidden="true">v30</span>
 
 <!-- ============ 놀이 화면 ============ -->
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -2299,9 +2299,9 @@ function clipUrlOf(name){
   if(AUDIO_B64 && AUDIO_B64[name]) return AUDIO_B64[name];
   /* v23: 포켓몬 영어 이름 소리(pk-25)는 audio/poke/ 에 있다 */
   if(name.indexOf("pk-") === 0) return "./audio/poke/" + name.slice(3) + ".mp3?v=23";
-  /* v28: 파닉스 음가(ph_a … ph_z)는 audio/phonics/ 에 있다 (v29에서 2박자로 다시 만듦).
-     v29: 단어 첫소리(ph_apple · ph_pineapple …)처럼 뒤에 낱말이 붙은 ph_ 는
-     예전처럼 audio/en/ 의 그 파일을 쓴다 — 390개가 여기로 잘못 넘어가 404 가 났다 */
+  /* v30: 풍선 톡톡이 다시 알파벳 이름(nm_*)을 쓰므로, 한 글자짜리 ph_a … ph_z 는
+     이제 쓰지 않는다. 아래 규칙은 남겨 두되(예전 캐시·직접 시험용),
+     단어 첫소리(ph_apple · ph_pineapple …)는 예전처럼 audio/en/ 의 그 파일을 쓴다. */
   if(name.indexOf("ph_") === 0 && name.slice(3).length === 1)
     return "./audio/phonics/" + name.slice(3) + ".mp3?v=29b";
   return AURL + name + ".mp3?v=" + AV;
@@ -3110,8 +3110,8 @@ function startBalloon(){
     if(G && G.target) say("nm_" + G.target.l);
   });
   $("#sky").addEventListener("click", onBalloonTap);
-  /* v28: 풍선을 터뜨릴 때 들려줄 파닉스 음가(ph_a … ph_z)를 미리 받아 둔다 */
-  queueClips(pool().map(function(x){ return "ph_" + x.l; }));
+  /* v30: 풍선을 터뜨릴 때는 알파벳 이름 소리(nm_a … nm_z)를 쓴다 — 미리 받아 두는 것도 이름 소리뿐 */
+  queueClips(pool().map(function(x){ return "nm_" + x.l; }));
   newBalloonTarget();
   /* 처음 네 개는 위에서 조금씩 늦게 떨어져 내려온다 (첫 번째만 목표) */
   spawnBalloon(true, 0);
@@ -3279,8 +3279,8 @@ function onBalloonTap(e){
     setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 300);
     if(done){ G.locked = true; confetti(); }
     scoreUp(done ? 2200 : 2600);
-    /* v28: 알파벳 이름이 아니라 그 글자의 파닉스 음가를 들려주고 420ms 쉬었다가 다음 (3번 채우면 다음 알파벳) */
-    afterVoice("ph_" + tk.l, 420, function(){
+    /* v30: 다시 알파벳 이름 소리(A, B, C …)를 들려주고 420ms 쉬었다가 다음 (3번 채우면 다음 알파벳) */
+    afterVoice("nm_" + tk.l, 420, function(){
       if(!G || G.qid !== qid || G.done) return;
       if(done) balloonNextRound();
       else spawnBalloon(false);
@@ -3290,7 +3290,7 @@ function onBalloonTap(e){
   /* 다른 알파벳 풍선: 살랑 흔들며 친절하게 다시 알려 준다 */
   el.classList.remove("wobble"); void el.offsetWidth; el.classList.add("wobble");
   blip(false); buzz(18);
-  say("ph_" + tk.l);       /* v28: 오답 풍선도 그 글자의 음가를 들려준다 */
+  say("nm_" + tk.l);       /* v30: 오답 풍선도 그 글자의 알파벳 이름을 들려준다 */
   balloonFeedback("이건 <b>" + tk.l.toUpperCase() + "</b> 풍선이야! <b>"
     + G.target.l.toUpperCase() + "</b>를 찾아볼까? 💗");
   later(function(){ if(el) el.classList.remove("wobble"); }, 470);
@@ -4732,7 +4732,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v29",
+  openBook: openBook, award: award, audio: audioEl, version: "v30",
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openGear: openGear, closeGear: closeGear,
   get childName(){ return CHILD; },

@@ -1,6 +1,12 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v30 — 🎈 풍선 톡톡이 다시 「원래 알파벳 이름 소리」를 들려줍니다(에이·비·씨 …).
+      v28·v29에서 넣었던 파닉스 음가(애·브·크)가 아이에게 어색하다는 말씀에 따라
+      정답·오답 풍선 모두 nm_a … nm_z 로 되돌렸고, 풍선 판에 들어갈 때 하던
+      audio/phonics/*.mp3 26개 미리 받기도 걷어냈습니다. 판 시작·🔊 소리 듣기와 같은 소리입니다.
+      「소리 찾기」의 단어 첫소리(ph_apple … 390개)는 그대로입니다.
+
    v29 — 🥁 풍선 톡톡의 파닉스 음가를 「2박자」로 다시 만들었습니다. 이제 풍선을 터뜨리면
       「애! 애!」·「브! 브!」처럼 같은 음가를 또렷하게 두 번 들려줍니다(박자 사이 0.14초 쉼).
       v28에서 50~100ms로 짧게 잘려 「말하다 만 소리」처럼 들리던 것을, 천천히 읽은 음성을
@@ -53,7 +59,7 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v29";
+var CACHE = "chocofun-english-v30";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
    포켓몬 60마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
