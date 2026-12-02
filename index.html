@@ -1838,7 +1838,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     <div class="grid" id="grid"></div>
   </section>
 </main>
-<span class="ver-tag" id="verTag" aria-hidden="true">v27</span>
+<span class="ver-tag" id="verTag" aria-hidden="true">v28</span>
 
 <!-- ============ 놀이 화면 ============ -->
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -2299,6 +2299,8 @@ function clipUrlOf(name){
   if(AUDIO_B64 && AUDIO_B64[name]) return AUDIO_B64[name];
   /* v23: 포켓몬 영어 이름 소리(pk-25)는 audio/poke/ 에 있다 */
   if(name.indexOf("pk-") === 0) return "./audio/poke/" + name.slice(3) + ".mp3?v=23";
+  /* v28: 파닉스 음가(ph_a … ph_z)는 audio/phonics/ 에 있다 */
+  if(name.indexOf("ph_") === 0) return "./audio/phonics/" + name.slice(3) + ".mp3?v=28";
   return AURL + name + ".mp3?v=" + AV;
 }
 /* 단어 소리 파일 이름: 띄어쓰기는 _ 로 (ice cream → wd_ice_cream.mp3) */
@@ -3105,6 +3107,8 @@ function startBalloon(){
     if(G && G.target) say("nm_" + G.target.l);
   });
   $("#sky").addEventListener("click", onBalloonTap);
+  /* v28: 풍선을 터뜨릴 때 들려줄 파닉스 음가(ph_a … ph_z)를 미리 받아 둔다 */
+  queueClips(pool().map(function(x){ return "ph_" + x.l; }));
   newBalloonTarget();
   /* 처음 네 개는 위에서 조금씩 늦게 떨어져 내려온다 (첫 번째만 목표) */
   spawnBalloon(true, 0);
@@ -3272,8 +3276,8 @@ function onBalloonTap(e){
     setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 300);
     if(done){ G.locked = true; confetti(); }
     scoreUp(done ? 2200 : 2600);
-    /* 알파벳 소리를 끝까지 들려주고 420ms 쉬었다가 다음 (3번 채우면 다음 알파벳) */
-    afterVoice("nm_" + tk.l, 420, function(){
+    /* v28: 알파벳 이름이 아니라 그 글자의 파닉스 음가를 들려주고 420ms 쉬었다가 다음 (3번 채우면 다음 알파벳) */
+    afterVoice("ph_" + tk.l, 420, function(){
       if(!G || G.qid !== qid || G.done) return;
       if(done) balloonNextRound();
       else spawnBalloon(false);
@@ -3283,6 +3287,7 @@ function onBalloonTap(e){
   /* 다른 알파벳 풍선: 살랑 흔들며 친절하게 다시 알려 준다 */
   el.classList.remove("wobble"); void el.offsetWidth; el.classList.add("wobble");
   blip(false); buzz(18);
+  say("ph_" + tk.l);       /* v28: 오답 풍선도 그 글자의 음가를 들려준다 */
   balloonFeedback("이건 <b>" + tk.l.toUpperCase() + "</b> 풍선이야! <b>"
     + G.target.l.toUpperCase() + "</b>를 찾아볼까? 💗");
   later(function(){ if(el) el.classList.remove("wobble"); }, 470);
@@ -4724,7 +4729,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v27",
+  openBook: openBook, award: award, audio: audioEl, version: "v28",
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openGear: openGear, closeGear: closeGear,
   get childName(){ return CHILD; },

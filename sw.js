@@ -1,6 +1,11 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v28 — 🎈 풍선 톡톡에서 풍선을 터뜨리면 알파벳 이름(에이·비·씨)이 아니라
+      그 글자의 파닉스 음가(/æ/, /b/, /k/ …)를 들려줍니다. 판이 시작할 때와 🔊 소리 듣기는
+      그대로 알파벳 이름을 읽어 주고, 정답·오답 풍선 모두 누른 글자의 음가를 냅니다.
+      음가는 audio/phonics/{a..z}.mp3 26개이며, 놀이를 열 때 미리 받아 둡니다.
+
    v27 — 📢 선생님 공지 말투를 「~하기」 체로 통일했습니다. 📌 핵심 안내와 ✅ 챙길 일
       모든 줄이 「익히기 · 완료하기 · 들려주기 · 반납하기」처럼 같은 어미로 끝나고,
       「~해요」·「~세요」·서술형 어미는 남기지 않았습니다. 체크 저장 키
@@ -37,7 +42,7 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v27";
+var CACHE = "chocofun-english-v28";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
    포켓몬 60마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
