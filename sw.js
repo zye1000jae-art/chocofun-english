@@ -1,6 +1,11 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v31 — ⚡ 포켓몬 도감을 60마리 → 100마리로 늘렸습니다. 뮤츠·루기아·레쿠쟈·개굴닌자·
+      한카리아스·미라이돈 등 아이들이 좋아할 40마리를 더했고(공식 아트워크 180px WebP +
+      en-US-JennyNeural 영어 이름 mp3 + 한국어 소개), 이미 모아 둔 60마리 저장값
+      (chocofun.pokemon.v1)은 그대로 이어집니다. 도감은 100칸 그대로 스크롤됩니다.
+
    v30 — 🎈 풍선 톡톡이 다시 「원래 알파벳 이름 소리」를 들려줍니다(에이·비·씨 …).
       v28·v29에서 넣었던 파닉스 음가(애·브·크)가 아이에게 어색하다는 말씀에 따라
       정답·오답 풍선 모두 nm_a … nm_z 로 되돌렸고, 풍선 판에 들어갈 때 하던
@@ -59,10 +64,10 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v30";
+var CACHE = "chocofun-english-v31";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
-   포켓몬 60마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
+   포켓몬 100마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
    처음 볼 때 받아 캐시에 남긴다(아래 fetch 처리). */
 var ASSETS = ["./manifest.webmanifest", "./icon-192.png",
               /* v20: MUSIC 카드의 두 곡 — 오프라인에서도 그대로 들을 수 있게 미리 담아 둔다 */

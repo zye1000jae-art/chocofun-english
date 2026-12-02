@@ -1779,7 +1779,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
         <button class="pill pill-notice" id="noticeBtn" type="button"><img class="pe" src="./images/ui/pill-notice.webp?v=24" width="19" height="19" alt="" decoding="async"><b>공지</b><i class="n" id="noticeCount" hidden>0</i></button>
         <button class="pill pill-plan" id="planBtn" type="button"><img class="pe" src="./images/ui/pill-plan.webp?v=24" width="19" height="19" alt="" decoding="async"><b>계획</b></button>
         <button class="pill pill-abc" id="abcBtn" type="button" aria-label="알파벳 표 열기"><img class="pe" src="./images/ui/pill-abc.webp?v=24" width="19" height="19" alt="" decoding="async"><b>알파벳</b></button>
-        <button class="pill pill-poke" id="pokeBtn" type="button" aria-label="포켓몬 도감 열기"><img class="pe" src="./images/ui/pill-poke.webp?v=24" width="19" height="19" alt="" decoding="async"><b>포켓몬</b><i class="n" id="pokeCount">0/60</i></button>
+        <button class="pill pill-poke" id="pokeBtn" type="button" aria-label="포켓몬 도감 열기"><img class="pe" src="./images/ui/pill-poke.webp?v=24" width="19" height="19" alt="" decoding="async"><b>포켓몬</b><i class="n" id="pokeCount">0/100</i></button>
       </nav>
     </div>
     <button class="pill pill-gear" id="gearBtn" type="button" aria-label="이름 설정" title="이름 설정"><span class="g-ico" aria-hidden="true">⚙</span></button>
@@ -1838,7 +1838,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     <div class="grid" id="grid"></div>
   </section>
 </main>
-<span class="ver-tag" id="verTag" aria-hidden="true">v30</span>
+<span class="ver-tag" id="verTag" aria-hidden="true">v31</span>
 
 <!-- ============ 놀이 화면 ============ -->
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -1871,7 +1871,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     <h2 id="rwTitle">새 포켓몬을 만났어요!</h2>
     <p class="line" id="rwLine">정말 잘했어요!</p>
     <span class="rw-en" id="rwEn">Pikachu</span>
-    <p class="rw-count">⚡ 포켓몬 도감 <b id="rwCount">0</b>/60</p>
+    <p class="rw-count">⚡ 포켓몬 도감 <b id="rwCount">0</b>/100</p>
     <div class="rw-btns">
       <button class="again" id="rwAgain" type="button">한 번 더 🎮</button>
       <button class="book" id="rwBook" type="button">⚡ 도감</button>
@@ -1889,7 +1889,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     </div>
     <div class="sh-body">
       <div class="dex-top">
-        <span class="dn"><b id="bookCount">0</b> / 60</span>
+        <span class="dn"><b id="bookCount">0</b> / 100</span>
         <span class="dex-bar" aria-hidden="true"><i id="bookBar"></i></span>
       </div>
       <div class="pk-grid" id="pkGrid"></div>
@@ -2114,7 +2114,7 @@ function sent(it){
   return W + " has " + art + L + "!";
 }
 
-/** v23: 포켓몬 60마리 — 공식 일러스트(images/pokemon/{id}.webp)와 영어 이름 소리(audio/poke/{id}.mp3).
+/** v31: 포켓몬 100마리 — 공식 일러스트(images/pokemon/{id}.webp)와 영어 이름 소리(audio/poke/{id}.mp3).
     놀이를 한 판 끝낼 때마다 아직 도감에 없는 포켓몬 한 마리가 찾아온다. */
 var POKE = [{"id":25,"ko":"피카츄","en":"Pikachu","desc":"볼이 빵빵, 전기가 찌릿찌릿! 노란 쥐 포켓몬이에요."},
 {"id":133,"ko":"이브이","en":"Eevee","desc":"갈색 털이 몽글몽글, 여러 모습으로 변신할 수 있어요."},
@@ -2175,7 +2175,47 @@ var POKE = [{"id":25,"ko":"피카츄","en":"Pikachu","desc":"볼이 빵빵, 전�
 {"id":494,"ko":"비크티니","en":"Victini","desc":"승리를 선물하는 귀여운 불꽃 포켓몬이에요."},
 {"id":490,"ko":"마나피","en":"Manaphy","desc":"바다의 왕자, 물을 좋아하는 파란 포켓몬이에요."},
 {"id":547,"ko":"엘풍","en":"Whimsicott","desc":"솜뭉치처럼 바람을 타고 날아다녀요."},
-{"id":656,"ko":"개구마르","en":"Froakie","desc":"거품을 만드는 폴짝폴짝 개구리예요."}];
+{"id":656,"ko":"개구마르","en":"Froakie","desc":"거품을 만드는 폴짝폴짝 개구리예요."},
+{"id":150,"ko":"뮤츠","en":"Mewtwo","desc":"초능력이 아주 센 보라빛 전설 포켓몬, 조용히 떠다녀요."},
+{"id":249,"ko":"루기아","en":"Lugia","desc":"바다 깊은 곳에 사는 은빛 큰 새, 날개를 활짝 펴요."},
+{"id":250,"ko":"칠색조","en":"Ho-Oh","desc":"무지개 빛깔 날개를 활짝 펴는 전설의 불꽃 새예요."},
+{"id":251,"ko":"세레비","en":"Celebi","desc":"시간을 넘나드는 초록빛 요정, 숲을 좋아해요."},
+{"id":382,"ko":"가이오가","en":"Kyogre","desc":"비를 불러 바다를 넓히는 커다란 파란 고래예요."},
+{"id":383,"ko":"그란돈","en":"Groudon","desc":"땅을 쑥쑥 밀어 올리는 빨간 갑옷 공룡이에요."},
+{"id":384,"ko":"레쿠쟈","en":"Rayquaza","desc":"구름보다 높이 하늘을 나는 초록 드래곤이에요."},
+{"id":445,"ko":"한카리아스","en":"Garchomp","desc":"모래를 일으키며 빠르게 달리는 상어 드래곤이에요."},
+{"id":447,"ko":"리오르","en":"Riolu","desc":"루카리오의 아기 시절, 파란 털의 용감한 강아지예요."},
+{"id":658,"ko":"개굴닌자","en":"Greninja","desc":"물을 수리검처럼 던지는 재빠른 닌자 개구리예요."},
+{"id":212,"ko":"핫삼","en":"Scizor","desc":"집게가 아주 튼튼한 빨간 갑옷 벌레 포켓몬이에요."},
+{"id":130,"ko":"갸라도스","en":"Gyarados","desc":"잉어킹이 크게 자라면 이렇게! 물을 세차게 뿜어요."},
+{"id":59,"ko":"윈디","en":"Arcanine","desc":"주황 털이 복슬복슬, 아주 빠르게 달리는 큰 개예요."},
+{"id":38,"ko":"나인테일","en":"Ninetales","desc":"꼬리가 아홉 갈래, 금빛 털의 신비한 여우예요."},
+{"id":123,"ko":"스라크","en":"Scyther","desc":"낫처럼 생긴 팔을 휙휙 휘두르는 초록 사마귀예요."},
+{"id":144,"ko":"프리져","en":"Articuno","desc":"얼음과 눈을 다스리는 하늘색 전설의 새예요."},
+{"id":145,"ko":"썬더","en":"Zapdos","desc":"번개를 튕기는 노란 전설의 새, 하늘을 가로질러요."},
+{"id":146,"ko":"파이어","en":"Moltres","desc":"온몸이 불꽃으로 타오르는 전설의 새예요."},
+{"id":248,"ko":"마기라스","en":"Tyranitar","desc":"두꺼운 갑옷을 입은 커다란 초록 공룡이에요."},
+{"id":245,"ko":"스이쿤","en":"Suicune","desc":"맑은 물을 정화하며 달리는 푸른 전설의 짐승이에요."},
+{"id":258,"ko":"물짱이","en":"Mudkip","desc":"머리 지느러미가 멋진 파란 물 포켓몬, 진흙을 좋아해요."},
+{"id":255,"ko":"아차모","en":"Torchic","desc":"노란 병아리처럼 작고, 따뜻한 불꽃을 품었어요."},
+{"id":252,"ko":"나무지기","en":"Treecko","desc":"나뭇잎 꼬리를 가진 초록 도마뱀, 나무를 잘 타요."},
+{"id":282,"ko":"가디안","en":"Gardevoir","desc":"미래를 살짝 엿보는 다정한 초록 드레스 포켓몬이에요."},
+{"id":373,"ko":"보만다","en":"Salamence","desc":"커다란 빨간 날개로 하늘을 가르는 드래곤이에요."},
+{"id":446,"ko":"먹고자","en":"Munchlax","desc":"먹는 걸 제일 좋아하는 동글동글 아기 포켓몬이에요."},
+{"id":403,"ko":"꼬링크","en":"Shinx","desc":"별 모양 꼬리에서 전기가 반짝이는 파란 새끼 사자예요."},
+{"id":479,"ko":"로토무","en":"Rotom","desc":"전기 기구에 들어가 장난치는 번개 유령이에요."},
+{"id":487,"ko":"기라티나","en":"Giratina","desc":"그림자 세계에 사는 어둡고 커다란 드래곤이에요."},
+{"id":491,"ko":"다크라이","en":"Darkrai","desc":"밤에 몰래 꿈을 꾸게 하는 어두운 포켓몬이에요."},
+{"id":501,"ko":"수댕이","en":"Oshawott","desc":"배에 조개를 차고 다니는 귀여운 수달이에요."},
+{"id":570,"ko":"조로아","en":"Zorua","desc":"다른 모습으로 변신해 장난치는 검은 여우예요."},
+{"id":613,"ko":"코고미","en":"Cubchoo","desc":"콧물이 반짝, 눈을 좋아하는 하얀 아기 곰이에요."},
+{"id":643,"ko":"레시라무","en":"Reshiram","desc":"하얀 날개로 세상을 밝히는 불꽃 드래곤이에요."},
+{"id":644,"ko":"제크로무","en":"Zekrom","desc":"검은 몸에 번개를 두른 우렁찬 드래곤이에요."},
+{"id":653,"ko":"푸호꼬","en":"Fennekin","desc":"귀에서 불꽃이 사르르, 노란 여우 아기 포켓몬이에요."},
+{"id":744,"ko":"암멍이","en":"Rockruff","desc":"목에 바위 목걸이를 한 강아지, 돌을 좋아해요."},
+{"id":792,"ko":"루나아라","en":"Lunala","desc":"달빛을 닮은 커다란 날개를 편 보라 박쥐예요."},
+{"id":926,"ko":"쫀도기","en":"Fidough","desc":"빵처럼 몽글몽글한 강아지, 냄새로 마음을 알아요."},
+{"id":1008,"ko":"미라이돈","en":"Miraidon","desc":"미래에서 온 바이크 같은 파란 드래곤이에요."}];
 var KEY_PK = "chocofun.pokemon.v1";
 function pokeImg(id){ return "./images/pokemon/" + id + ".webp?v=23"; }
 function pokeById(id){
@@ -2195,7 +2235,7 @@ function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){
 var PK = load(KEY_PK, null);
 if(!PK || typeof PK !== "object" || !Array.isArray(PK.own)) PK = {own: []};
 PK.own = PK.own.filter(function(id){ return !!pokeById(id); });
-var POKE_FULL = POKE.length;   /* 60 */
+var POKE_FULL = POKE.length;   /* 100 */
 var lastGot = null;            /* 방금 만난 포켓몬 (검사·안내용) */
 
 var scope = load(KEY_SCOPE, "ai");
@@ -4148,7 +4188,7 @@ var rewardOv = $("#rewardOv"), bookOv = $("#bookOv");
 var elRwStar = $("#rwStar"), elRwTitle = $("#rwTitle"), elRwLine = $("#rwLine"),
     elRwEn = $("#rwEn"), elRwCount = $("#rwCount");
 
-/* 아직 만나지 못한 포켓몬 하나를 골라 도감에 등록한다 (60마리를 다 만나면 다시 랜덤) */
+/* 아직 만나지 못한 포켓몬 하나를 골라 도감에 등록한다 (POKE_FULL 마리를 다 만나면 다시 랜덤) */
 function award(){
   var left = POKE.filter(function(p){ return PK.own.indexOf(p.id) < 0; });
   var isNew = left.length > 0;
@@ -4202,7 +4242,7 @@ rewardOv.addEventListener("click", function(e){
   hCloseLayer("stage");   /* 바깥을 누르면 놀이 목록으로 돌아가요 */
 });
 
-/* ================= 도감 (60칸) ================= */
+/* ================= 도감 (100칸) ================= */
 function renderBook(){
   var n = PK.own.length;
   $("#bookCount").textContent = n;
@@ -4210,7 +4250,7 @@ function renderBook(){
   if(bar) bar.style.width = Math.round(n / POKE_FULL * 100) + "%";
   var meta = $("#bookMeta");
   if(meta) meta.textContent = n >= POKE_FULL
-    ? "60마리를 모두 만났어요! 🎉"
+    ? POKE_FULL + "마리를 모두 만났어요! 🎉"
     : "놀이를 끝내면 새 포켓몬을 만나요 (" + n + " / " + POKE_FULL + ")";
   var html = "";
   POKE.forEach(function(p){
@@ -4732,7 +4772,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v30",
+  openBook: openBook, award: award, audio: audioEl, version: "v31",
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openGear: openGear, closeGear: closeGear,
   get childName(){ return CHILD; },
