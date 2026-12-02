@@ -2299,8 +2299,11 @@ function clipUrlOf(name){
   if(AUDIO_B64 && AUDIO_B64[name]) return AUDIO_B64[name];
   /* v23: 포켓몬 영어 이름 소리(pk-25)는 audio/poke/ 에 있다 */
   if(name.indexOf("pk-") === 0) return "./audio/poke/" + name.slice(3) + ".mp3?v=23";
-  /* v28: 파닉스 음가(ph_a … ph_z)는 audio/phonics/ 에 있다 (v29에서 2박자로 다시 만듦) */
-  if(name.indexOf("ph_") === 0) return "./audio/phonics/" + name.slice(3) + ".mp3?v=29";
+  /* v28: 파닉스 음가(ph_a … ph_z)는 audio/phonics/ 에 있다 (v29에서 2박자로 다시 만듦).
+     v29: 단어 첫소리(ph_apple · ph_pineapple …)처럼 뒤에 낱말이 붙은 ph_ 는
+     예전처럼 audio/en/ 의 그 파일을 쓴다 — 390개가 여기로 잘못 넘어가 404 가 났다 */
+  if(name.indexOf("ph_") === 0 && name.slice(3).length === 1)
+    return "./audio/phonics/" + name.slice(3) + ".mp3?v=29";
   return AURL + name + ".mp3?v=" + AV;
 }
 /* 단어 소리 파일 이름: 띄어쓰기는 _ 로 (ice cream → wd_ice_cream.mp3) */
