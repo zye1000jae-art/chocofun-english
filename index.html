@@ -1838,7 +1838,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     <div class="grid" id="grid"></div>
   </section>
 </main>
-<span class="ver-tag" id="verTag" aria-hidden="true">v28</span>
+<span class="ver-tag" id="verTag" aria-hidden="true">v29</span>
 
 <!-- ============ 놀이 화면 ============ -->
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -2299,8 +2299,8 @@ function clipUrlOf(name){
   if(AUDIO_B64 && AUDIO_B64[name]) return AUDIO_B64[name];
   /* v23: 포켓몬 영어 이름 소리(pk-25)는 audio/poke/ 에 있다 */
   if(name.indexOf("pk-") === 0) return "./audio/poke/" + name.slice(3) + ".mp3?v=23";
-  /* v28: 파닉스 음가(ph_a … ph_z)는 audio/phonics/ 에 있다 */
-  if(name.indexOf("ph_") === 0) return "./audio/phonics/" + name.slice(3) + ".mp3?v=28";
+  /* v28: 파닉스 음가(ph_a … ph_z)는 audio/phonics/ 에 있다 (v29에서 2박자로 다시 만듦) */
+  if(name.indexOf("ph_") === 0) return "./audio/phonics/" + name.slice(3) + ".mp3?v=29";
   return AURL + name + ".mp3?v=" + AV;
 }
 /* 단어 소리 파일 이름: 띄어쓰기는 _ 로 (ice cream → wd_ice_cream.mp3) */
@@ -4729,7 +4729,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v28",
+  openBook: openBook, award: award, audio: audioEl, version: "v29",
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openGear: openGear, closeGear: closeGear,
   get childName(){ return CHILD; },
