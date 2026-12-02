@@ -1824,7 +1824,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     <div class="grid" id="grid"></div>
   </section>
 </main>
-<span class="ver-tag" id="verTag" aria-hidden="true">v24</span>
+<span class="ver-tag" id="verTag" aria-hidden="true">v25</span>
 
 <!-- ============ 놀이 화면 ============ -->
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -2029,7 +2029,13 @@ function speakPool(){
   return SHADOWS.filter(function(s){ return scope === "az" || week.indexOf(s.l || "") >= 0; });
 }
 
-var NOTICES = [{"date": "2026-12-01", "source": "선생님 카톡", "title": "12/1(화) 첫 정규 수업 알림",
+var NOTICES = [{"date": "2026-12-02", "source": "선생님 카톡", "title": "12/2(수) 선생님 알림",
+  "noteLabel": "이번 알림",
+  "note": ["금요일(12/5) 수업 전까지 클래스5 숙제를 끝낼 수 있도록 가정에서 협조 부탁드려요 😊",
+           "이번 숙제는 알파벳 음가 인지를 완성하는 과정 — 충분히 듣고 따라 하며 익혀요 💛"],
+  "itemsLabel": "금요일까지 챙길 일",
+  "items": ["금요일 수업 전까지 Class5 숙제 완료 (알파벳 음가 충분히 듣고 따라 하기)"]},
+ {"date": "2026-12-01", "source": "선생님 카톡", "title": "12/1(화) 첫 정규 수업 알림",
   "noteLabel": "이번 수업에서",
   "note": ["🌤️ Greeting Time — 날씨·요일·월·계절 이야기",
            "📚 Story Time — 이번 달 원서 《Who Stole the Cookies from the Cookie Jar?》 동물 이름 익히기 (점프 게임)",
@@ -4665,7 +4671,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v24",
+  openBook: openBook, award: award, audio: audioEl, version: "v25",
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openGear: openGear, closeGear: closeGear,
   get childName(){ return CHILD; },

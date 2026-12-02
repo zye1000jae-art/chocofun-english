@@ -1,6 +1,10 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v25 — 📢 선생님 공지 맨 위에 12/2(수) 알림 추가. 금요일(12/5) 수업 전까지
+      클래스5 숙제 완료(알파벳 음가 충분히 듣고 따라 하기)를 챙길 일 맨 앞에 두고
+      완료 체크·홈 배지(0/11)에 함께 세도록 했습니다.
+
    v24 — 놀이 아이콘 5종·Class5·상단 알약 미니 아이콘을 포켓몬과 어울리는
       귀엽고 중성적인 3D 토이/클레이 톤(크림 옐로우·민트·스카이·코랄)으로 전면 교체.
       카드 배경·보더·그림자·배지에 남아 있던 차가운 겨울왕국 블루/핑크/라벤더를
@@ -22,7 +26,7 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v24";
+var CACHE = "chocofun-english-v25";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
    포켓몬 60마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
