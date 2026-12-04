@@ -1838,7 +1838,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     <div class="grid" id="grid"></div>
   </section>
 </main>
-<span class="ver-tag" id="verTag" aria-hidden="true">v31</span>
+<span class="ver-tag" id="verTag" aria-hidden="true">v32</span>
 
 <!-- ============ 놀이 화면 ============ -->
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -2043,7 +2043,14 @@ function speakPool(){
   return SHADOWS.filter(function(s){ return scope === "az" || week.indexOf(s.l || "") >= 0; });
 }
 
-var NOTICES = [{"id": "n20261202", "date": "2026-12-02", "source": "선생님 카톡", "title": "금요일까지 Class5 숙제",
+var NOTICES = [{"id": "n20261204", "date": "2026-12-04", "source": "선생님 카톡", "title": "4회차 수업 · 첫 Class5 숙제",
+  "legacy": ["12/4(금) 4회차 수업 알림"], "map": [0],
+  "points": ["Greeting & Weather Talk — 오늘 날씨 영어로 소개하기",
+             "Alphabet Matching Game — 자동차 교구로 대문자·소문자 짝짓기",
+             "Opposites — 스카프로 Up & Down · Fast & Slow 반대말 익히기",
+             "Story Time — 원서 Who Stole the Cookies? 함께 읽기"],
+  "items": ["오늘 나간 Class5 숙제 확인·완료하기"]},
+ {"id": "n20261202", "date": "2026-12-02", "source": "선생님 카톡", "title": "금요일까지 Class5 숙제",
   "legacy": ["12/2(수) 선생님 알림"], "map": [0],
   "points": ["이번 주 Class5 숙제는 알파벳 음가 듣고 따라 하며 익히기"],
   "items": ["금요일(12/5) 수업 전까지 Class5 숙제 완료하기"]},
@@ -4772,7 +4779,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v31",
+  openBook: openBook, award: award, audio: audioEl, version: "v32",
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openGear: openGear, closeGear: closeGear,
   get childName(){ return CHILD; },
