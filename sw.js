@@ -1,6 +1,11 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v33 — 📢 선생님 공지에 12/7(월) 이번 주 Class5 숙제 카드를 더했습니다.
+      12/7(월)·12/9(수) 숙제 100점 완료, 12/13(일) 마감 새 Phonics 과제
+      (마감 전 재학습 가능) 세 줄과 「12/13까지 새 Phonics 과제 하기」 등
+      챙길 일 두 줄. 기존 12/4 공지 카드는 그대로입니다.
+
    v32 — 📢 선생님 공지에 12/4(금) 4회차 수업 · 첫 Class5 숙제 카드를 더했습니다.
       날씨 영어로 소개하기 · 자동차 교구로 대문자·소문자 짝짓기 · 스카프로 Up & Down,
       Fast & Slow 익히기 · 원서 Who Stole the Cookies? 함께 읽기 네 줄과
@@ -69,7 +74,7 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v32";
+var CACHE = "chocofun-english-v33";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
    포켓몬 100마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
