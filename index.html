@@ -1838,7 +1838,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     <div class="grid" id="grid"></div>
   </section>
 </main>
-<span class="ver-tag" id="verTag" aria-hidden="true">v33</span>
+<span class="ver-tag" id="verTag" aria-hidden="true">v34</span>
 
 <!-- ============ 놀이 화면 ============ -->
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -2043,14 +2043,7 @@ function speakPool(){
   return SHADOWS.filter(function(s){ return scope === "az" || week.indexOf(s.l || "") >= 0; });
 }
 
-var NOTICES = [{"id": "n20261207", "date": "2026-12-07", "source": "Class5 숙제표", "title": "Class5 숙제 100점 완료 · 새 과제 12/13 마감",
-  "legacy": [], "map": [],
-  "points": ["12/7(월) 숙제 — 100점 완료! 🎉",
-             "12/9(수) Phonics 과제 — 100점 완료! 🎉",
-             "12/13(일) 마감 새 Phonics 과제 — 마감 전에 다시 학습할 수 있어요"],
-  "items": ["12/13(일)까지 새 Phonics 과제 하기",
-            "마감 전에 한 번 더 재학습하기"]},
- {"id": "n20261204", "date": "2026-12-04", "source": "선생님 카톡", "title": "4회차 수업 · 첫 Class5 숙제",
+var NOTICES = [{"id": "n20261204", "date": "2026-12-04", "source": "선생님 카톡", "title": "4회차 수업 · 첫 Class5 숙제",
   "legacy": ["12/4(금) 4회차 수업 알림"], "map": [0],
   "points": ["Greeting & Weather Talk — 오늘 날씨 영어로 소개하기",
              "Alphabet Matching Game — 자동차 교구로 대문자·소문자 짝짓기",
@@ -4786,7 +4779,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v33",
+  openBook: openBook, award: award, audio: audioEl, version: "v34",
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openGear: openGear, closeGear: closeGear,
   get childName(){ return CHILD; },
