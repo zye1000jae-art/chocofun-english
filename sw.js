@@ -1,9 +1,11 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
-   v38 — 🎵 MUSIC에 3번 곡 「Days of the week song (점점 빨라지기)」을 더했습니다.
-      선생님이 보내 주신 요일 노래(1분 11초)를 audio/days_of_the_week.mp3 로 넣고,
-      옆 그림은 푸린이 마이크를 들고 노래하는 새 장면(scene-days-song)입니다.
+   v38 — 🎵 MUSIC에 3번 곡 「Days of the week song」(부제: 월~일 요일 노래 · 점점
+      빨라져요)을 더했습니다. 선생님이 보내 주신 요일 노래(1분 11초)를
+      audio/days_of_the_week.mp3 로 넣고, 옆 그림은 푸린이 마이크를 들고 노래하는
+      새 장면(scene-days-song)입니다. 곡 이름이 길어 카드가 옆 칸을 밀지 않도록
+      .player·.p-row 에 min-width:0 도 함께 넣었습니다.
       1·2번 곡과 그림은 그대로이고, ◀·▶·🔁 전체 재생이 3곡을 함께 돕니다.
 
    v37 — 📢 선생님 공지에 12/11(금) 카톡 공지 카드를 더했습니다. B·C로 시작하는
