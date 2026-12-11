@@ -1,6 +1,11 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v38 — 🎵 MUSIC에 3번 곡 「Days of the week song (점점 빨라지기)」을 더했습니다.
+      선생님이 보내 주신 요일 노래(1분 11초)를 audio/days_of_the_week.mp3 로 넣고,
+      옆 그림은 푸린이 마이크를 들고 노래하는 새 장면(scene-days-song)입니다.
+      1·2번 곡과 그림은 그대로이고, ◀·▶·🔁 전체 재생이 3곡을 함께 돕니다.
+
    v37 — 📢 선생님 공지에 12/11(금) 카톡 공지 카드를 더했습니다. B·C로 시작하는
       Short Vowel A 단어 읽고 글자 카드로 단어 만들기 · 교재 쓰기, 알파벳 대소문자
       D·E·F(다음 시간 단어·음가 연결 예정), 코끼리코 단어카드 잡기 복습 게임,
@@ -93,14 +98,16 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v37";
+var CACHE = "chocofun-english-v38";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
    포켓몬 100마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
    처음 볼 때 받아 캐시에 남긴다(아래 fetch 처리). */
 var ASSETS = ["./manifest.webmanifest", "./icon-192.png",
-              /* v20: MUSIC 카드의 두 곡 — 오프라인에서도 그대로 들을 수 있게 미리 담아 둔다 */
+              /* v20: MUSIC 카드의 두 곡 — 오프라인에서도 그대로 들을 수 있게 미리 담아 둔다
+                 v38: 3번 요일 노래도 함께 담아 둔다 */
               "./audio/phonics_1.mp3?v=10b", "./audio/who_stole_the_cookie-1.mp3?v=20",
+              "./audio/days_of_the_week.mp3?v=38", "./images/ui/scene-days-song.webp?v=38",
               /* v23: 오프닝 피카츄 · 곡 카드 그림 · 상단 도감 버튼 · 친구 줄 */
               "./images/ui/splash-pika.webp?v=23", "./images/ui/pill-poke.webp?v=24",
               "./images/ui/scene-pika.webp?v=23", "./images/ui/scene-eevee.webp?v=23",
