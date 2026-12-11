@@ -1838,7 +1838,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     <div class="grid" id="grid"></div>
   </section>
 </main>
-<span class="ver-tag" id="verTag" aria-hidden="true">v36</span>
+<span class="ver-tag" id="verTag" aria-hidden="true">v37</span>
 
 <!-- ============ 놀이 화면 ============ -->
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -2043,7 +2043,14 @@ function speakPool(){
   return SHADOWS.filter(function(s){ return scope === "az" || week.indexOf(s.l || "") >= 0; });
 }
 
-var NOTICES = [{"id": "n20261208", "date": "2026-12-08", "source": "선생님 카톡", "title": "레인보우 송 · 계절·동물 영어로",
+var NOTICES = [{"id": "n20261211", "date": "2026-12-11", "source": "선생님 카톡", "title": "B·C Short Vowel A · D·E·F · 코끼리코 복습",
+  "legacy": [], "map": [],
+  "points": ["Phonics — B·C로 시작하는 Short Vowel A 단어 읽고 글자 카드 조합으로 단어 만들기 · 교재 쓰기 연습",
+             "Alphabet D·E·F — 대소문자 D·E·F 알아보기 (다음 시간 D·E·F 단어·음가 연결 예정)",
+             "Review Game — 코끼리코로 단어카드 잡기 게임하며 배운 단어 복습하기",
+             "Days & Months — 요일(Days of the Week)·월(Months of the Year) 익히기 (매시간 반복 예정)"],
+  "items": ["클래스5 앱에서 숙제 확인하기"]},
+ {"id": "n20261208", "date": "2026-12-08", "source": "선생님 카톡", "title": "레인보우 송 · 계절·동물 영어로",
   "legacy": [], "map": [],
   "points": ["Rainbow Song — 레인보우 송 부르며 여러 색깔 이름 영어로 익히기",
              "Season — 「We have four seasons in Korea.」로 사계절 이야기 나누고, 「What is your favorite season?」에 Summer · Winter · Spring 등 좋아하는 계절 영어로 소개하기",
@@ -4789,7 +4796,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v36",
+  openBook: openBook, award: award, audio: audioEl, version: "v37",
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openGear: openGear, closeGear: closeGear,
   get childName(){ return CHILD; },
