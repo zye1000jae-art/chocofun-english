@@ -1,6 +1,9 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v36 — 12/8(화) 공지 카드의 마지막 줄(아이들이 먼저 「영어 시간 재미있어~!」라고
+      말할 만큼 즐거운 수업이었대요)을 지웠습니다. 다른 카드와 챙길 일은 그대로입니다.
+
    v35 — 📢 선생님 공지에 12/8(화) 카톡 공지 카드를 더했습니다. 레인보우 송 · 계절
       소개하기 · 좋아하는 동물 · 이번 달 원서와 파닉스 2페이지 · 인형 전달 놀이
       (December!) 여섯 줄과 「클래스5 음가 녹음하기」 등 챙길 일 세 줄. 기존 12/4 공지
@@ -84,7 +87,7 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v35";
+var CACHE = "chocofun-english-v36";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
    포켓몬 100마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
