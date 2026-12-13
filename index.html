@@ -1950,6 +1950,10 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     font-family: var(--font);
     font-size: 13.5px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }/* v40: 계속 듣고 있는 동안은 안내 문구가 잘리지 않게 두 줄까지 */
+  .cv-panel-title.cv-listen-on{
+    white-space: normal; overflow: visible; text-overflow: clip;
+    line-height: 1.22; font-weight: 700; color: var(--cv-green-dark);
   }.cv-panel-sub{
     font-size: 10px; color: var(--cv-muted); white-space: nowrap;
   }.cv-panel-head .cv-icon-btn{
@@ -1996,7 +2000,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
       inset 0 1.5px 0 rgba(255,255,255,0.92),
       inset 0 -2.5px 4px rgba(0,0,0,0.07),
       0 3px 7px rgba(42,36,56,0.14);
-  }.cv-choice-badge.cv-num{ border-radius: 10px; font-size: 13px; letter-spacing: 0; }.cv-choice-badge.cv-mood svg{ width: 23px; height: 23px; }.cv-b-sun{ background: linear-gradient(160deg,#FFEFC2,#FFD066); color:#8A6A16; }.cv-b-mon{ background: linear-gradient(160deg,#E7DEFF,#C2AEF8); color:#5B4A9B; }.cv-b-tue{ background: linear-gradient(160deg,#FFDCCD,#FFAA85); color:#9B4B28; }.cv-b-wed{ background: linear-gradient(160deg,#D6ECFF,#93C9F5); color:#28547E; }.cv-b-thu{ background: linear-gradient(160deg,#D6F8E2,#8FDCAC); color:#1F6B41; }.cv-b-fri{ background: linear-gradient(160deg,#FFE0EF,#FFAED3); color:#9B2F65; }.cv-b-sat{ background: linear-gradient(160deg,#DBF2F7,#8FD3E8); color:#1F5F72; }.cv-b-oct{ background: linear-gradient(160deg,#FFEBC8,#FFC978); color:#8A5A16; }.cv-b-nov{ background: linear-gradient(160deg,#F6E2CC,#DCB089); color:#7A4F2C; }.cv-b-dec{ background: linear-gradient(160deg,#D8F8E5,#96E2B8); color:#1E6B44; }.cv-b-jan{ background: linear-gradient(160deg,#DCEEFF,#9FCCF3); color:#26527C; }.cv-b-happy{ background: linear-gradient(160deg,#FFF0C4,#FFD36E); }.cv-b-good{ background: linear-gradient(160deg,#DEF3FF,#A6D8F7); }.cv-b-sleepy{ background: linear-gradient(160deg,#EAE5FF,#C3B6F5); }.cv-b-hungry{ background: linear-gradient(160deg,#FFE4D3,#FFB58C); }/* ---------- done ---------- */
+  }.cv-choice-badge.cv-num{ border-radius: 10px; font-size: 13px; letter-spacing: 0; }.cv-choice-badge.cv-mood svg{ width: 23px; height: 23px; }.cv-choice-badge.cv-hint{ font-size: 17px; background: linear-gradient(160deg,#FFFFFF,#FFF0D2); }.cv-b-sun{ background: linear-gradient(160deg,#FFEFC2,#FFD066); color:#8A6A16; }.cv-b-mon{ background: linear-gradient(160deg,#E7DEFF,#C2AEF8); color:#5B4A9B; }.cv-b-tue{ background: linear-gradient(160deg,#FFDCCD,#FFAA85); color:#9B4B28; }.cv-b-wed{ background: linear-gradient(160deg,#D6ECFF,#93C9F5); color:#28547E; }.cv-b-thu{ background: linear-gradient(160deg,#D6F8E2,#8FDCAC); color:#1F6B41; }.cv-b-fri{ background: linear-gradient(160deg,#FFE0EF,#FFAED3); color:#9B2F65; }.cv-b-sat{ background: linear-gradient(160deg,#DBF2F7,#8FD3E8); color:#1F5F72; }.cv-b-oct{ background: linear-gradient(160deg,#FFEBC8,#FFC978); color:#8A5A16; }.cv-b-nov{ background: linear-gradient(160deg,#F6E2CC,#DCB089); color:#7A4F2C; }.cv-b-dec{ background: linear-gradient(160deg,#D8F8E5,#96E2B8); color:#1E6B44; }.cv-b-jan{ background: linear-gradient(160deg,#DCEEFF,#9FCCF3); color:#26527C; }.cv-b-happy{ background: linear-gradient(160deg,#FFF0C4,#FFD36E); }.cv-b-good{ background: linear-gradient(160deg,#DEF3FF,#A6D8F7); }.cv-b-sleepy{ background: linear-gradient(160deg,#EAE5FF,#C3B6F5); }.cv-b-hungry{ background: linear-gradient(160deg,#FFE4D3,#FFB58C); }/* ---------- done ---------- */
   .cv-summary-list{
     display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px;
     margin: 0 0 8px;
@@ -2112,7 +2116,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     <div class="grid" id="grid"></div>
   </section>
 </main>
-<span class="ver-tag" id="verTag" aria-hidden="true">v39</span>
+<span class="ver-tag" id="verTag" aria-hidden="true">v40</span>
 
 <!-- ============ 놀이 화면 ============ -->
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -2172,7 +2176,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     <!-- 통화 화면: 영상이 화면을 채우고 글자는 영상 아래에만 -->
     <div class="cv-stage cv-hidden" id="cvCallStage">
       <div class="cv-call-timer" id="cvTimer">00:00</div>
-      <div class="cv-step-badge" id="cvStep">1 / 5</div>
+      <div class="cv-step-badge" id="cvStep">1 / 6</div>
       <div class="cv-avatar-wrap" id="cvAvatar">
         <img src="./images/videocall/pika.webp?v=39" alt="피카츄" class="cv-pika-img cv-pika-base">
         <video class="cv-pika-vid" data-pika="talk"
@@ -2189,7 +2193,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
                muted playsinline loop preload="auto" aria-label="피카츄가 기뻐하는 중"></video>
       </div>
       <div class="cv-pip-naeun">
-        <img src="./images/videocall/kid.webp?v=39" alt="">
+        <img id="cvPipImg" src="./images/videocall/kid.webp?v=39" alt="">
         <div class="cv-pip-tag" id="cvPipTag">NAEUN</div>
       </div>
     </div>
@@ -2212,8 +2216,9 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
         <div class="cv-panel-title" id="cvPanelTitle">크게 말하고 카드를 톡!</div>
         <button class="cv-icon-btn" id="cvMic" type="button" aria-label="말하기">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/></svg>
-          말하기
+          <span id="cvMicLabel">말하기</span>
         </button>
+        <button class="cv-icon-btn cv-hidden" id="cvSkip" type="button" aria-label="넘어가기">넘어가기</button>
       </div>
       <div class="cv-choices" id="cvGrid"></div>
     </div>
@@ -4686,7 +4691,8 @@ var KEY_NAME = "chocofun.childName.v1";
 var DEF_NAME = "NAEUN";
 /* 영문·띄어쓰기만 남기고, 대문자로 정리. (wonjoon → WONJOON) */
 function cleanName(v){
-  return String(v == null ? "" : v).replace(/[^A-Za-z ]/g, "")
+  /* v40: 한글 이름(원준·동화·나은)도 저장할 수 있게 한글을 남긴다 */
+  return String(v == null ? "" : v).replace(/[^A-Za-z가-힣 ]/g, "")
     .replace(/\s+/g, " ").trim().toUpperCase().slice(0, 12);
 }
 var CHILD = cleanName(load(KEY_NAME, "")) || DEF_NAME;
@@ -4828,6 +4834,11 @@ window.addEventListener("resize", function(){
 /* ================= 📞 피카츄 영상통화 =================
    2026-12-13 v39 — '풍선 톡톡'(3번 놀이) 자리에 들어온 화상영어 놀이.
    미리보기 미니앱에서 다듬은 화면·흐름을 그대로 앱 안으로 옮겼습니다.
+   2026-12-13 v40 — 아이가 생각할 시간이 필요해 몇 초 말이 없어도 마이크가 꺼지지 않습니다.
+   continuous·interimResults 로 계속 듣고, 안드로이드 크롬이 침묵 뒤 onend 를 내면
+   200ms 뒤 스스로 다시 켭니다. 피카츄가 말하는 동안에는 귀를 닫습니다.
+   이름이 원준(WONJUN·WONJOON)·동화(DONGHWA)이면 작은 화면이 남자아이 그림
+   (kid_boy.webp)으로 바뀌고, 그 이름이 든 인사·완료 음성을 틀어 줍니다.
 
    · 홈 카드를 누르는 그 클릭 안에서 바로 벨소리(ringtone.mp3)와 진동이 시작됩니다.
    · 실제 한국 날짜(요일·월·계절)와 수원 실시간 날씨(Open-Meteo)로 문제를 냅니다.
@@ -4835,6 +4846,8 @@ window.addEventListener("resize", function(){
    · 피카츄 질문이 끝나면 마이크를 저절로 켜서 아이 말을 듣고(안 되면 카드 터치),
      문장 앞뒤에 다른 말이 섞여도 핵심 단어를 찾아 정답 카드를 골라 줍니다.
    · 5번째는 기분 질문 — 정답이 없고, 무슨 말을 해도 "I hear you!"로 받아 줍니다.
+   · 6번째는 「좋아하는 ●●은 뭐니?」(색깔·동물·계절·음식·과일) 중 하나를 이번 통화에
+     하나만 골라 묻는 자유 대답 질문 — 힌트 카드를 눌러도 되고 「넘어가기」도 있어요.
    ====================================================== */
 var CV_DAYS = [
   {key:"sun", en:"Sunday",    ko:"일요일", short:"SUN", tone:"sun", audio:"vc_a_day_sun"},
@@ -4877,6 +4890,24 @@ var CV_MOODS = [
   {key:"sleepy", en:"Sleepy", ko:"졸려요",   tone:"sleepy", audio:"vc_a_mood_sleepy"},
   {key:"hungry", en:"Hungry", ko:"배고파요", tone:"hungry", audio:"vc_a_mood_hungry"}
 ];
+/* v40 6번째 질문 — 통화마다 이 중 하나만 골라 물어본다 (정답 없는 자유 대답) */
+var CV_FAV = [
+  {id:"color", ko:"색깔", qEn:"What is your favorite color?", qKo:"좋아하는 색깔은 뭐니?", q:"vc_q_fav_color",
+   options:[{en:"Red",ko:"빨강",emoji:"❤️"},{en:"Blue",ko:"파랑",emoji:"💙"},
+            {en:"Yellow",ko:"노랑",emoji:"💛"},{en:"Green",ko:"초록",emoji:"💚"}]},
+  {id:"animal", ko:"동물", qEn:"What is your favorite animal?", qKo:"좋아하는 동물은 뭐니?", q:"vc_q_fav_animal",
+   options:[{en:"Dog",ko:"강아지",emoji:"🐶"},{en:"Cat",ko:"고양이",emoji:"🐱"},
+            {en:"Rabbit",ko:"토끼",emoji:"🐰"},{en:"Dinosaur",ko:"공룡",emoji:"🦕"}]},
+  {id:"season", ko:"계절", qEn:"What is your favorite season?", qKo:"좋아하는 계절은 뭐니?", q:"vc_q_fav_season",
+   options:[{en:"Spring",ko:"봄",emoji:"🌸"},{en:"Summer",ko:"여름",emoji:"☀️"},
+            {en:"Fall",ko:"가을",emoji:"🍂"},{en:"Winter",ko:"겨울",emoji:"❄️"}]},
+  {id:"food", ko:"음식", qEn:"What is your favorite food?", qKo:"좋아하는 음식은 뭐니?", q:"vc_q_fav_food",
+   options:[{en:"Pizza",ko:"피자",emoji:"🍕"},{en:"Noodles",ko:"국수",emoji:"🍜"},
+            {en:"Rice",ko:"밥",emoji:"🍚"},{en:"Chicken",ko:"치킨",emoji:"🍗"}]},
+  {id:"fruit", ko:"과일", qEn:"What is your favorite fruit?", qKo:"좋아하는 과일은 뭐니?", q:"vc_q_fav_fruit",
+   options:[{en:"Apple",ko:"사과",emoji:"🍎"},{en:"Banana",ko:"바나나",emoji:"🍌"},
+            {en:"Strawberry",ko:"딸기",emoji:"🍓"},{en:"Grapes",ko:"포도",emoji:"🍇"}]}
+];
 /* 기분 표정 — OS 이모지 대신 파스텔 인라인 SVG (미리보기와 같은 그림) */
 var CV_FACE = {
   happy:'<svg viewBox="0 0 48 48" fill="none" stroke="#6B5A4E" stroke-width="2.6" stroke-linecap="round"><path d="M13.6 21.4c1.7-2.3 4.6-2.3 6.3 0"/><path d="M28.1 21.4c1.7-2.3 4.6-2.3 6.3 0"/><path d="M16.8 28.6c2.2 3.6 5 5 7.2 5s5-1.4 7.2-5"/><circle cx="11.8" cy="27.4" r="2.7" fill="#FFB2C8" stroke="none"/><circle cx="36.2" cy="27.4" r="2.7" fill="#FFB2C8" stroke="none"/></svg>',
@@ -4891,11 +4922,15 @@ var cvOv=$("#callOv"), cvInView=$("#cvIncomingView"), cvCallStage=$("#cvCallStag
     cvStepBadge=$("#cvStep"), cvTimerEl=$("#cvTimer"), cvSummaryEl=$("#cvSummary"),
     cvPanelTitle=$("#cvPanelTitle"), cvMicBtn=$("#cvMic"), cvReplayBtn=$("#cvReplay"),
     cvTodayEl=$("#cvToday"), cvRingEl=$("#cvRingtone"), cvConnectEl=$("#cvConnect"),
-    cvAvatarWrap=$("#cvAvatar"), cvIncomingPika=$("#cvIncomingPika"), cvPipTag=$("#cvPipTag");
+    cvAvatarWrap=$("#cvAvatar"), cvIncomingPika=$("#cvIncomingPika"), cvPipTag=$("#cvPipTag"),
+    cvPipImg=$("#cvPipImg"), cvSkipBtn=$("#cvSkip");
 
 var cvSteps=[], cvStepIdx=0, cvSeconds=0, cvTimerId=null, cvLocked=false, cvResults=[],
     cvRinging=false, cvRingTimer=null, cvPikaState=null, cvRec=null, cvListenToken=0,
     cvMicBlocked=false, cvRetries=0, cvOpen=false;
+/* v40 — 마이크는 「이 질문의 답을 기다리는 동안」 계속 열어 둔다 */
+var cvWantListen=false, cvRecRunning=false, cvRecAt=0, cvRestartTimer=null, cvMoodTimer=null,
+    cvSessionFinal="", cvSessionInterim="", cvQuickEnds=0, cvNetFails=0;
 var cvTodayParts=null;
 /* 수원 현재 날씨 — 마지막으로 받아 둔 값(30분 재사용). 못 받으면 흐림으로 안전하게. */
 var cvWx={key:"cloudy", temp:null, at:0};
@@ -4956,10 +4991,41 @@ function cvPaintToday(){
   cvTodayEl.textContent=t.m+"/"+t.d+"("+dayKo.charAt(0)+") · 수원 "+w.short+(cvWx.temp==null?"":" "+cvWx.temp+"°C");
 }
 
-/* ---------- 이름 ---------- */
-function cvIsNaeun(){ return String(CHILD||"").toUpperCase()==="NAEUN"; }
-function cvNice(){ var n=String(CHILD||"NAEUN"); return n.charAt(0)+n.slice(1).toLowerCase(); }
-function cvKoName(){ return cvIsNaeun() ? "나은" : cvNice(); }
+/* ---------- 이름 ----------
+   v40: 이름에 따라 부르는 말·인사 목소리·작은 화면 그림이 달라진다.
+   원준(WONJUN·WONJOON·원준)과 동화(DONGHWA·동화)는 남자아이 그림과 전용 인사 음성을 쓴다. */
+function cvKey(){
+  var n=String(CHILD||"").replace(/\s+/g,"").toUpperCase();
+  if(n==="WONJUN"||n==="WONJOON"||n==="원준") return "wonjun";
+  if(n==="DONGHWA"||n==="DONGHWA"||n==="동화") return "donghwa";
+  if(n==="NAEUN"||n==="나은"||n==="나은이") return "naeun";
+  return "generic";
+}
+var CV_GIRL_IMG="./images/videocall/kid.webp?v=39";
+var CV_BOY_IMG="./images/videocall/kid_boy.webp?v=40";
+var CV_WHO={
+  naeun:  {en:"Naeun",   ko:"나은", img:CV_GIRL_IMG, greet:"안녕 나은아!",  q:"vc_q_day",         done:"vc_done"},
+  wonjun: {en:"Wonjun",  ko:"원준", img:CV_BOY_IMG,  greet:"안녕 원준아!",  q:"vc_q_day_wonjun",  done:"vc_done_wonjun"},
+  donghwa:{en:"Donghwa", ko:"동화", img:CV_BOY_IMG,  greet:"안녕 동화야!",  q:"vc_q_day_donghwa", done:"vc_done_donghwa"},
+  generic:{en:"",        ko:"",     img:CV_GIRL_IMG, greet:"",              q:"vc_q_day_generic", done:"vc_done_generic"}
+};
+function cvWho(){ return CV_WHO[cvKey()] || CV_WHO.generic; }
+function cvIsNaeun(){ return cvKey()==="naeun"; }
+function cvNice(){
+  var w=cvWho();
+  if(w.en) return w.en;
+  var n=String(CHILD||"NAEUN");
+  return n.charAt(0)+n.slice(1).toLowerCase();
+}
+function cvKoName(){
+  var w=cvWho();
+  if(w.ko) return w.ko;
+  return cvNice();
+}
+function cvGreet(){
+  var w=cvWho();
+  return w.greet || ("안녕 "+cvNice()+"!");
+}
 
 /* ---------- 피카츄 영상 (talk / idle / cheer) ---------- */
 function cvSetPika(state){
@@ -4973,8 +5039,10 @@ function cvSetPika(state){
   });
   if(cvAvatarWrap) cvAvatarWrap.classList.toggle("cv-speaking", state!=="idle");
 }
-/* 질문·칭찬 소리는 앱 공용 목소리 요소(say)로 낸다 — vc_ 이름은 audio/videocall/ 에서 받는다 */
+/* 질문·칭찬 소리는 앱 공용 목소리 요소(say)로 낸다 — vc_ 이름은 audio/videocall/ 에서 받는다
+   v40: 피카츄 목소리를 마이크가 듣지 않도록, 소리를 내기 전에 귀를 닫는다 */
 function cvSay(name, onEnd, pose){
+  cvCancelListen();
   cvSetPika(pose || "talk");
   say(name, function(){ cvSetPika("idle"); if(onEnd) onEnd(); });
 }
@@ -5011,10 +5079,40 @@ function cvStopRing(){
 
 /* ---------- 음성인식 ---------- */
 function cvSR(){ return window.SpeechRecognition || window.webkitSpeechRecognition; }
+/* v40 — 계속 듣기 상태 표시: 마이크 배지(초록 펄스 + 「듣는 중」)와
+   카드 위 안내 문구에 "듣고 있어요 · 천천히 말해도 돼요"를 보여 준다. */
+var CV_HINT_LISTEN="👂 듣고 있어요 · 천천히 말해도 돼요";
+function cvPanelHint(){
+  if(!cvPanelTitle) return;
+  var s=cvSteps[cvStepIdx];
+  var on=!!(cvWantListen && cvOpen && !cvLocked);
+  cvPanelTitle.classList.toggle("cv-listen-on", on);
+  if(on) cvPanelTitle.textContent=CV_HINT_LISTEN;
+  else if(s) cvPanelTitle.textContent = s.free ? (s.panelTitle || "어떤 기분이든 다 좋아!") : "크게 말하고 카드를 톡!";
+}
+function cvSetListening(on){
+  if(cvMicBtn){
+    cvMicBtn.classList.toggle("cv-listening", !!on);
+    var lb=$("#cvMicLabel");
+    if(lb) lb.textContent = on ? "듣는 중" : "말하기";
+  }
+  cvPanelHint();
+}
+/* 마이크를 확실하게 닫는다 — 피카츄가 말할 때・답이 정해졌을 때・통화를 끝낼 때 */
 function cvCancelListen(){
+  cvWantListen=false;
+  clearTimeout(cvRestartTimer); cvRestartTimer=null;
+  clearTimeout(cvMoodTimer); cvMoodTimer=null;
   cvListenToken++;
   if(cvRec){ try{ cvRec.onresult=cvRec.onerror=cvRec.onend=null; cvRec.abort(); }catch(e){} cvRec=null; }
-  if(cvMicBtn) cvMicBtn.classList.remove("cv-listening");
+  cvRecRunning=false;
+  cvSetListening(false);
+}
+function cvMicFail(){
+  cvMicBlocked=true;
+  cvCancelListen();
+  if(cvMicBtn) cvMicBtn.classList.add("cv-hidden");
+  toast("마이크를 쓸 수 없어요. 카드를 눌러도 좋아요!");
 }
 function cvNorm(t){
   return String(t||"").toLowerCase().replace(/[^a-z0-9가-힣 ]+/g," ").replace(/\s+/g," ").trim();
@@ -5062,35 +5160,123 @@ function cvBestMatch(text, options){
   });
   return {idx:best, score:bestScore};
 }
+/* ── 듣기 시작 ────────────────────────────────────────────────
+   v40: continuous·interimResults 로 질문 하나를 받는 동안 계속 듣는다.
+   안드로이드 크롬은 continuous=true 여도 조용한 시간이 길면 onend 를 내므로,
+   「아직 이 질문의 답을 기다리는 중」이면 200ms 뒤 스스로 다시 켠다. */
 function cvStartListen(){
   if(!cvOpen || cvLocked || cvMicBlocked) return;
-  var SR=cvSR();
-  if(!SR) return;
-  cvCancelListen();
-  var rec;
-  try{ rec=new SR(); }catch(e){ cvMicBlocked=true; return; }
-  cvRec=rec;
-  var token=cvListenToken;
+  var s=cvSteps[cvStepIdx];
+  if(!s) return;
+  if(!cvSR()) return;
+  if(cvWantListen) return;              /* 이미 듣고 있다 — onend 뒤 재시작이 이어 간다 */
+  clearTimeout(cvRestartTimer); cvRestartTimer=null;
+  cvSessionFinal=""; cvSessionInterim="";
+  cvQuickEnds=0; cvNetFails=0;
+  cvWantListen=true;
+  cvSetListening(true);
+  cvSpawnRec();
+}
+function cvBindRec(rec, token){
   rec.lang="en-US";
-  rec.interimResults=false;
+  rec.continuous=true;                  /* 몇 초 말이 없어도 중간에 꺼지지 않게 */
+  rec.interimResults=true;              /* 말하는 도중에도 조각조각 들어와 바로 알아듣게 */
   rec.maxAlternatives=3;
-  rec.continuous=false;
-  cvMicBtn.classList.add("cv-listening");
-  rec.onresult=function(e){
-    if(token!==cvListenToken || !cvOpen) return;
-    var alts=[];
-    try{ for(var i=0;i<e.results[0].length;i++) alts.push(e.results[0][i].transcript); }catch(err){}
-    cvMicBtn.classList.remove("cv-listening");
-    cvHeard(alts);
-  };
-  rec.onerror=function(ev){
-    if(token!==cvListenToken) return;
-    cvMicBtn.classList.remove("cv-listening");
-    var er=ev && ev.error;
-    if(er==="not-allowed" || er==="service-not-allowed") cvMicBlocked=true;   /* 거부되면 카드 터치로 */
-  };
-  rec.onend=function(){ if(token===cvListenToken) cvMicBtn.classList.remove("cv-listening"); };
-  try{ rec.start(); }catch(e){ cvMicBtn.classList.remove("cv-listening"); }
+  rec.onresult=function(e){ if(token===cvListenToken) cvOnSRResult(e); };
+  rec.onerror=function(ev){ if(token===cvListenToken) cvOnSRError(ev); };
+  rec.onend=function(){ if(token===cvListenToken) cvOnSREnd(); };
+}
+/* 같은 인스턴스를 다시 켜는 쪽이 오디오 세션이 따뜻해 첫 말을 놓치지 않는다.
+   다시 못 켜면(InvalidStateError) 새 인스턴스로 한 번 더 시도한다. */
+function cvSpawnRec(){
+  var SR=cvSR();
+  if(!SR || !cvWantListen) return;
+  if(!cvRec){
+    var rec;
+    try{ rec=new SR(); }catch(e){ cvMicFail(); return; }
+    cvBindRec(rec, cvListenToken);
+    cvRec=rec;
+  }
+  cvRecAt=Date.now();
+  try{ cvRec.start(); cvRecRunning=true; return; }catch(e){ cvRecRunning=false; }
+  var old=cvRec; cvRec=null;
+  try{ old.onresult=old.onerror=old.onend=null; old.abort(); }catch(e2){}
+  var rec2;
+  try{ rec2=new SR(); }catch(e3){ cvMicFail(); return; }
+  cvBindRec(rec2, cvListenToken);
+  cvRec=rec2; cvRecAt=Date.now();
+  try{ rec2.start(); cvRecRunning=true; }
+  catch(e4){ cvRecRunning=false; cvRestartSoon(400); }
+}
+function cvRestartSoon(delay){
+  clearTimeout(cvRestartTimer);
+  cvRestartTimer=setTimeout(function(){
+    cvRestartTimer=null;
+    if(!cvWantListen || !cvOpen || cvLocked || cvMicBlocked) return;
+    cvSpawnRec();
+  }, delay || 200);
+}
+function cvOnSREnd(){
+  cvRecRunning=false;
+  if(!cvWantListen || !cvOpen || cvLocked || cvMicBlocked){ cvSetListening(false); return; }
+  /* 켜자마자 계속 끝나면 마이크·권한 문제 — 몇 번만 시도하고 카드 터치로 돌린다 */
+  if(cvRecAt && (Date.now()-cvRecAt) < 300){
+    cvQuickEnds++;
+    if(cvQuickEnds>=4){ cvMicFail(); return; }
+  } else cvQuickEnds=0;
+  cvRestartSoon(200);                  /* 배지는 켜 둔 채로 계속 듣는다 */
+}
+function cvOnSRError(ev){
+  var er=ev && ev.error;
+  cvRecRunning=false;
+  if(er==="aborted") return;            /* 우리가 끌 때 */
+  if(er==="not-allowed" || er==="service-not-allowed" || er==="audio-capture"){ cvMicFail(); return; }
+  if(er==="network"){
+    cvNetFails++;
+    if(cvNetFails>=2){ cvWantListen=false; cvSetListening(false); toast("소리가 잘 안 들려요. 카드를 눌러도 좋아요!"); return; }
+  }
+  /* no-speech — 조용해서 끊긴 것뿐이니 onend 뒤 다시 켠다 */
+}
+function cvOnSRResult(e){
+  if(!cvOpen || cvLocked) return;
+  var s=cvSteps[cvStepIdx];
+  if(!s) return;
+  var fin="", int="";
+  try{
+    for(var i=e.resultIndex||0;i<e.results.length;i++){
+      var r=e.results[i]; if(!r) continue;
+      var t=(r[0] && r[0].transcript) || "";
+      if(r.isFinal) fin+=" "+t; else int+=" "+t;
+    }
+  }catch(err){}
+  fin=fin.replace(/\s+/g," ").trim(); int=int.replace(/\s+/g," ").trim();
+  if(!fin && !int) return;
+  cvNetFails=0; cvQuickEnds=0;
+  if(fin) cvSessionFinal=(cvSessionFinal ? cvSessionFinal+" " : "")+fin;
+  cvSessionInterim=int;
+  var now=(cvSessionFinal+" "+int).replace(/\s+/g," ").trim();
+  /* 보기 낱말이 또렷하게 들리면 카드를 누른 것처럼 바로 넘어간다 */
+  var m=cvBestMatch(now, s.options);
+  if(m.idx>=0 && m.score<=1){ cvHitOption(m.idx); return; }
+  if(s.free){
+    /* 기분 질문은 문장이 중간에 잘리지 않게 — 확정(isFinal)되면 그때 받는다 */
+    if(cvSessionFinal){ cvMoodAny(cvSessionFinal); return; }
+    clearTimeout(cvMoodTimer);
+    cvMoodTimer=setTimeout(function(){
+      cvMoodTimer=null;
+      if(!cvWantListen || !cvOpen || cvLocked) return;
+      var said=(cvSessionFinal+" "+cvSessionInterim).replace(/\s+/g," ").trim();
+      if(said) cvMoodAny(said);          /* 말이 끊긴 채 끝나도 들은 데까지는 받아 준다 */
+    }, 3200);
+    return;
+  }
+  if(fin) cvHeard([now]);               /* 정답이 아니면 계속 들으면서 한 번 더 안내 */
+}
+function cvHitOption(idx){
+  var btn=cvChoicesGrid && cvChoicesGrid.children[idx];
+  if(!btn) return;
+  cvCancelListen();                    /* 답이 정해졌으면 마이크를 깔끔히 닫는다 */
+  btn.click();
 }
 function cvHeard(alts){
   if(!cvOpen || cvLocked) return;
@@ -5101,22 +5287,21 @@ function cvHeard(alts){
     var r=cvBestMatch(a, s.options);
     if(r.idx>=0 && r.score<bestScore){ best=r.idx; bestScore=r.score; }
   });
-  if(best>=0 && cvChoicesGrid.children[best]){
-    cvChoicesGrid.children[best].click();
-    return;
-  }
+  if(best>=0 && bestScore<=2){ cvHitOption(best); return; }
   if(s.free){ cvMoodAny(alts[0]||""); return; }      /* 정답이 없는 기분 질문 — 어떤 말이든 받아 준다 */
-  toast("다시 한 번 말해 볼까요?");
-  if(cvRetries<1){
-    cvRetries++;
-    setTimeout(function(){ if(cvOpen && !cvLocked) cvStartListen(); }, 800);
-  }
+  if(cvLocked) return;
+  cvRetries++;
+  cvSessionFinal=""; cvSessionInterim="";
+  if(cvRetries<2){ toast("다시 한 번 말해 볼까요?"); return; }   /* 마이크는 계속 켜 둔다 */
+  cvRetries=0;
+  cvSay("vc_retry", function(){ if(cvOpen && !cvLocked) cvStartListen(); });
 }
 
 /* ---------- 화면 그리기 ---------- */
 function cvBadgeMarkup(o){
   if(o.img) return '<img src="'+o.img+'" alt="'+o.en+'">';
   if(o.n) return '<div class="cv-choice-badge cv-num cv-b-m'+o.n+'">'+o.n+'</div>';
+  if(o.emoji) return '<div class="cv-choice-badge cv-hint" aria-hidden="true">'+o.emoji+'</div>';
   if(o.short) return '<div class="cv-choice-badge cv-b-'+o.tone+'">'+o.short+'</div>';
   if(CV_FACE[o.tone]) return '<div class="cv-choice-badge cv-mood cv-b-'+o.tone+'">'+CV_FACE[o.tone]+'</div>';
   return "";
@@ -5134,8 +5319,8 @@ function cvBuildOptions(){
   months=months.map(function(n){ return CV_MONTHS[n-1]; });
   var day=CV_DAYS[t.wd], season=cvSeasonOf(m);
   cvSteps=[
-    {id:"day", label:"요일", qEn:"Hi "+cvNice()+"! What day is it today?", qKo:"안녕 "+cvKoName()+"아! 오늘 무슨 요일이야?",
-     qAudio:cvIsNaeun()?"vc_q_day":"vc_q_day_generic", answerKey:day.key, options:CV_DAYS},
+    {id:"day", label:"요일", qEn:"Hi "+cvNice()+"! What day is it today?", qKo:cvGreet()+" 오늘 무슨 요일이야?",
+     qAudio:cvWho().q, answerKey:day.key, options:CV_DAYS},
     {id:"weather", label:"날씨", qEn:"How's the weather today?", qKo:"오늘 날씨는 어때?",
      qAudio:"vc_q_weather", keyFn:function(){ return cvWx.key; }, options:CV_WX},
     {id:"month", label:"월", qEn:"What month is it?", qKo:"지금은 몇 월이야?",
@@ -5143,8 +5328,20 @@ function cvBuildOptions(){
     {id:"season", label:"계절", qEn:"What season is it?", qKo:"지금은 어떤 계절이야?",
      qAudio:"vc_q_season", answerKey:season.key, options:CV_SEASONS},
     {id:"mood", label:"기분", qEn:"How are you feeling today?", qKo:"오늘 기분이 어떠니?",
-     qAudio:"vc_q_mood", free:true, options:CV_MOODS}
+     qAudio:"vc_q_mood", free:true, options:CV_MOODS,
+     panelTitle:"어떤 기분이든 다 좋아!", reactAudio:"vc_a_mood_any",
+     reactEn:"I hear you!", reactKo:"그렇구나! 말해 줘서 고마워!",
+     emptyEn:"I told you!", emptyKo:"말했어요"}
   ];
+  /* 6번째 — 「좋아하는 ●●은 뭐니?」 다섯 가지 중 하나를 이번 통화에 하나만 */
+  var fav=CV_FAV[Math.floor(Math.random()*CV_FAV.length)];
+  cvSteps.push({
+    id:"fav", label:"좋아하는 "+fav.ko, qEn:fav.qEn, qKo:fav.qKo, qAudio:fav.q,
+    free:true, panelTitle:"좋아하는 걸 말해 보자!",
+    options:fav.options.map(function(o){ var c={en:o.en, ko:o.ko, emoji:o.emoji}; c.audio="vc_a_fav_any"; return c; }),
+    reactAudio:"vc_a_fav_any", reactEn:"Ooh, I love that too!", reactKo:"정말? 나도 좋아해! 센스 짱!",
+    emptyEn:"It's a secret!", emptyKo:"비밀이래요"
+  });
 }
 function cvRenderStep(){
   cvLocked=false; cvRetries=0;
@@ -5154,7 +5351,8 @@ function cvRenderStep(){
   cvStepBadge.textContent=(cvStepIdx+1)+" / "+cvSteps.length;
   cvPromptEn.textContent=s.qEn;
   cvPromptKo.textContent=s.qKo;
-  cvPanelTitle.textContent=s.free ? "어떤 기분이든 다 좋아!" : "크게 말하고 카드를 톡!";
+  cvPanelHint();
+  if(cvSkipBtn) cvSkipBtn.classList.toggle("cv-hidden", s.id!=="fav");   /* v40: 6번째에만 「넘어가기」 */
   cvChoicesGrid.className="cv-choices"+(s.id==="day" ? " cv-choices--days" : "");
   cvChoicesGrid.innerHTML="";
   s.options.forEach(function(opt){
@@ -5204,21 +5402,47 @@ function cvPick(btn, opt, s){
     }, 350);
   }, "cheer");
 }
-/* 5번째 기분 — happy/good/sleepy/hungry 가 아닌 말도 그대로 받아 준다 */
-function cvMoodAny(heard){
+/* 자유 대답 — happy/good/sleepy/hungry 가 아닌 말도 그대로 받아 준다 */
+/* 정답이 없는 자유 대답 단계(기분·좋아하는 것) — 무슨 말이든 받아 주고 리액션 음성을 들려준다 */
+function cvFreeAny(heard){
   if(cvLocked) return;
+  var s=cvSteps[cvStepIdx];
+  if(!s) return;
   cvLocked=true;
   cvCancelListen();
   /* 아이가 한 말을 요약에 한 줄로 — 낱말 중간에서 자르지 않고, 첫 글자만 대문자로 */
   var said=String(heard||"").trim().replace(/\s+/g," ");
   if(said.length>22){ said=said.slice(0,22).replace(/\s+\S*$/,"").replace(/[\s,.;:!?]+$/,"")+"…"; }
   if(said) said=said.charAt(0).toUpperCase()+said.slice(1);
-  cvResults[cvStepIdx]={label:"기분", en:said || "I told you!", ko:said ? "" : "말했어요"};
-  cvPromptEn.textContent="I hear you!";
-  cvPromptKo.textContent="그렇구나! 말해 줘서 고마워!";
-  cvSay("vc_a_mood_any", function(){
-    setTimeout(function(){ if(cvOpen) cvFinish(); }, 350);
+  cvResults[cvStepIdx]={label:s.label, en:said || (s.emptyEn||"I told you!"), ko:said ? "" : (s.emptyKo||"말했어요")};
+  cvPromptEn.textContent=s.reactEn || "I hear you!";
+  cvPromptKo.textContent=s.reactKo || "그렇구나! 말해 줘서 고마워!";
+  cvSay(s.reactAudio || "vc_a_mood_any", function(){
+    setTimeout(function(){
+      if(!cvOpen) return;
+      cvStepIdx++;
+      if(cvStepIdx<cvSteps.length) cvRenderStep();     /* 기분 → 좋아하는 ●● → 완료 */
+      else cvFinish();
+    }, 350);
   }, "cheer");
+}
+var cvMoodAny = cvFreeAny;      /* 예전 이름 그대로 쓰는 곳이 있다 */
+/* 6번째 「좋아하는 ●●」 — 말없이 「넘어가기」를 눌러도 다음으로 */
+function cvFavSkip(){
+  if(cvLocked) return;
+  var s=cvSteps[cvStepIdx];
+  if(!s || s.id!=="fav") return;
+  cvLocked=true;
+  cvCancelListen();
+  cvResults[cvStepIdx]={label:s.label, en:s.emptyEn||"It's a secret!", ko:s.emptyKo||"비밀이래요"};
+  cvPromptEn.textContent="Okay! Maybe next time!";
+  cvPromptKo.textContent="알겠어! 다음에 알려 줄래?";
+  setTimeout(function(){
+    if(!cvOpen) return;
+    cvStepIdx++;
+    if(cvStepIdx<cvSteps.length) cvRenderStep();
+    else cvFinish();
+  }, 500);
 }
 function cvFinish(){
   cvCancelListen();
@@ -5227,6 +5451,7 @@ function cvFinish(){
   cvDonePanel.classList.remove("cv-hidden");
   cvStepBadge.textContent="완료!";
   cvMicBtn.classList.add("cv-hidden");
+  if(cvSkipBtn) cvSkipBtn.classList.add("cv-hidden");
   cvReplayBtn.classList.add("cv-hidden");
   cvPromptEn.textContent="Great job, "+cvNice()+"! Bye bye!";
   cvPromptKo.textContent=cvKoName()+" 최고야! 내일 또 통화하자!";
@@ -5237,7 +5462,7 @@ function cvFinish(){
   });
   cvSummaryEl.innerHTML=html;
   fanfare();
-  cvSay(cvIsNaeun()?"vc_done":"vc_done_generic", null, "cheer");
+  cvSay(cvWho().done, null, "cheer");
 }
 function cvClock(on){
   clearInterval(cvTimerId); cvTimerId=null;
@@ -5262,6 +5487,7 @@ function cvStartCall(){
   cvSpeechBar.classList.remove("cv-hidden");
   cvAnsPanel.classList.add("cv-hidden");
   cvMicBtn.classList.toggle("cv-hidden", !cvSR() || cvMicBlocked);
+  if(cvSkipBtn) cvSkipBtn.classList.add("cv-hidden");
   cvReplayBtn.classList.remove("cv-hidden");
   cvStepBadge.textContent="1 / "+cvSteps.length;
   cvPromptEn.textContent=cvSteps[0].qEn;
@@ -5284,8 +5510,9 @@ function cvShowIncoming(){
   cvAnsPanel.classList.add("cv-hidden");
   cvDonePanel.classList.add("cv-hidden");
   cvMicBtn.classList.add("cv-hidden");
+  if(cvSkipBtn) cvSkipBtn.classList.add("cv-hidden");
   cvReplayBtn.classList.add("cv-hidden");
-  cvStepBadge.textContent="1 / 5";
+  cvStepBadge.textContent="1 / "+cvSteps.length;
   cvClock(false);
   cvPikaState=null;
   cvSetPika("idle");  /* 통화 화면 영상은 미리 대기 */
@@ -5300,6 +5527,7 @@ function openVideoCall(){
   cvPaintToday();
   cvShowIncoming();
   cvPipTag.textContent=String(CHILD||"NAEUN");
+  if(cvPipImg) cvPipImg.src=cvWho().img;      /* v40: 원준·동화는 남자아이 그림 */
   sayHold=null;
   stopSay();
   unlockAudio();
@@ -5335,6 +5563,7 @@ if(cvMicBtn) cvMicBtn.addEventListener("click", function(){
   if(!cvSR() || cvMicBlocked){ toast("카드를 눌러도 좋아요!"); return; }
   cvStartListen();
 });
+if(cvSkipBtn) cvSkipBtn.addEventListener("click", function(){ cvFavSkip(); });
 /* 영상이 실제로 재생되면 그 아래 정지 그림은 감춘다 */
 if(cvCallStage) cvCallStage.querySelectorAll("video").forEach(function(v){
   v.addEventListener("playing", function(){ var w=v.closest(".cv-avatar-wrap"); if(w) w.classList.add("cv-vid-live"); });
@@ -5345,7 +5574,8 @@ document.addEventListener("visibilitychange", function(){
   if(document.hidden){ try{ cvRingEl.pause(); if(navigator.vibrate) navigator.vibrate(0); }catch(e){} }
   else if(cvRinging){ cvTryRingtone(); cvBuzz(); }
 });
-window.__cv = { open:openVideoCall, close:cvHide, get steps(){ return cvSteps; }, get wx(){ return cvWx; }, get today(){ return cvTodayParts; } };
+window.__cv = { open:openVideoCall, close:cvHide, get steps(){ return cvSteps; }, get wx(){ return cvWx; }, get today(){ return cvTodayParts; },
+  get listening(){ return cvWantListen; }, get micBlocked(){ return cvMicBlocked; }, get stepIdx(){ return cvStepIdx; } };
 
 /* ================= 뒤로가기 (안드로이드 < 버튼) =================
    화면(놀이·팝업)을 열 때마다 history 칸을 한 개 쌓고, 뒤로가기(popstate)는

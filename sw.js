@@ -1,6 +1,17 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v40 — 🎤 「피카츄 영상통화」 마이크가 아이가 생각하는 동안에도 꺼지지 않습니다.
+      SpeechRecognition 을 continuous·interimResults 로 켜 두고, 안드로이드 크롬이
+      잠깐 조용하다가 onend 를 내면 200ms 뒤 스스로 다시 켭니다. 답이 정해지거나
+      피카츄가 말할 때·통화를 끝낼 때만 귀를 닫고, 5번째 기분 질문은 문장이
+      중간에 잘리지 않게 확정된 뒤에 받아 줍니다. 화면에는 「듣는 중」 마이크 배지와
+      「천천히 말해도 돼요 · 계속 듣고 있어요」 안내가 유지됩니다.
+      또 이름이 원준(WONJUN·WONJOON)·동화(DONGHWA)이면 작은 화면이 남자아이
+      그림(kid_boy)으로 바뀌고, 그 이름이 든 인사·완료 음성(q_day_wonjun …)을 틀어요.
+      완료 직전에는 「좋아하는 ●●은 뭐니?」(색깔·동물·계절·음식·과일) 중 한 가지를
+      골라 물어보는 6번째 자유 대답 질문이 들어갑니다(정답 없음, 힌트 카드·넘어가기).
+
    v39 — 📞 「피카츄 영상통화」를 넣고 「풍선 톡톡」을 걷어냈습니다.
       홈 카드를 누르는 즉시 따르릉 벨소리·진동이 나고, 피카츄가 오늘 요일·날씨·월·
       계절·기분을 영어로 물어봐요(수원 실시간 날씨 Open-Meteo, Asia/Seoul 날짜).
@@ -107,7 +118,7 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v39";
+var CACHE = "chocofun-english-v40";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
    포켓몬 100마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
@@ -130,6 +141,14 @@ var ASSETS = ["./manifest.webmanifest", "./icon-192.png",
               /* v39: 영상통화 — 카드를 누르는 순간 울려야 하는 벨소리·연결음만 미리 담는다 */
               "./audio/videocall/ringtone.mp3?v=39", "./audio/videocall/connect.mp3?v=39",
               "./images/videocall/pika.webp?v=39", "./images/videocall/kid.webp?v=39",
+              /* v40: 원준·동화 — 남자아이 작은 화면 그림과 전용 인사·완료 음성 */
+              "./images/videocall/kid_boy.webp?v=40",
+              "./audio/videocall/q_day_wonjun.mp3?v=40", "./audio/videocall/done_wonjun.mp3?v=40",
+              "./audio/videocall/q_day_donghwa.mp3?v=40", "./audio/videocall/done_donghwa.mp3?v=40",
+              /* v40: 6번째 「좋아하는 ●●은 뭐니?」 질문 5가지 + 리액션 */
+              "./audio/videocall/q_fav_color.mp3?v=40", "./audio/videocall/q_fav_animal.mp3?v=40",
+              "./audio/videocall/q_fav_season.mp3?v=40", "./audio/videocall/q_fav_food.mp3?v=40",
+              "./audio/videocall/q_fav_fruit.mp3?v=40", "./audio/videocall/a_fav_any.mp3?v=40",
               /* v17: 상단 버튼 4종(공지·계획·알파벳) 미니 아이콘 */
               "./images/ui/pill-notice.webp?v=24", "./images/ui/pill-plan.webp?v=24",
               "./images/ui/pill-abc.webp?v=24",
