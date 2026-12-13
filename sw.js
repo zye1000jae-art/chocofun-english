@@ -1,6 +1,13 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v39 — 📞 「피카츄 영상통화」를 넣고 「풍선 톡톡」을 걷어냈습니다.
+      홈 카드를 누르는 즉시 따르릉 벨소리·진동이 나고, 피카츄가 오늘 요일·날씨·월·
+      계절·기분을 영어로 물어봐요(수원 실시간 날씨 Open-Meteo, Asia/Seoul 날짜).
+      질문이 끝나면 마이크가 저절로 켜져 아이 말을 듣고, 안 되면 카드를 눌러 답합니다.
+      영상(video/pika_*.mp4)은 **캐시에 담지 않고 그대로 통과**시킵니다 — 아이패드
+      Safari 에서 영상이 끊기지 않게. 벨소리·연결음은 가볍고 바로 필요해서 미리 담아 둡니다.
+
    v38 — 🎵 MUSIC에 3번 곡 「Days of the week song」(부제: 월~일 요일 노래 · 점점
       빨라져요)을 더했습니다. 선생님이 보내 주신 요일 노래(1분 11초)를
       audio/days_of_the_week.mp3 로 넣고, 옆 그림은 푸린이 마이크를 들고 노래하는
@@ -100,7 +107,7 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v38";
+var CACHE = "chocofun-english-v39";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
    포켓몬 100마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
@@ -118,8 +125,11 @@ var ASSETS = ["./manifest.webmanifest", "./icon-192.png",
               "./images/ui/poke-piplup-sm.webp?v=23",
               "./images/ui/class5.webp?v=24", "./images/ui/book.webp?v=16",
               "./images/ui/game-match.webp?v=24", "./images/ui/game-listen.webp?v=24",
-              "./images/ui/game-balloon.webp?v=24", "./images/ui/game-trace.webp?v=24",
+              "./images/ui/game-videocall.webp?v=39", "./images/ui/game-trace.webp?v=24",
               "./images/ui/game-speak.webp?v=24",
+              /* v39: 영상통화 — 카드를 누르는 순간 울려야 하는 벨소리·연결음만 미리 담는다 */
+              "./audio/videocall/ringtone.mp3?v=39", "./audio/videocall/connect.mp3?v=39",
+              "./images/videocall/pika.webp?v=39", "./images/videocall/kid.webp?v=39",
               /* v17: 상단 버튼 4종(공지·계획·알파벳) 미니 아이콘 */
               "./images/ui/pill-notice.webp?v=24", "./images/ui/pill-plan.webp?v=24",
               "./images/ui/pill-abc.webp?v=24",
@@ -153,8 +163,12 @@ self.addEventListener("activate", function(e){
 self.addEventListener("fetch", function(e){
   var req = e.request;
   if (req.method !== "GET") return;
-  /* 다른 사이트(폰트·CDN) 요청은 그대로 브라우저에 맡긴다 */
-  if (new URL(req.url).origin !== location.origin) return;
+  var reqUrl = new URL(req.url);
+  /* 다른 사이트(폰트·CDN·Open-Meteo 날씨) 요청은 그대로 브라우저에 맡긴다 */
+  if (reqUrl.origin !== location.origin) return;
+  /* v39: 영상(mp4)은 절대 캐시하지 않고 가로채지도 않는다.
+     서비스워커가 mp4 를 물면 아이패드 Safari 에서 영상이 끊기고 버퍼링이 생긴다. */
+  if (/\.mp4$/i.test(reqUrl.pathname)) return;
   /* 오디오 구간(Range) 요청은 브라우저에 그대로 맡긴다 */
   if (req.headers.get("range")) return;
 
