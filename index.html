@@ -4930,7 +4930,7 @@ var cvSteps=[], cvStepIdx=0, cvSeconds=0, cvTimerId=null, cvLocked=false, cvResu
     cvMicBlocked=false, cvRetries=0, cvOpen=false;
 /* v40 — 마이크는 「이 질문의 답을 기다리는 동안」 계속 열어 둔다 */
 var cvWantListen=false, cvRecRunning=false, cvRecAt=0, cvRestartTimer=null, cvMoodTimer=null,
-    cvSessionFinal="", cvSessionInterim="", cvQuickEnds=0, cvNetFails=0;
+    cvSessionFinal="", cvSessionInterim="", cvQuickEnds=0, cvNetFails=0, cvSpawnCount=0;
 var cvTodayParts=null;
 /* 수원 현재 날씨 — 마지막으로 받아 둔 값(30분 재사용). 못 받으면 흐림으로 안전하게. */
 var cvWx={key:"cloudy", temp:null, at:0};
@@ -5139,6 +5139,9 @@ function cvWordScore(text, word){
   for(var i=0;i<toks.length;i++){
     var t=toks[i];
     if(!t) continue;
+    /* v40: 한 글자끼리는 비교하지 않는다 — 「봄」·「밥」 같은 보기 낱말이
+       「i」「a」 같은 한 글자 말과 거리 1로 걸려 엉뚱한 카드가 눌리던 것 */
+    if(t.length<2 || word.length<2) continue;
     if(t.length>=4 && word.indexOf(t)>=0) best=Math.min(best,1);      /* 앞부분만 말해도 (sund…) */
     if(word.length>=4 && t.indexOf(word)>=0) best=Math.min(best,1);
     var lim=word.length>=7?3:(word.length>=5?2:1);
@@ -5172,7 +5175,7 @@ function cvStartListen(){
   if(cvWantListen) return;              /* 이미 듣고 있다 — onend 뒤 재시작이 이어 간다 */
   clearTimeout(cvRestartTimer); cvRestartTimer=null;
   cvSessionFinal=""; cvSessionInterim="";
-  cvQuickEnds=0; cvNetFails=0;
+  cvQuickEnds=0; cvNetFails=0; cvSpawnCount=0;
   cvWantListen=true;
   cvSetListening(true);
   cvSpawnRec();
@@ -5191,6 +5194,7 @@ function cvBindRec(rec, token){
 function cvSpawnRec(){
   var SR=cvSR();
   if(!SR || !cvWantListen) return;
+  cvSpawnCount++;
   if(!cvRec){
     var rec;
     try{ rec=new SR(); }catch(e){ cvMicFail(); return; }
@@ -5230,7 +5234,15 @@ function cvOnSRError(ev){
   var er=ev && ev.error;
   cvRecRunning=false;
   if(er==="aborted") return;            /* 우리가 끌 때 */
-  if(er==="not-allowed" || er==="service-not-allowed" || er==="audio-capture"){ cvMicFail(); return; }
+  if(er==="not-allowed" || er==="service-not-allowed"){
+    /* 아이패드 사파리는 스스로 다시 켜는 것을 막을 수 있다 — 그럴 때는 마이크 버튼을
+       남겨 두어 아이가 한 번 더 누를 수 있게 한다 (처음부터 거부되면 카드 터치로) */
+    if(cvSpawnCount<=1){ cvMicFail(); return; }
+    cvWantListen=false; cvSetListening(false);
+    toast("마이크를 한 번 더 눌러 볼까요?");
+    return;
+  }
+  if(er==="audio-capture"){ cvMicFail(); return; }
   if(er==="network"){
     cvNetFails++;
     if(cvNetFails>=2){ cvWantListen=false; cvSetListening(false); toast("소리가 잘 안 들려요. 카드를 눌러도 좋아요!"); return; }
