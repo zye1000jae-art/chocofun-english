@@ -1,6 +1,8 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v41 — 📢 12/15(화) 선생님 카톡 공지 카드를 맨 위에 넣었습니다 (산타 기분놀이·쿠키북·Phonics D·E·F).
+
    v40 — 🎤 「피카츄 영상통화」 마이크가 아이가 생각하는 동안에도 꺼지지 않습니다.
       SpeechRecognition 을 continuous·interimResults 로 켜 두고, 안드로이드 크롬이
       잠깐 조용하다가 onend 를 내면 200ms 뒤 스스로 다시 켭니다. 답이 정해지거나
@@ -118,7 +120,7 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v40";
+var CACHE = "chocofun-english-v41";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
    포켓몬 100마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
