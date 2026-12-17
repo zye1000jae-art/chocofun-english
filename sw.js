@@ -1,6 +1,11 @@
 /* CHOCOFUN ENGLISH service worker — offline shell for GitHub Pages.
    고칠 때는 CACHE 이름의 버전을 올려 주세요 (chocofun-english-vN).
 
+   v42 — 🎈 「풍선 톡톡」을 다시 넣었습니다(아이들이 너무 좋아해서 없애지 말아 달라는 말씀).
+      홈 놀이가 6개가 되어 2×3으로 한 화면에 들어오고, 알파벳 이름 소리(nm_a … nm_z)와
+      홈 아이콘(game-balloon)은 소리 찾기와 같은 audio/en/ 파일을 씁니다.
+      🎤 「피카츄 영상통화」는 v39~v41 그대로입니다.
+
    v41 — 📢 12/15(화) 선생님 카톡 공지 카드를 맨 위에 넣었습니다 (산타 기분놀이·쿠키북·Phonics D·E·F).
 
    v40 — 🎤 「피카츄 영상통화」 마이크가 아이가 생각하는 동안에도 꺼지지 않습니다.
@@ -120,7 +125,7 @@
    ① 화면(index.html)은 **네트워크 먼저**(no-store)로 받고 실패할 때만 캐시를 쓴다.
    ② controllerchange → location.reload() 를 없앴다. */
 
-var CACHE = "chocofun-english-v41";
+var CACHE = "chocofun-english-v42";
 /* 첫 화면 그림까지 미리 담아 둔다 — 한 번 열어 두면 다음부터는 통신 없이 뜬다.
    index.html 은 여기 넣지 않는다 (위 ① 설명).
    포켓몬 100마리 그림·단어 390개 그림은 너무 많아 미리 담지 않고,
@@ -138,6 +143,7 @@ var ASSETS = ["./manifest.webmanifest", "./icon-192.png",
               "./images/ui/poke-piplup-sm.webp?v=23",
               "./images/ui/class5.webp?v=24", "./images/ui/book.webp?v=16",
               "./images/ui/game-match.webp?v=24", "./images/ui/game-listen.webp?v=24",
+              "./images/ui/game-balloon.webp?v=24",
               "./images/ui/game-videocall.webp?v=39", "./images/ui/game-trace.webp?v=24",
               "./images/ui/game-speak.webp?v=24",
               /* v39: 영상통화 — 카드를 누르는 순간 울려야 하는 벨소리·연결음만 미리 담는다 */

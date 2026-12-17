@@ -1107,6 +1107,116 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
   position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
   clip-path:inset(50%);white-space:nowrap;border:0;
 }
+/* ---------- 3) 풍선 톡톡 (v42: 되살림) ---------- */
+.bal-prog{
+  flex:none;display:flex;align-items:center;gap:10px;padding:0 2px;
+}
+.bal-prog .bp-track{
+  flex:1;height:9px;border-radius:99px;background:#f0ecdd;overflow:hidden;
+  box-shadow:inset 0 1px 3px rgba(120,160,200,.2);
+}
+.bal-prog .bp-track i{
+  display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#9fe0ef,#a8e6cf 55%,#ffe08a);
+  transition:width .35s ease;
+}
+.bal-prog b{flex:none;min-width:42px;text-align:right;font-size:12.5px;font-weight:900;color:#a99e88;letter-spacing:-.2px}
+.bal-head{
+  flex:none;display:flex;align-items:center;justify-content:center;gap:13px;
+  padding:5px 4px 3px;
+}
+.bal-target{
+  flex:none;width:clamp(70px,11.6vh,88px);aspect-ratio:1;border-radius:26px;
+  display:flex;align-items:baseline;justify-content:center;gap:1px;padding-top:.1em;
+  font-size:clamp(31px,5.6vh,41px);font-weight:900;line-height:1;color:#3d5180;letter-spacing:-1px;
+  background:radial-gradient(circle at 36% 24%, #ffffff 0%, #eefaf3 54%, #ffeccc 100%);
+  border:3.5px solid #fff;
+  box-shadow:0 5px 0 rgba(200,190,160,.55), 0 11px 20px rgba(170,145,105,.2), inset 0 2px 0 #fff;
+}
+.bal-target small{font-size:.52em;color:#a89a80;letter-spacing:0;align-self:baseline}
+.bal-headtx{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.bal-label{
+  font-size:clamp(12.5px,3.1vw,15px);font-weight:900;color:#6b6152;letter-spacing:-.45px;
+  line-height:1.3;word-break:keep-all;
+}
+.bal-label b{color:#e0705a;font-size:1.14em}
+.bal-say{
+  display:inline-flex;align-items:center;gap:5px;height:31px;padding:0 15px;border-radius:99px;
+  font-size:12.5px;font-weight:900;color:#fff;letter-spacing:-.2px;
+  background:linear-gradient(160deg,#ffb4a1,#ff8b74 58%,#ef6a52);
+  box-shadow:0 3px 0 #d2543f, 0 7px 13px rgba(225,100,75,.28), inset 0 2px 0 rgba(255,255,255,.55);
+}
+.bal-say:active{transform:translateY(2px);box-shadow:0 1px 0 #d2543f}
+.sky{
+  position:relative;flex:1 1 auto;min-height:0;overflow:hidden;border-radius:28px;
+  margin:5px 0 1px;
+  border:2.5px dashed #d8e9d8;
+  background:
+    radial-gradient(circle at 18% 9%, rgba(255,255,255,.95) 0 3px, rgba(255,255,255,0) 4px),
+    radial-gradient(circle at 78% 21%, rgba(255,255,255,.8) 0 2px, rgba(255,255,255,0) 3px),
+    radial-gradient(circle at 62% 76%, rgba(255,255,255,.7) 0 2.5px, rgba(255,255,255,0) 3.5px),
+    linear-gradient(178deg,#fffaf0 0%,#f4fbf0 58%,#fff3ea 100%);
+  box-shadow:inset 0 2px 0 #fff, 0 4px 0 #e8e1cb;
+  contain:layout paint;   /* v18: 풍선이 떠다녀도 하늘 밖 레이아웃·그리기에 손대지 않는다 */
+}
+.bal{
+  position:absolute;top:0;left:0;padding:0;border:0;background:transparent;
+  display:flex;flex-direction:column;align-items:center;
+  will-change:transform;cursor:pointer;
+}
+.bal .b-body{
+  position:relative;width:100%;aspect-ratio:1 / 1.14;
+  border-radius:50% 50% 48% 48% / 46% 46% 58% 58%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;letter-spacing:.5px;
+  box-shadow:inset -4px -6px 10px rgba(140,150,200,.14), inset 4px 6px 10px rgba(255,255,255,.72),
+             0 6px 12px rgba(150,160,210,.18);
+}
+.bal .b-body b{position:relative;z-index:2;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.bal .b-body::after{
+  content:"";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+  width:0;height:0;border-left:5.5px solid transparent;border-right:5.5px solid transparent;
+  border-top:9px solid var(--knot,#8fb6dc);
+}
+.b-shine{
+  position:absolute;left:19%;top:12%;width:27%;height:20%;border-radius:50%;
+  background:rgba(255,255,255,.8);transform:rotate(-28deg);
+}
+.b-star{
+  position:absolute;top:9%;right:13%;font-style:normal;font-size:10px;color:#fff;opacity:.95;
+  text-shadow:0 1px 2px rgba(150,130,190,.35);
+}
+.bal.pop .b-body{animation:balPop .3s ease-out forwards}
+.bal.wobble .b-body{animation:wrongShake .44s ease}
+@keyframes balPop{0%{transform:scale(1)}55%{transform:scale(1.22)}100%{transform:scale(.16);opacity:0}}
+.bal-count{
+  flex:none;display:flex;align-items:center;justify-content:center;gap:6px;padding:2px 0 1px;
+}
+.bal-count i{font-style:normal;font-size:15px;line-height:1}
+.bal-count b{font-size:14.5px;font-weight:900;color:#b08a5f;letter-spacing:-.2px}
+.bal-count b.on{color:#e0705a}
+/* 아이패드 가로: 하늘(왼쪽) + 목표 안내(오른쪽) 두 칸 — 티니핑 한글 아이패드와 같은 배치 */
+@media (min-width:900px) and (orientation:landscape){
+  .st-body.is-bal{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);
+    grid-template-rows:auto minmax(0,1fr) auto;column-gap:24px;row-gap:2px;
+  }
+  .st-body.is-bal .bal-prog{grid-column:1 / -1;grid-row:1;padding:0 2px 4px}
+  .st-body.is-bal .sky{grid-column:1;grid-row:2;margin:0;border-radius:32px}
+  .st-body.is-bal .bal-count{grid-column:1;grid-row:3;padding:7px 0 0}
+  .st-body.is-bal .bal-head{
+    grid-column:2;grid-row:2 / 4;
+    flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:0 6px;
+  }
+  .st-body.is-bal .bal-headtx{align-items:center;gap:13px}
+  .st-body.is-bal .bal-label{font-size:17.5px;text-align:center}
+  .st-body.is-bal .bal-target{width:clamp(104px,19vh,142px);border-radius:36px;font-size:clamp(42px,8vh,60px)}
+  .st-body.is-bal .bal-say{height:44px;padding:0 26px;font-size:16px}
+  .st-body.is-bal .bal-count b{font-size:16.5px}
+  .st-body.is-bal .bal-count i{font-size:17px}
+  .st-body.is-bal .bal-prog b{font-size:14px;min-width:48px}
+}
+
 /* ---------- 5) 따라 쓰기 ---------- */
 .trace-wrap{
   position:relative;flex:1 1 0;min-height:0;display:flex;flex-direction:column;
@@ -1297,6 +1407,10 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
   .tile-art{width:clamp(120px,26vh,230px);margin:-2px 0 -6px}
   .tile-name{font-size:19px;padding:3px 12px 4px}
   .tile-sub{font-size:10.5px}
+  /* v42: 놀이 6개 — 아이패드 가로에서도 세 줄로, 줄 높이에 맞춰 아이콘을 줄인다 */
+  .grid.six{grid-template-rows:repeat(3,minmax(0,1fr))}
+  .grid.six .tile-art{width:clamp(56px,15.5vh,130px)}
+  .grid.six .tile-name{font-size:16px}
   .bookbar{padding:8px 16px 8px 12px;border-radius:24px}
   .bb-ico{width:52px;height:52px}
   .bb-tx b{font-size:15px}
@@ -1304,6 +1418,14 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
   .st-inner{max-width:900px}
   .st-head h2{font-size:19px}
   .st-head p{font-size:12px}
+  .bal-head{gap:16px;padding:4px 6px 4px}
+  .bal-target{width:96px;border-radius:30px;font-size:46px}
+  .bal-label{font-size:16.5px}
+  .bal-say{height:38px;padding:0 21px;font-size:14.5px}
+  .bal-prog b{font-size:14px;min-width:48px}
+  .bal-count b{font-size:16.5px}
+  .bal-count i{font-size:17px}
+  .sky{border-radius:32px}
   .match-card{border-radius:30px;padding:10px 14px 16px}
   .mc-badge{width:clamp(150px,30vh,280px);margin-top:2px}
   .mc-letter{font-size:clamp(104px,21vh,188px)}
@@ -1346,6 +1468,16 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
 .tile.wide .tile-art{width:clamp(46px,8.2vh,68px);margin:0}
 .tile.wide .tile-name{display:inline-flex;align-items:baseline;gap:6px;padding:2px 13px 3px}
 .tile.wide .tile-sub{margin-top:0}
+
+/* ---------- v42: 홈 놀이 6개 = 2×3 ----------
+   짝꿍 찾기 · 소리 찾기 · 풍선 톡톡 · 피카츄 영상통화 · 따라 쓰기 · 따라 말하기.
+   카드 높이·아이콘·글자를 한 단계 줄여 폰(390×844 · 360×740)과 아이패드 세로에서도
+   첫 화면이 스크롤 없이 한 번에 들어오게 한다. */
+.grid.six{grid-template-rows:repeat(3,minmax(0,1fr))}
+.grid.six .tile{padding:2px 4px 4px;border-radius:22px}
+.grid.six .tile-art{width:clamp(52px,10.4vh,88px);margin:-1px 0 -2px}
+.grid.six .tile-name{font-size:clamp(11px,3.15vw,13.5px);padding:2px 9px 3px}
+.grid.six .tile-sub{font-size:9px}
 
 /* ---------- 5) 따라 말하기 (쉐도잉) ----------
    위에는 문장 카드 하나만 콤팩트하게, 화면의 주인공은 아래 큰 마이크 버튼. */
@@ -2116,7 +2248,7 @@ body.layer-open .app,body.layer-open .bg{visibility:hidden;transition:visibility
     <div class="grid" id="grid"></div>
   </section>
 </main>
-<span class="ver-tag" id="verTag" aria-hidden="true">v41</span>
+<span class="ver-tag" id="verTag" aria-hidden="true">v42</span>
 
 <!-- ============ 놀이 화면 ============ -->
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -3240,6 +3372,7 @@ var C5_WEB = "https://play.class5.co.kr/main";
 var ICON = {
   match:  "./images/ui/game-match.webp?v=24",
   listen: "./images/ui/game-listen.webp?v=24",
+  balloon: "./images/ui/game-balloon.webp?v=24",
   videocall: "./images/ui/game-videocall.webp?v=39",
   trace:  "./images/ui/game-trace.webp?v=24",
   speak:  "./images/ui/game-speak.webp?v=24"
@@ -3247,6 +3380,7 @@ var ICON = {
 var GAMES = [
   {k:"match",   name:"짝꿍 찾기", sub:"A ↔ a",      tone:"t-sky",    hint:"대문자와 짝꿍인 소문자를 찾아요"},
   {k:"listen",  name:"소리 찾기", sub:"음가 듣기",   tone:"t-mint",   hint:"첫 소리를 듣고 알파벳을 골라요"},
+  {k:"balloon", name:"풍선 톡톡", sub:"톡! 터뜨리기", tone:"t-coral", hint:"같은 알파벳 풍선을 톡톡!"},
   {k:"videocall", name:"피카츄 영상통화", sub:"화상 영어", tone:"t-coral", hint:"피카츄와 오늘 요일·날씨를 영어로!"},
   {k:"trace",   name:"따라 쓰기", sub:"손가락으로",   tone:"t-gold",   hint:"연한 글씨 위를 따라 써 봐요"},
   {k:"speak",   name:"따라 말하기", sub:"듣고 말해요", tone:"t-cream",  hint:"원어민 소리를 듣고 따라 말해요"}
@@ -3255,6 +3389,7 @@ function renderGrid(){
   var grid = $("#grid");
   var html = "";
   var five = GAMES.length % 2 === 1;
+  var six = GAMES.length === 6;                /* v42: 6개 = 2×3 (풍선 톡톡 + 피카츄 영상통화) */
   GAMES.forEach(function(g, i){
     var wide = five && i === GAMES.length - 1;   /* 2×2 + 1: 마지막 카드는 가로로 길게 */
     html += '<button class="tile '+g.tone+(wide?" wide":"")+'" type="button" data-game="'+g.k+'">'
@@ -3265,6 +3400,7 @@ function renderGrid(){
   });
   grid.innerHTML = html;
   grid.classList.toggle("five", five);
+  grid.classList.toggle("six", six);
 }
 function renderPokeBadge(){
   var el = $("#pokeCount");
@@ -3315,6 +3451,7 @@ function stopGame(){
   var tp = $("#tpop");
   if(tp) tp.classList.remove("show");
   stBody.innerHTML = "";
+  stBody.classList.remove("is-bal");   /* v42: 풍선 톡톡의 아이패드 가로 두 칸 배치를 걷는다 */
   stFoot.innerHTML = "";
 }
 function closeStage(){
@@ -3377,6 +3514,7 @@ function openGame(key){
 function startGame(key){
   if(key === "match") startMatch();
   else if(key === "listen") startListen();
+  else if(key === "balloon") startBalloon();
   else if(key === "trace") startTrace();
   else if(key === "speak") startSpeak();
 }
@@ -3538,6 +3676,250 @@ function onListenPick(e){
     setTimeout(function(){ b.classList.remove("bad"); }, 460);
     later(function(){ if(G && !G.locked) say("wd_" + wslug(target.w)); }, 520);
   }
+}
+
+/* ================= 3) 알파벳 풍선 톡톡 ================= */
+/* 티니핑 한글의 풍선 톡톡과 같은 구성: 맨 위 얇은 진행 바(현재 라운드 / 전체),
+   큰 글자 타일 + 안내 문구 + 소리 듣기 알약, 넓은 점선 하늘, 그 아래 🎈 0 / 3.
+   같은 알파벳 3개를 터뜨리면 다음 알파벳으로.
+   한 판 = 목표 알파벳 3~4개 × 3번 = 9~12번 터뜨리면 새 포켓몬 */
+/* v24: 풍선도 포켓몬 팔레트로 — 스카이 · 코랄 · 민트 · 버터 · 청록 · 크림 (핑크·라벤더 없음) */
+var BAL_SKINS = [
+  {bg:"radial-gradient(circle at 34% 26%, #F2FDFF 0%, #C9EDFB 52%, #A6DDF3 100%)", knot:"#6FAEC6", ink:"#2C5F74"},
+  {bg:"radial-gradient(circle at 34% 26%, #FFF7F2 0%, #FFD4C4 52%, #FFB29B 100%)", knot:"#E8836A", ink:"#8A4230"},
+  {bg:"radial-gradient(circle at 34% 26%, #F2FFFA 0%, #CDF5E6 52%, #ABEBD2 100%)", knot:"#74C4A4", ink:"#2C6B57"},
+  {bg:"radial-gradient(circle at 34% 26%, #FFFDF2 0%, #FFEDBE 52%, #FFDA92 100%)", knot:"#DFAE5C", ink:"#7C5A22"},
+  {bg:"radial-gradient(circle at 34% 26%, #F1FFFD 0%, #C9F2EE 52%, #9FE4DE 100%)", knot:"#63B8B2", ink:"#2C6B68"},
+  {bg:"radial-gradient(circle at 34% 26%, #FFFAF0 0%, #FFE9CC 52%, #FFD7A8 100%)", knot:"#E3AE6F", ink:"#7E5730"}
+];
+function startBalloon(){
+  G.rounds = 3 + rnd(2);
+  G.need = 3;
+  G.ri = 0; G.hits = 0;
+  G.total = G.rounds * G.need;
+  G.progTotal = G.rounds; G.progDone = 0;
+  G.score = 0; G.target = null;
+  G.lane = -1; G.laneLast = -1; G.qid = 0; G.locked = false; G.miss = 0;
+  G.tokens = []; G.spawnAcc = 0; G.last = 0; G.raf = G.raf || 0;
+  stProg.style.display = "none";   /* 위쪽 점 대신 풍선 화면 안의 얇은 진행 바를 쓴다 */
+  stBody.classList.add("is-bal");  /* 아이패드 가로에서 하늘·목표 안내를 두 칸으로 */
+  stBody.innerHTML =
+      '<div class="bal-prog"><span class="bp-track"><i id="bpFill"></i></span>'
+    + '  <b id="bpNum">1 / 3</b></div>'
+    + '<div class="bal-head">'
+    + '  <div class="bal-target" id="tlet" aria-hidden="true"></div>'
+    + '  <div class="bal-headtx">'
+    + '    <div class="bal-label" id="tlab"></div>'
+    + '    <button class="bal-say" id="tspk" type="button">🔊 소리 듣기</button>'
+    + '  </div>'
+    + '</div>'
+    + '<div class="sky" id="sky"></div>'
+    + '<div class="bal-count"><i aria-hidden="true">🎈</i><b id="tnum">0 / 3</b></div>'
+    + '<span class="sr-only" id="bfb" aria-live="polite"></span>';
+  stFoot.innerHTML = "";
+  $("#tspk").addEventListener("click", function(){
+    if(G && G.target) say("nm_" + G.target.l);
+  });
+  $("#sky").addEventListener("click", onBalloonTap);
+  /* v30: 풍선을 터뜨릴 때는 알파벳 이름 소리(nm_a … nm_z)를 쓴다 — 미리 받아 두는 것도 이름 소리뿐 */
+  queueClips(pool().map(function(x){ return "nm_" + x.l; }));
+  newBalloonTarget();
+  /* 처음 네 개는 위에서 조금씩 늦게 떨어져 내려온다 (첫 번째만 목표) */
+  spawnBalloon(true, 0);
+  spawnBalloon(false, 1);
+  spawnBalloon(false, 2);
+  spawnBalloon(false, 3);
+  G.raf = requestAnimationFrame(balloonLoop);
+}
+/* 하단 🎈 카운터: 터뜨릴 때마다 0 / 3 → 1 / 3 → … */
+function renderHits(){
+  if(!G) return;
+  var num = $("#tnum");
+  if(!num) return;
+  num.textContent = G.hits + " / " + G.need;
+  num.classList.toggle("on", G.hits > 0);
+}
+/* 위쪽 얇은 진행 바: 지금 몇 번째 알파벳인지 / 전체 라운드 */
+function renderBalProg(){
+  if(!G) return;
+  var total = G.progTotal || 1;
+  var done = (G.progDone == null) ? G.ri : G.progDone;
+  done = Math.max(0, Math.min(total, done));
+  var fill = $("#bpFill"), num = $("#bpNum");
+  if(fill) fill.style.width = Math.round(done / total * 100) + "%";
+  if(num) num.textContent = Math.min(total, G.ri + 1) + " / " + total;
+}
+function balloonFeedback(html){
+  var el = $("#bfb");
+  if(el) el.innerHTML = html;     /* 화면에는 보이지 않고, 읽어 주기용으로만 남긴다 */
+}
+function newBalloonTarget(){
+  if(!G) return;
+  var p = pool().filter(function(x){ return !G.target || x.l !== G.target.l; });
+  G.target = pickOne(p);
+  G.hits = 0;
+  G.miss = 0;            /* 알파벳이 바뀌면 목표·비목표 연속 세기도 새로 */
+  var el = $("#tlet");
+  if(el) el.innerHTML = G.target.l.toUpperCase() + '<small>' + G.target.l + '</small>';
+  var lab = $("#tlab");
+  if(lab) lab.innerHTML = "‘<b>" + G.target.l.toUpperCase() + "</b>’ 풍선만 톡톡 터뜨려요!";
+  renderHits();
+  renderBalProg();
+  if(G.progDone != null) renderProg();
+  say("nm_" + G.target.l);
+}
+/* 하늘 높이에 맞춰 한 화면에 떠 있는 풍선 수 (폰 6개 안팎) */
+function balloonCap(){
+  var sky = $("#sky");
+  var fh = (sky && sky.clientHeight) || 380;
+  return Math.max(4, Math.min(7, Math.round(fh / 115)));
+}
+/* 풍선이 서로 겹치지 않게 가로 레인을 번갈아 쓴다 (직전·양옆 레인 피하기) */
+function balloonLane(n){
+  var last = G.laneLast;
+  var cands = [], i;
+  for(i = 0; i < n; i++){
+    if(last < 0 || (i !== last && Math.abs(i - last) > 1)) cands.push(i);
+  }
+  if(!cands.length){ for(i = 0; i < n; i++){ if(i !== last) cands.push(i); } }
+  if(!cands.length) cands = [0];
+  G.laneLast = cands[rnd(cands.length)];
+  return G.laneLast;
+}
+function spawnBalloon(forceTarget, startOffset){
+  if(!G || G.done) return;
+  var sky = $("#sky");
+  if(!sky) return;
+  if(!G.tokens) G.tokens = [];
+  var cap = balloonCap();
+  if(G.tokens.length >= cap) return;
+  var fw = sky.clientWidth || 340, fh = sky.clientHeight || 380;
+  if(!fw || !fh) return;
+  G.skyH = fh;
+  var t = G.target || pickOne(pool());
+  if(G.miss == null) G.miss = 0;
+  /* 목표 풍선은 다른 알파벳 사이에 자연스럽게 섞여 나오고(실제로 10개 중 4개꼴),
+     비목표가 연속 2개까지 나오면 세 번째는 목표를 보장한다. */
+  var wantTarget = !!forceTarget || G.miss >= 2 || Math.random() < 0.25;
+  var others = pool().filter(function(x){ return x.l !== t.l; });
+  var letter = wantTarget ? t.l : (others.length ? pickOne(others).l : pickOne(pool()).l);
+  if(letter === t.l) G.miss = 0; else G.miss++;
+  var size = Math.round(Math.max(58, Math.min(92, fw * 0.2)));
+  var skin = BAL_SKINS[rnd(BAL_SKINS.length)];
+  /* 풍선끼리 겹치지 않게: 풍선 폭 + 여백으로 레인 수를 정하고(폰 3칸),
+     바로 옆 레인은 피해서 내려보낸다 */
+  var lanes = Math.max(3, Math.floor(fw / (size + 22)));
+  var pad = 8;
+  var gap = (fw - pad * 2 - size) / (lanes - 1);
+  var lane = balloonLane(lanes);
+  var x = pad + lane * gap;
+  /* startOffset(0,1,2…)만큼 풍선 하나 높이씩 위에서 출발하고,
+     같은 레인에 이미 떠 있는 풍선이 있으면 그 위에서 출발한다 (겹침 방지) */
+  var y = -size * 1.3 * (1 + (startOffset || 0) * 1.15) - 8;
+  for(var j = 0; j < G.tokens.length; j++){
+    var tj = G.tokens[j];
+    if(tj.lane === lane) y = Math.min(y, tj.y - size * 1.5);
+  }
+  var el = document.createElement("button");
+  el.type = "button";
+  el.className = "bal" + (letter === t.l ? " target" : "");
+  el.setAttribute("data-l", letter);
+  el.setAttribute("aria-label", letter.toUpperCase() + " 풍선");
+  el.style.width = size + "px";
+  el.style.left = x.toFixed(0) + "px";
+  el.style.transform = "translate3d(0," + y.toFixed(0) + "px,0)";
+  el.innerHTML =
+      '<span class="b-body" style="background:' + skin.bg + ';--knot:' + skin.knot
+    + ';color:' + skin.ink + ';font-size:' + Math.round(size * 0.42) + 'px">'
+    + '<i class="b-shine"></i><i class="b-star">✦</i><b>' + letter.toUpperCase() + '</b></span>';
+  sky.appendChild(el);
+  G.tokens.push({
+    l: letter, target: letter === t.l, lane: lane, el: el,
+    /* 떨어지는 속도는 모두 같게: 같은 레인에 나중 풍선이 따라잡아 겹치지 않게 */
+    y: y, vy: fh / 7.4, phase: Math.random() * 6.28, alive: true
+  });
+}
+function balloonLoop(ts){
+  if(!G || G.done || G.key !== "balloon"){ if(G) G.raf = 0; return; }
+  if(!G.last) G.last = ts;
+  var dt = Math.min(0.05, (ts - G.last) / 1000);
+  G.last = ts;
+  var sky = $("#sky");
+  if(!sky){ G.raf = 0; return; }
+  var fh = G.skyH || (G.skyH = sky.clientHeight || 380);   /* v18: 매 프레임 높이를 다시 재지 않는다 */
+  G.spawnAcc = (G.spawnAcc || 0) + dt;
+  if(G.spawnAcc > 0.9 && G.tokens.length < balloonCap()){
+    G.spawnAcc = 0;
+    spawnBalloon(false);
+  }
+  for(var i = G.tokens.length - 1; i >= 0; i--){
+    var tk = G.tokens[i];
+    if(!tk.alive){ G.tokens.splice(i, 1); continue; }
+    tk.y += tk.vy * dt;
+    var sway = Math.sin(ts / 780 + tk.phase) * 7;
+    if(tk.el) tk.el.style.transform = "translate3d(" + sway.toFixed(1) + "px," + tk.y.toFixed(1) + "px,0)";
+    if(tk.y > fh + 10){
+      if(tk.el && tk.el.parentNode) tk.el.parentNode.removeChild(tk.el);
+      tk.alive = false;
+      G.tokens.splice(i, 1);
+    }
+  }
+  G.raf = requestAnimationFrame(balloonLoop);
+}
+function onBalloonTap(e){
+  var el = e.target.closest(".bal");
+  if(!el || !G || G.done) return;
+  var tk = null, i;
+  for(i = 0; i < G.tokens.length; i++){ if(G.tokens[i].el === el){ tk = G.tokens[i]; break; } }
+  if(!tk || !tk.alive) return;
+  if(tk.target && G.hits < G.need){
+    tk.alive = false;
+    var body = el.querySelector(".b-body");
+    if(body) body.classList.add("pop");
+    popSound(); sparkleBurst(el, 12); chime(); buzz(12);
+    G.hits++;
+    G.qid++;
+    var qid = G.qid;
+    var done = G.hits >= G.need;
+    renderHits();
+    G.progDone = Math.min(G.rounds, G.ri + (done ? 1 : 0));
+    renderBalProg();
+    balloonFeedback(done
+      ? "짜잔! <b>" + G.target.l.toUpperCase() + "</b> 풍선을 다 터뜨렸어요 🎈"
+      : "톡! <b>" + tk.l.toUpperCase() + "</b> " + G.hits + " / " + G.need);
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 300);
+    if(done){ G.locked = true; confetti(); }
+    scoreUp(done ? 2200 : 2600);
+    /* v30: 다시 알파벳 이름 소리(A, B, C …)를 들려주고 420ms 쉬었다가 다음 (3번 채우면 다음 알파벳) */
+    afterVoice("nm_" + tk.l, 420, function(){
+      if(!G || G.qid !== qid || G.done) return;
+      if(done) balloonNextRound();
+      else spawnBalloon(false);
+    });
+    return;
+  }
+  /* 다른 알파벳 풍선: 살랑 흔들며 친절하게 다시 알려 준다 */
+  el.classList.remove("wobble"); void el.offsetWidth; el.classList.add("wobble");
+  blip(false); buzz(18);
+  say("nm_" + tk.l);       /* v30: 오답 풍선도 그 글자의 알파벳 이름을 들려준다 */
+  balloonFeedback("이건 <b>" + tk.l.toUpperCase() + "</b> 풍선이야! <b>"
+    + G.target.l.toUpperCase() + "</b>를 찾아볼까? 💗");
+  later(function(){ if(el) el.classList.remove("wobble"); }, 470);
+}
+/* 목표를 3번 채웠다: 남은 풍선을 걷고 팡파르 뒤에 다음 알파벳으로 */
+function balloonNextRound(){
+  if(!G || G.done) return;
+  G.ri++;
+  G.locked = true;
+  G.tokens.forEach(function(t){ if(t.el && t.el.parentNode) t.el.parentNode.removeChild(t.el); });
+  G.tokens = []; G.miss = 0; G.spawnAcc = 0;
+  var qid = G.qid;
+  later(function(){
+    if(!G || G.qid !== qid || G.done) return;
+    G.locked = false;
+    newBalloonTarget();
+    spawnBalloon(true, 0);
+  }, 700);
 }
 
 /* ================= 4) 단어 따라 쓰기 ================= */
@@ -5721,7 +6103,7 @@ window.__chocofun = {
   get scope(){ return scope; },
   get game(){ return G; },
   openGame: openGame, closeStage: closeStage, showReward: showReward,
-  openBook: openBook, award: award, audio: audioEl, version: "v41",
+  openBook: openBook, award: award, audio: audioEl, version: "v42",
   openAbc: openAbc, closeAbc: closeAbc, openDex: openDex, closeDex: closeDex,
   openGear: openGear, closeGear: closeGear,
   get childName(){ return CHILD; },
